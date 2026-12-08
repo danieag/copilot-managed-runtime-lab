@@ -864,7 +864,10 @@
       const num = String(sec.slug || "").slice(0, 2);
       const shortName = String(sec.title || "").replace(/^Section\s+\d+\s*[·\-–—]\s*/i, "");
       const imgNote = Array.isArray(sec.images) && sec.images.length ? ` · ${sec.images.length} preview${sec.images.length > 1 ? "s" : ""}` : "";
-      const summary = String(sec.summary || "").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1");
+      const summary = String(sec.summary || "")
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/\*\*([^*]+)\*\*/g, "$1")
+        .replace(/`([^`]+)`/g, "$1");
       const trimmedSummary = summary.length > 120 ? summary.slice(0, 118).trim() + "…" : summary;
       return `
         <button class="section-tile" type="button" data-sec-slug="${escapeHtml(sec.slug)}">
