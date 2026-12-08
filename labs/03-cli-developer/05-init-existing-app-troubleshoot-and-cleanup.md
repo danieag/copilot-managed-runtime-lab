@@ -1,6 +1,6 @@
-# Lab 1.5 — Bring an Existing Web App (`/init-app`), Troubleshooting & Safe Cleanup
+# Lab 3.5 — Bring an Existing Web App (`/init-app`), Troubleshooting & Safe Cleanup
 
-> **Section:** 1 · CLI (Developer Track) | **Time:** ~10 min | **Track:** Core | **Mode:** Standalone
+> **Section:** 3 · CLI & SDK (Developer Track) | **Time:** ~10 min | **Track:** Developer | **Mode:** Standalone
 > **Plugins & Skills:** `copilot-managed-runtime` (`/init-app`, `/dev`, `/troubleshoot`, `/report-issue`, `/delete-app`)
 
 ## Goal
@@ -20,7 +20,7 @@ essential real-world skills:
 
 ## Copy Prompt
 
-> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (`Run Lab 1.5` also works as a shortcut).
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (`Run Lab 3.5` also works as a shortcut).
 
 ```text
 Walk me through onboarding an existing web app onto Copilot Managed Runtime, practicing evidence-first troubleshooting, and cleanly deleting the test app (keep "Technician Shift Workbench" completely untouched!):
@@ -55,10 +55,13 @@ Walk me through onboarding an existing web app onto Copilot Managed Runtime, pra
 
 ## Next Step
 
-- **Core CLI Developer Journey (`Labs 1.1–1.5`) complete!**
+- **Core CLI Developer Journey (`Labs 3.1–3.5`) complete!**
 - Want to explore Ignite Preview features & pro-dev capabilities? Pick any of the optional deep dives:
-  - **[Lab 1.6 — Optional: Fabric BaaS (Ignite Preview) & Built-in App State](06-optional-fabric-backend-and-app-state.md)**
-  - **[Lab 1.7 — Optional: Work IQ, Copilot Studio, Power BI ACP & Shared Connections](07-optional-ai-connectors-and-shared-policies.md)**
-  - **[Lab 1.8 — Optional: Enterprise GitHub Integration & GitHub Actions CI/CD](08-optional-github-and-cicd-actions.md)**
-  - **[Lab 1.9 — Optional (Ignite Preview): Code-First Copilot Studio Agents (`msagent`)](09-optional-msagent-cli-copilot-studio.md)**
-  - **[Lab 1.10 — Optional: Maker-to-Pro-Dev Handoff (Copilot Studio / Cowork / Code → `ms` CLI)](10-optional-maker-to-prodev-handoff.md)**
+  - **[Lab 3.6 — Optional: Fabric BaaS (Ignite Preview) & Built-in App State](06-optional-fabric-backend-and-app-state.md)**
+  - **[Lab 3.7 — Optional: Work IQ, Copilot Studio, Power BI ACP & Shared Connections](07-optional-ai-connectors-and-shared-policies.md)**
+  - **[Lab 3.8 — Optional: Enterprise GitHub Integration & GitHub Actions CI/CD](08-optional-github-and-cicd-actions.md)**
+  - **[Lab 3.9 — Optional (Ignite Preview): Code-First Copilot Studio Agents (`msagent`)](09-optional-msagent-cli-copilot-studio.md)**
+  - **[Lab 3.10 — Optional: Maker-to-Pro-Dev Handoff (Copilot Studio / Cowork / Code → `ms` CLI)](10-optional-maker-to-prodev-handoff.md)**
+  - **[Lab 3.11 — Optional: App Telemetry (Application Insights), CSP Debugging & CLI Telemetry](11-optional-telemetry-app-insights-and-csp.md)**
+  - **[Lab 3.12 — Optional: Shared Connections (`allowedActions` Proxy) & Official Samples](12-optional-shared-connections-proxy-and-samples.md)**
+- Or advance to **[Section 4 · Admin & Governance Track](../04-admin-governance/README.md)** → **[Lab 4.1](../04-admin-governance/01-roles-routing-and-default-governance.md)**!

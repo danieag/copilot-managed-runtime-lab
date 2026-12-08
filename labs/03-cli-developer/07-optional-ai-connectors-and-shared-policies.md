@@ -1,6 +1,6 @@
-# Lab 1.7 — Optional: AI & Connector Power Pack — Work IQ, Copilot Studio, Power BI ACP & Shared Connections
+# Lab 3.7 — Optional: AI & Connector Power Pack — Work IQ, Copilot Studio, Power BI ACP & Shared Connections
 
-> **Section:** 1 · CLI (Developer Track) | **Time:** ~5–15 min (pick any) | **Track:** Optional | **Mode:** Optional Bonus (Pick Any)
+> **Section:** 3 · CLI & SDK (Developer Track) | **Time:** ~5–15 min (pick any) | **Track:** Developer (Optional) | **Mode:** Optional Bonus (Pick Any)
 > **Plugins & Skills:** `copilot-managed-runtime` (`/add-workiq`, `/add-mcscopilot`, `/add-data-source`, `/add-sharepoint`, `/add-excel`, `/add-onedrive`, `/add-azuredevops`, `/list-connectors`)
 
 ## Goal
@@ -94,7 +94,7 @@ Wire my chosen connector using its dedicated `copilot-managed-runtime` skill, ad
 
 ## Verify It Worked
 
-- [ ] Every optional module you chose compiled cleanly with `npm run build` (0 TypeScript errors) and preserved all Lab 1.1–1.4 features.
+- [ ] Every optional module you chose compiled cleanly with `npm run build` (0 TypeScript errors) and preserved all Lab 3.1–3.4 features.
 - [ ] Previewing in `ms app dev` showed live data/responses (or clean read-only ACP/CSP inspection results for Options 3 & 4).
 
 ## Troubleshooting
@@ -110,4 +110,4 @@ Wire my chosen connector using its dedicated `copilot-managed-runtime` skill, ad
 
 ## Next Step
 
-- Continue to **[Lab 1.8 — Optional: Enterprise GitHub Integration & Multi-Environment CI/CD (GitHub Actions)](08-optional-github-and-cicd-actions.md)** or **[Lab 1.9 — Optional: Code-First Copilot Studio Agents (`msagent`)](09-optional-msagent-cli-copilot-studio.md)**!
+- Continue to **[Lab 3.8 — Optional: Enterprise GitHub Integration & Multi-Environment CI/CD (GitHub Actions)](08-optional-github-and-cicd-actions.md)** or **[Lab 3.9 — Optional: Code-First Copilot Studio Agents (`msagent`)](09-optional-msagent-cli-copilot-studio.md)**!

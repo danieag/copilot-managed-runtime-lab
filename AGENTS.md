@@ -48,10 +48,11 @@ lab"*, *"Where am I?"*, *"Lab status"*, *"Reset lab"*, *"Run Lab 1.3"*, or
      `.lab-state.json` if present, without touching cloud CMR or Power
      Platform resources) and refresh `cmr-labs-guide-portal` with
      `?view=welcome&reset=1`.
-   - If no saved state exists yet, start at **Lab 1.1**
-     (`labs/01-cli-developer/01-prereqs-auth-env-and-scaffold.md`), recommending
-     the short **[CMR Knowledge & Architecture Guide](labs/01-cli-developer/KNOWLEDGE.md)**
-     first.
+   - If no saved state exists yet, ask which track the learner wants to start
+     with (defaulting to **Section 1 · Maker Track** at **Lab 1.1**, or jumping
+     straight to **Section 2 · Lovable**, **Section 3 · CLI Developer**, or
+     **Section 4 · Admin & Governance** if requested) and recommend the
+     section's short `KNOWLEDGE.md` guide first.
    - If saved state exists, read `envAlias`, `environmentUrl`, `environmentId`,
      `solutionName`, `publisherPrefix`, `routingMode`, and `completedChapters`
      from `~/.copilot/copilot-managed-runtime-lab-state.json` and substitute

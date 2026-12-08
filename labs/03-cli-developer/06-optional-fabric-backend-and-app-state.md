@@ -1,6 +1,6 @@
-# Lab 1.6 — Optional: App-Owned Backends — Fabric BaaS (Ignite Preview) & Built-in App State
+# Lab 3.6 — Optional: App-Owned Backends — Fabric BaaS (Ignite Preview) & Built-in App State
 
-> **Section:** 1 · CLI (Developer Track) | **Time:** ~10–15 min (pick any) | **Track:** Optional | **Mode:** Optional Bonus (Pick Any)
+> **Section:** 3 · CLI & SDK (Developer Track) | **Time:** ~10–15 min (pick any) | **Track:** Developer (Optional) | **Mode:** Optional Bonus (Pick Any)
 > **Plugins & Skills:** `copilot-managed-runtime` (`/add-backend`, `/state`, `/dev`), `ms` CLI (`feature`)
 
 ## Goal
@@ -76,4 +76,4 @@ Inside workspaces/technician-shift-workbench, use the copilot-managed-runtime `/
 
 ## Next Step
 
-- Continue exploring optional deep dives in **[Lab 1.7 — AI & Connector Power Pack (Work IQ, Copilot Studio, Power BI ACP & Shared Connections)](07-optional-ai-connectors-and-shared-policies.md)**!
+- Continue exploring optional deep dives in **[Lab 3.7 — AI & Connector Power Pack (Work IQ, Copilot Studio, Power BI ACP & Shared Connections)](07-optional-ai-connectors-and-shared-policies.md)**!

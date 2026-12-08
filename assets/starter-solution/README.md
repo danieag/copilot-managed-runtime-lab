@@ -1,6 +1,6 @@
-# Optional Dataverse Starter Solution (For Lab 1.2)
+# Optional Dataverse Starter Solution (For Lab 3.2)
 
-Want to test **Lab 1.2 — Cross-Environment Dataverse, M365 Connectors & Policy
+Want to test **Lab 3.2 — Cross-Environment Dataverse, M365 Connectors & Policy
 Preflight** without building custom Dataverse tables from scratch (and you
 haven't already built `ContosoEquipmentHub` from
 [`danieag/power-platform-cmr-labs`](https://github.com/danieag/power-platform-cmr-labs))?
@@ -14,7 +14,7 @@ Dataverse environment in your tenant! It creates `ContosoEquipmentHub` with all
 Keys with zero external dependencies.
 
 *(Prefer not to import anything? You can also bind any existing Dataverse table
-in your environment, or run Lab 1.2 standalone with Office 365 Users, Outlook,
+in your environment, or run Lab 3.2 standalone with Office 365 Users, Outlook,
 and Teams!)*
 
 ---
@@ -24,7 +24,7 @@ and Teams!)*
 ### Option 1 — Copy Prompt Into Your Agent (Recommended)
 
 ```text
-Import assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip as an unmanaged solution into my non-Production Dataverse environment <YOUR_ENV_ALIAS> (after my approval) using pac solution import --publish-changes, wait for the 4 alternate keys on dny_assetcategory, dny_sitelocation, dny_equipmentasset, and dny_servicerequest to reach Active status, update ~/.copilot/copilot-managed-runtime-lab-state.json with solutionName="ContosoEquipmentHub", publisherName="dny", and publisherPrefix="dny", and help me seed the 30 sample rows via .\scripts\Seed-SampleData.ps1 so I am ready for Lab 1.2.
+Import assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip as an unmanaged solution into my non-Production Dataverse environment <YOUR_ENV_ALIAS> (after my approval) using pac solution import --publish-changes, wait for the 4 alternate keys on dny_assetcategory, dny_sitelocation, dny_equipmentasset, and dny_servicerequest to reach Active status, update ~/.copilot/copilot-managed-runtime-lab-state.json with solutionName="ContosoEquipmentHub", publisherName="dny", and publisherPrefix="dny", and help me seed the 30 sample rows via .\scripts\Seed-SampleData.ps1 so I am ready for Lab 3.2.
 ```
 
 ### Option 2 — Manual Import (PAC CLI or Maker Portal)

@@ -1,6 +1,6 @@
-# Lab 1.2 — Cross-Environment Dataverse, M365 Connectors & Policy Preflight
+# Lab 3.2 — Cross-Environment Dataverse, M365 Connectors & Policy Preflight
 
-> **Section:** 1 · CLI (Developer Track) | **Time:** ~12 min | **Track:** Core | **Mode:** Linked (Standalone capable)
+> **Section:** 3 · CLI & SDK (Developer Track) | **Time:** ~12 min | **Track:** Developer | **Mode:** Linked (Standalone capable)
 > **Plugins & Skills:** `copilot-managed-runtime` (`/list-connectors`, `/add-dataverse`, `/add-office365-users`, `/add-office365`, `/add-teams`, `/add-data-source`)
 
 ## Goal
@@ -17,7 +17,7 @@ enrich the header with your live Entra profile & CSP-safe base64 photo via
 
 ## Prerequisites
 
-- **Lab 1.1** completed (`workspaces/technician-shift-workbench` running via `ms app dev`).
+- **Lab 3.1** completed (`workspaces/technician-shift-workbench` running via `ms app dev`).
 - **Optional Dataverse tables:** If you don't already have the `ContosoEquipmentHub` tables in `<YOUR_ENV_ALIAS>`, either fast-track import [`assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip`](../../assets/starter-solution/README.md) + seed 30 rows with `.\scripts\Seed-SampleData.ps1`, bind any existing Dataverse tables in your tenant, or run standalone with Office 365 Users, Outlook, and Teams.
 
 ## How It Works (Step-by-Step & Skills Breakdown)
@@ -85,4 +85,4 @@ Inside workspaces/technician-shift-workbench, add M365 shift notifications (keep
 
 ## Next Step
 
-- Continue to **[Lab 1.3 — Git Inner Loop: Branching, App Branding, Cloud Preview, Deploy & Rollback](03-git-preview-deploy-and-rollback.md)** — experience CMR's Git-native branching, cloud Preview URLs, production deploy, and instant short-SHA rollback!
+- Continue to **[Lab 3.3 — Git Inner Loop: Branching, App Branding, Cloud Preview, Deploy & Rollback](03-git-preview-deploy-and-rollback.md)** — experience CMR's Git-native branching, cloud Preview URLs, production deploy, and instant short-SHA rollback!

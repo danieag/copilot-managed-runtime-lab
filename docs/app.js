@@ -761,10 +761,10 @@
 
   function renderCmrRuntimeVisualDiagram() {
     const tracks = [
-      { icon: "cli", name: "CLI · Developer Track (Live)", sub: "ms CLI · React/Vite · Git Preview & Rollback · Dataverse · Fabric · CI/CD" },
-      { icon: "maker", name: "Copilot Studio, Cowork & Code", sub: "Planned · Chat & visual CMR app creation + Git handoff" },
-      { icon: "partner", name: "Lovable Partner Track", sub: "Planned · 3rd-party AI builder apps governed on CMR" },
-      { icon: "admin", name: "Admin & Governance Track", sub: "Planned · MAC vs. PPAC · ACP/DLP · CSP · Credits · Purview" },
+      { icon: "maker", name: "Section 1 · Maker Track (4 Labs)", sub: "Copilot Cowork (GA) · Copilot Code (Frontier) · Copilot Studio (Preview)" },
+      { icon: "partner", name: "Section 2 · Lovable Partner Track (3 Labs)", sub: "Entra Consent & PPAC Setup · Cross-Env Data · Publish & Revoke" },
+      { icon: "cli", name: "Section 3 · CLI & SDK Developer Track (12 Labs)", sub: "ms CLI · Git Preview & Rollback · Dataverse · Fabric · CI/CD · Telemetry" },
+      { icon: "admin", name: "Section 4 · Admin & Governance Track (6 Labs)", sub: "MAC vs. PPAC · 5 Creation Controls · ACP/DLP & CSP · Credits · Purview (519)" },
     ];
     return `
       <div class="arch-visual">
@@ -774,12 +774,12 @@
           <div class="arch-core-pills">
             <span>Entra ID SSO</span>
             <span>Git + Cloud Preview</span>
-            <span>CSP &amp; ACP/DLP</span>
+            <span>15-Directive CSP &amp; ACP/DLP</span>
             <span>Cross-Env Dataverse &amp; Fabric</span>
-            <span>Purview Audit</span>
+            <span>Purview Audit (519)</span>
           </div>
         </div>
-        <div class="arch-arrow" aria-hidden="true">↓ Four hands-on learning tracks ↓</div>
+        <div class="arch-arrow" aria-hidden="true">↓ Four complete hands-on tracks (25 Labs) ↓</div>
         <div class="arch-spokes">
           ${tracks.map((w) => `
             <div class="arch-spoke">
@@ -898,9 +898,9 @@
       <section class="card welcome-hero prose">
         ${renderMarkdownBlock(interpolate(w.intro))}
         <div class="hero-actions">
-          ${firstSection && firstSection.knowledge ? `<button id="heroGuideBtn" class="btn btn-primary" type="button">Read CMR Knowledge Guide (3 min) →</button>` : ""}
-          <button id="heroStartBtn" class="btn${firstSection && firstSection.knowledge ? "" : " btn-primary"}" type="button">Start Lab ${escapeHtml(firstChapterId)} — Local Scaffold →</button>
-          ${firstSection ? `<button id="heroSecBtn" class="btn" type="button">Open Section 1 Overview</button>` : ""}
+          <button id="heroStartBtn" class="btn btn-primary" type="button">Start Lab ${escapeHtml(firstChapterId)} — Maker Track →</button>
+          <button id="heroCliBtn" class="btn" type="button">Jump to Section 3 · CLI Developer</button>
+          <button id="heroAdminBtn" class="btn" type="button">Jump to Section 4 · Admin &amp; Governance</button>
         </div>
       </section>
 
@@ -929,12 +929,14 @@
     if (topDrawerBtn) topDrawerBtn.addEventListener("click", () => setDrawerOpen(true));
     const topStartBtn = document.getElementById("topStartBtn");
     if (topStartBtn) topStartBtn.addEventListener("click", () => navigateTo(firstChapterId));
-    const heroGuideBtn = document.getElementById("heroGuideBtn");
-    if (heroGuideBtn && firstSection && firstSection.knowledge) heroGuideBtn.addEventListener("click", () => navigateTo(`guide:${firstSection.slug}`));
     const heroStartBtn = document.getElementById("heroStartBtn");
     if (heroStartBtn) heroStartBtn.addEventListener("click", () => navigateTo(firstChapterId));
-    const heroSecBtn = document.getElementById("heroSecBtn");
-    if (heroSecBtn && firstSection) heroSecBtn.addEventListener("click", () => navigateTo(`sec:${firstSection.slug}`));
+    const cliSec = manifest.sections.find((s) => s.slug.includes("cli-developer"));
+    const adminSec = manifest.sections.find((s) => s.slug.includes("admin-governance"));
+    const heroCliBtn = document.getElementById("heroCliBtn");
+    if (heroCliBtn && cliSec) heroCliBtn.addEventListener("click", () => navigateTo(`sec:${cliSec.slug}`));
+    const heroAdminBtn = document.getElementById("heroAdminBtn");
+    if (heroAdminBtn && adminSec) heroAdminBtn.addEventListener("click", () => navigateTo(`sec:${adminSec.slug}`));
     const footerStartBtn = document.getElementById("footerStartBtn");
     if (footerStartBtn && firstSection) footerStartBtn.addEventListener("click", () => navigateTo(`sec:${firstSection.slug}`));
 
@@ -1098,6 +1100,63 @@
     ` : "";
 
     const renderGuideVisualForHeading = (secSlug, heading) => {
+      if (/maker-cowork/i.test(secSlug) && /One Runtime|Three First-Party/i.test(heading)) {
+        const stages = [
+          { n: "1", t: "Copilot Cowork", cmd: "App skill (GA)", sub: "Describe in chat + M365 docs" },
+          { n: "2", t: "Copilot Code", cmd: "Frontier Preview", sub: "Split Preview, Code & Canvas" },
+          { n: "3", t: "Copilot Studio", cmd: "Apps (Preview)", sub: "Q&A, Annotate & Data views" },
+          { n: "4", t: "One Portal", cmd: "managedapps.cloud.microsoft", sub: "Entra SSO + Pro-Dev handoff" },
+        ];
+        return `
+          <div class="flow-strip" aria-label="First-Party CMR Creation Surfaces">
+            ${stages.map((s) => `
+              <div class="flow-step">
+                <div class="flow-step-head"><span class="flow-step-num">${s.n}</span><strong>${s.t}</strong></div>
+                <code class="flow-step-cmd">${s.cmd}</code>
+                <span class="flow-step-sub">${s.sub}</span>
+              </div>
+            `).join("")}
+          </div>`;
+      }
+      if (/lovable/i.test(secSlug) && /Service Boundary/i.test(heading)) {
+        const layers = [
+          { tag: "Lovable", title: "Lovable Workspace (Outside Microsoft Tenant)", desc: "Project source code, chat history, and Lovable workspace connection metadata" },
+          { tag: "Auth Gate", title: "Entra `Lovable managed apps` + PPAC Toggles", desc: "User-delegated consent (`2679639a-...`) + CLI App Creation + External Artifacts enabled" },
+          { tag: "CMR Host", title: "Microsoft Copilot Managed Runtime (Your Tenant)", desc: "Published app at `managedapps.cloud.microsoft`, Entra SSO, ACP/DLP & MAC `All apps`" },
+        ];
+        return `
+          <div class="stack-diagram" aria-label="Lovable to CMR Service Boundary">
+            ${layers.map((l) => `
+              <div class="stack-layer">
+                <span class="stack-tag">${l.tag}</span>
+                <div class="stack-body">
+                  <strong>${formatInline(l.title)}</strong>
+                  <span>${formatInline(l.desc)}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>`;
+      }
+      if (/admin-governance/i.test(secSlug) && /Two-Layer Security Model/i.test(heading)) {
+        const layers = [
+          { tag: "MAC", title: "Microsoft 365 Admin Center (`admin.microsoft.com`)", desc: "`Apps > All apps` · Routed Environment Groups · `Monitor` & Alerts · `Copilot > Cost management`" },
+          { tag: "PPAC", title: "Power Platform Admin Center (`admin.powerplatform.microsoft.com`)", desc: "All Environment Groups · Classic DLP · CLI Creation & External Artifacts · Environment Routing" },
+          { tag: "Entra", title: "Microsoft Entra ID (`entra.microsoft.com`)", desc: "Admin Roles · Environment Security Groups · Conditional Access · `Lovable managed apps` consent" },
+          { tag: "Purview", title: "Microsoft Purview Audit (`purview.microsoft.com`)", desc: "Record Type `CopilotManagedRuntime` (`519`) · 11 documented lifecycle, sharing & quarantine events" },
+        ];
+        return `
+          <div class="stack-diagram" aria-label="Four CMR Administration Surfaces">
+            ${layers.map((l) => `
+              <div class="stack-layer">
+                <span class="stack-tag">${l.tag}</span>
+                <div class="stack-body">
+                  <strong>${formatInline(l.title)}</strong>
+                  <span>${formatInline(l.desc)}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>`;
+      }
       if (/cli-developer|copilot-managed-runtime/i.test(secSlug) && /Inner Loop|Git/i.test(heading)) {
         const stages = [
           { n: "1", t: "Local Dev", cmd: "ms app dev", sub: "Vite hot reload inside App Player" },
@@ -1387,7 +1446,7 @@
             <span>Lifecycle Diagram &amp; Command Reference</span>
             <span class="badge accent">Create/Init → Dev → Branch &amp; Preview → Deploy ↔ Rollback</span>
           </h3>
-          ${ch.id === "1.3" ? renderCmrGitLifecycleVisual() : ""}
+          ${ch.id === "3.3" ? renderCmrGitLifecycleVisual() : ""}
           ${renderMarkdownBlock(interpolate(ch.lifecycle))}
         </section>
       ` : ""}

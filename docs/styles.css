@@ -355,19 +355,21 @@ body {
 }
 
 .track-tabs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }
 
 .track-btn {
+  flex: 1 1 auto;
   background: var(--bg);
   color: var(--muted);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 5px 4px;
+  padding: 5px 5px;
   font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 

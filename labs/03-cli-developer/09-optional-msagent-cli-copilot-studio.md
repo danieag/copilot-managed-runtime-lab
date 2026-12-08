@@ -1,6 +1,6 @@
-# Lab 1.9 — Optional (Ignite Preview): Code-First Copilot Studio Agents with `msagent` CLI
+# Lab 3.9 — Optional (Ignite Preview): Code-First Copilot Studio Agents with `msagent` CLI
 
-> **Section:** 1 · CLI (Developer Track) | **Time:** ~15 min (pick any) | **Track:** Optional | **Mode:** Optional Bonus (Ignite Preview)
+> **Section:** 3 · CLI & SDK (Developer Track) | **Time:** ~15 min (pick any) | **Track:** Developer (Optional) | **Mode:** Optional Bonus (Ignite Preview)
 > **Plugins & Skills:** `Microsoft.Agents.Hosting.Cli` (`msagent`, .NET 10 global tool), optional `msagent-assistant` plugin (`microsoft/AgentHosting.Cli`)
 
 ## Goal
@@ -83,4 +83,4 @@ Give me a crisp, read-only comparison tailored to my lab journey covering:
 
 ## Next Step
 
-- Try optional **[Lab 1.10 — Maker-to-Pro-Dev Handoff: Create in Copilot Studio / Cowork / Code, Edit via `ms` CLI](10-optional-maker-to-prodev-handoff.md)** to pull a browser-created CMR app into VS Code / GitHub Copilot, polish it on a branch, and redeploy!
+- Try optional **[Lab 3.10 — Maker-to-Pro-Dev Handoff: Create in Copilot Studio / Cowork / Code, Edit via `ms` CLI](10-optional-maker-to-prodev-handoff.md)** to pull a browser-created CMR app into VS Code / GitHub Copilot, polish it on a branch, and redeploy!

@@ -1,7 +1,7 @@
-# Optional Sample Data — Contoso Equipment & Service Hub (For Lab 1.2)
+# Optional Sample Data — Contoso Equipment & Service Hub (For Lab 3.2)
 
 This folder holds **30 linked demo records** across the 4 relational Dataverse
-tables used in **Lab 1.2 — Cross-Environment Dataverse** (5 Asset Categories,
+tables used in **Lab 3.2 — Cross-Environment Dataverse** (5 Asset Categories,
 5 Site Locations, 12 Equipment Assets, and 8 Service Requests).
 
 > **Load Order:** `1. Asset Category` & `2. Site Location` *(Tier 0)* → `3. Equipment Asset` *(Tier 1)* → `4. Service Request` *(Tier 2)*

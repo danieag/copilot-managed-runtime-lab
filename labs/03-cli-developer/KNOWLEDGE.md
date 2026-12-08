@@ -1,6 +1,6 @@
 # CMR Apps — Knowledge & Architecture Guide
 
-Spend 3 minutes scanning the key takeaways below before starting Lab 1.1 — or click **See details** on any card whenever you want the full CLI flags, tables, and admin rules.
+Spend 3 minutes scanning the key takeaways below before starting Lab 3.1 — or click **See details** on any card whenever you want the full CLI flags, tables, and admin rules.
 
 ## 1. Why CMR Apps? (Use Cases & Build Paths)
 
@@ -16,7 +16,7 @@ Spend 3 minutes scanning the key takeaways below before starting Lab 1.1 — or 
 <summary>See more: 8 Real-World Enterprise Use Cases</summary>
 
 1. **Zero-Ops Internal Micro-Apps:** Shift handoff boards, field workbenches, or event trackers shipped with Entra SSO and zero Azure infrastructure.
-2. **Maker → Pro-Dev Handoff (Lab 1.10):** A teammate drafts an app in **Copilot Studio → Create apps**, **Copilot Cowork**, or **Copilot Code**, grants you `--access edit`, and you run `ms app clone --app <guid>` to polish, branch-preview, and redeploy it from VS Code / GitHub Copilot.
+2. **Maker → Pro-Dev Handoff (Lab 3.10):** A teammate drafts an app in **Copilot Studio → Create apps**, **Copilot Cowork**, or **Copilot Code**, grants you `--access edit`, and you run `ms app clone --app <guid>` to polish, branch-preview, and redeploy it from VS Code / GitHub Copilot.
 3. **Cross-Environment Dataverse Frontends:** Host your CMR App in a Dataverse-free Personal Developer Environment while binding live tables from `<YOUR_SOLUTION_NAME>` in `<YOUR_ENV_ALIAS>` (`--dataverse-environment-id`).
 4. **App-Owned Records via Fabric Database (Preview):** Add a managed relational database (`ms app add backend --provider fabric`) where sharing the app **automatically shares database access**.
 5. **Scoped Shared Connections:** Expose a shared SQL database via CMR's connection proxy with least-privilege `allowedActions` (e.g., `["get"]` only) — end users never need their own DB accounts.
@@ -54,7 +54,7 @@ Your coding agent calls the global **`ms` CLI** (`@microsoft/cmr-cli` v1.1+), wh
 When you run `ms app create` with no environment flag, CMR automatically places the app in your **Personal Developer Environment** (a Managed Environment with **no Dataverse initially**). With the CLI, you can also target a **shared team Managed Environment** using `--environment-id <guid>`.
 
 > [!TIP] Default Rule of Thumb for This Lab
-> Let **Lab 1.1** use your default **Personal Developer Environment** (zero extra setup) — then in **Lab 1.2**, bind your existing **`<YOUR_SOLUTION_NAME>`** Dataverse tables from **`<YOUR_ENV_ALIAS>`** across environments!
+> Let **Lab 3.1** use your default **Personal Developer Environment** (zero extra setup) — then in **Lab 3.2**, bind your existing **`<YOUR_SOLUTION_NAME>`** Dataverse tables from **`<YOUR_ENV_ALIAS>`** across environments!
 
 > [!WARNING] No In-Place "Move App" Command Today
 > `ms app deploy` always deploys to the single `environmentId` in `ms.config.json`. To promote across Dev → Test → Prod, teams either use **branches & Preview URLs in one shared Managed Env**, re-host via **`ms app init --environment-id <target>`**, or automate multi-env builds via **`--repo none` + GitHub Actions**.
@@ -220,11 +220,11 @@ CMR governance spans **Microsoft 365 Admin Center (MAC)** and **Power Platform A
 
 ## 9. Agents on CMR: Calling Agents, `msagent` CLI (Preview) & Code Agents
 
-CMR connects to Microsoft's agent ecosystem in **three ways** — calling agents from your web app (Lab 1.7), building Git-backed Copilot Studio agents locally with **`msagent`** (Lab 1.9), and hosting custom **Code Agents** (Early Access):
+CMR connects to Microsoft's agent ecosystem in **three ways** — calling agents from your web app (Lab 3.7), building Git-backed Copilot Studio agents locally with **`msagent`** (Lab 3.9), and hosting custom **Code Agents** (Early Access):
 
-> [!TIP] `msagent` (Lab 1.9) vs. Copilot Studio MCP
+> [!TIP] `msagent` (Lab 3.9) vs. Copilot Studio MCP
 > - **Copilot Studio MCP** *(see [`danieag/power-platform-cmr-labs`](https://github.com/danieag/power-platform-cmr-labs))*: Fastest cloud-native authoring with zero local files.
-> - **Lab 1.9 (`msagent` CLI, Preview):** Code-first Git YAML/JSON diffs, PR reviews, CSV & AI-generated evaluations, and named `dev` → `test` → `prod` deployments!
+> - **Lab 3.9 (`msagent` CLI, Preview):** Code-first Git YAML/JSON diffs, PR reviews, CSV & AI-generated evaluations, and named `dev` → `test` → `prod` deployments!
 
 <details>
 <summary>See more: Calling Agents (`/add-mcscopilot`, `/add-workiq`), `msagent` CLI & Code Agents</summary>

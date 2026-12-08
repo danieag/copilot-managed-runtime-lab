@@ -1,33 +1,35 @@
 # Welcome — Copilot Managed Runtime Lab
 
-Master **Microsoft Copilot Managed Runtime (CMR)** end to end — Microsoft's
-generally available hosting, data, AI, and governance runtime for internal
-Microsoft 365 apps and agents — using real, ready-to-paste prompts in **GitHub
-Copilot** or **Claude Code**.
+Master **Microsoft Copilot Managed Runtime (CMR)** end to end — across every
+maker surface, partner builder, pro-code CLI workflow, and enterprise IT
+governance control — using real, ready-to-paste prompts verified against
+official Microsoft Learn and Lovable documentation.
 
 ## How It Works (4 Quick Steps)
 
-1. **Install prerequisites once:** Install Node.js `24.11+`, Git `2.27+`, global `@microsoft/cmr-cli` (`ms`), and the official `copilot-managed-runtime` plugin via [`danieag/power-platform-cmr-setup`](https://github.com/danieag/power-platform-cmr-setup).
-2. **Start with the Knowledge Guide:** Spend 3 minutes reading the **[CMR Knowledge & Architecture Guide](01-cli-developer/KNOWLEDGE.md)** for a plain-English tour of environments, Git previews, cross-environment Dataverse, sharing, governance, and agents.
-3. **Personalize the top bar (optional for Dataverse):** If you plan to run Lab 1.2's cross-environment Dataverse step, set your **Environment Alias**, **Solution Name** (`ContosoEquipmentHub`), and **Prefix** (`dny`) once — every **Copy Prompt** updates automatically.
-4. **Paste, review & approve:** Every prompt stays local-dev-first (`ms app dev`) and asks for your explicit confirmation before cloud deploys, sharing changes, or cleanup.
+1. **Pick your persona track:** Filter the sidebar by **Maker** (Cowork · Code · Copilot Studio), **Lovable** (Partner Builder), **Developer** (`ms` CLI & SDK), or **Admin** (MAC · PPAC · Entra · Purview) — every section is modular and self-contained!
+2. **Scan the 3-minute Knowledge Guide first:** Each of the 4 sections opens with a plain-English **Knowledge & Architecture Guide** covering licensing, data boundaries, and platform rules.
+3. **Personalize the top bar (optional for Dataverse):** If you plan to connect cross-environment Dataverse tables in Labs 1.3, 2.2, or 3.2, set your **Environment Alias**, **Solution Name** (`ContosoEquipmentHub`), and **Prefix** (`dny`) once — every **Copy Prompt** across all **25 labs** updates automatically.
+4. **Paste, review & approve:** Browser labs give ready-to-paste prompts for Cowork, Copilot Code, Copilot Studio, and Lovable; CLI & Admin labs stay local/read-only first and require explicit confirmation before deploying, sharing, or mutating tenant settings.
 
-## One Governed Runtime, Multiple Tracks
+## One Governed Runtime, Four Hands-On Tracks
 
-Every build path in Copilot Managed Runtime — from chat-prompted business apps
-to pro-code Git repositories — deploys onto the **exact same governed runtime**
-(`managedapps.cloud.microsoft`) with Entra ID SSO, Content Security Policy
-(CSP), connector ACP/DLP, and Purview auditing:
+Every build path in Copilot Managed Runtime — from a 60-second chat prompt in
+Copilot Cowork to a GitHub Enterprise CI/CD pipeline — deploys onto the **exact
+same governed runtime** (`managedapps.cloud.microsoft`) with Entra ID SSO,
+15-directive Content Security Policy (CSP), connector ACP/DLP, and Purview
+Audit (`519`):
 
-- **Developer CLI Track (Live Now — Section 1):** Build **Technician Shift Workbench** with `@microsoft/cmr-cli` (`ms`) and the 25 official `copilot-managed-runtime` skills — covering local dev, cross-environment Dataverse, M365 connectors, Git branching + Cloud Preview + instant short-SHA rollback, `play`/`edit` sharing, `ms app clone`, `/init-app`, Fabric BaaS (Preview), Work IQ & Copilot Studio, GitHub CI/CD, `msagent` CLI, and Maker-to-Pro-Dev handoff.
-- **Upcoming Tracks (Coming Next):** Dedicated hands-on sections for **Copilot Studio, Copilot Cowork & Copilot Code**, **Lovable** partner apps, additional **CLI (Developer)** scenarios, and the **Admin & Governance** track (MAC vs. PPAC, Environment Groups, ACP/DLP, CSP, Copilot Credits & Purview).
+- **Section 1 · Maker Track (4 Labs):** Build, refine, publish, and share apps in **Copilot Cowork** *(GA)*, **Copilot Code** *(Frontier Preview)*, and **Copilot Studio Apps** *(Preview)*, then verify unified discovery at `managedapps.cloud.microsoft` and Maker-to-Pro-Dev handoff.
+- **Section 2 · Lovable Partner Track (3 Labs):** Configure **Lovable managed apps** Entra consent & PPAC External Artifacts, build & preview with live SharePoint or cross-env Dataverse data, publish to CMR, and review the 6-step revocation runbook.
+- **Section 3 · CLI & SDK Developer Track (12 Labs):** Master `@microsoft/cmr-cli` (`ms` v1.1+) and all 25 official `copilot-managed-runtime` skills — cross-env Dataverse, Git branching + Cloud Preview + instant short-SHA rollback, `ms app clone`, `/init-app`, Fabric BaaS, Work IQ, GitHub CI/CD, `msagent` CLI, Application Insights + CSP debugging, and Shared Connections proxy.
+- **Section 4 · Admin & Governance Track (6 Labs):** Master Day-0 governance, Entra Roles & Power Platform RBAC, controlling all 5 creation surfaces, ACP + Classic DLP + CSP, Copilot Credits FinOps (Build vs. Run), centralized `All apps` inventory + Block/Unblock + `ms admin` owner handover, MAC Monitor Low-Latency Alerts, and Purview Audit (`519`).
 
 ## Tracks & Sections at a Glance
 
-| Section | Track | Status | What You'll Build & Learn |
+| Section | Track | Chapters | What You'll Build & Learn |
 | --- | --- | --- | --- |
-| **1 · CLI (Developer Track)** | Developer (`ms` CLI + Plugin) | **Live Now (10 Labs + Guide)** | Full pro-dev lifecycle: scaffold, cross-env Dataverse & M365, Git preview/deploy/rollback, sharing & `ms app clone`, `/init-app`, Fabric BaaS, AI connectors, GitHub CI/CD, `msagent` CLI, and Maker→Pro-Dev handoff. |
-| **Copilot Studio, Cowork & Code** | Maker / AI Builders | *Planned Next* | Prompt-driven CMR apps in Copilot Cowork, visual apps in Copilot Studio, Frontier Copilot Code, and seamless Git handoff. |
-| **Lovable** | Partner AI Builder | *Planned Next* | Build and publish Lovable apps inside governed Copilot Managed Runtime environments. |
-| **CLI (Developer) Expansion** | Developer | *Planned Next* | Advanced pro-dev workflows, custom connectors, and team engineering patterns. |
-| **Admin & Governance** | Admin (MAC + PPAC) | *Planned Next* | Environment routing & groups, ACP vs. classic DLP, CSP tuning, Copilot Credits & monitoring, Purview auditing (`519`), and owner handover. |
+| **1 · Copilot Cowork, Code & Studio** | **Maker** | 4 Labs + Guide | No-code / chat-driven CMR apps in Cowork (GA), Copilot Code (Frontier), and Copilot Studio (Preview) + unified portal & handoff. |
+| **2 · Lovable on CMR** | **Lovable** | 3 Labs + Guide | Tenant Entra consent & PPAC setup, Lovable CMR app build & cross-env data preview, publish to CMR, MAC oversight & revocation runbook. |
+| **3 · CLI & SDK** | **Developer** | 12 Labs + Guide | Full pro-dev lifecycle: scaffold, cross-env Dataverse & M365, Git preview/deploy/rollback, sharing & `ms app clone`, `/init-app`, Fabric BaaS, AI connectors, CI/CD, `msagent`, App Telemetry/CSP & Shared Connections proxy. |
+| **4 · Admin & Governance** | **Admin** | 6 Labs + Guide | MAC vs. PPAC roles & routing, 5 creation controls, 19 connectors / 12 MCPs / ACP + DLP / 15-directive CSP, Copilot Credits FinOps, `All apps` quarantine & `ms admin` handover, Monitor Low-Latency Alerts & Purview (`519`). |

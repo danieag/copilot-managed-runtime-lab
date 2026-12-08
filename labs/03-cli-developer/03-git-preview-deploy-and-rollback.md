@@ -1,6 +1,6 @@
-# Lab 1.3 — Git Inner Loop: Branching, App Branding, Cloud Preview, Deploy & Rollback
+# Lab 3.3 — Git Inner Loop: Branching, App Branding, Cloud Preview, Deploy & Rollback
 
-> **Section:** 1 · CLI (Developer Track) | **Time:** ~12 min | **Track:** Core | **Mode:** Standalone or Linked
+> **Section:** 3 · CLI & SDK (Developer Track) | **Time:** ~12 min | **Track:** Developer | **Mode:** Standalone or Linked
 > **Plugins & Skills:** `copilot-managed-runtime` (`/play`, `/deploy`), `ms` CLI (`set-setting`, `get-settings`, `build-status`)
 
 ## Goal
@@ -46,7 +46,7 @@ flowchart LR
 
 ## Copy Prompt
 
-> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (`Run Lab 1.3` also works as a shortcut).
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (`Run Lab 3.3` also works as a shortcut).
 
 ### Prompt 1 — App Branding, Feature Branch & Cloud Preview (Before Deploying Live!)
 
@@ -54,7 +54,7 @@ flowchart LR
 Inside workspaces/technician-shift-workbench, walk me through CMR's Git-native branching, branding, and cloud Preview workflow (do NOT deploy to live yet!):
 
 1. Run `ms app get-settings --json` to show my current app settings (e.g., `show-header`). Ask if I want to keep `show-header: true` or toggle it with `ms app set-setting --show-header false`, and add a clean Contoso Equipment icon file under `public/contoso-workbench-icon.png` wired via `"iconPath": "public/contoso-workbench-icon.png"` in `ms.config.json`.
-2. Ensure `main` has a clean baseline commit of our Lab 1.2 app and push `main` to `origin` (`git push -u origin main`), recording the baseline 7-character commit SHA (`V1_SHA`).
+2. Ensure `main` has a clean baseline commit of our Lab 3.2 app and push `main` to `origin` (`git push -u origin main`), recording the baseline 7-character commit SHA (`V1_SHA`).
 3. Create and switch to a feature branch `feat/shift-banner-v2`, add a subtle visible "Release v2 · Preview Verified" badge in the Workbench header, verify `npm run build` succeeds (0 errors), commit, and push the branch (`git push -u origin feat/shift-banner-v2`).
 4. Use `/play` (`ms app play --mode preview --branch feat/shift-banner-v2 --no-browser`) and check `ms app build-status` to give me the cloud-hosted branch Preview URL (`.../branch/feat%2Fshift-banner-v2`) so I can verify the cloud build before anything goes live!
 5. Briefly explain how CMR's native Git pre-push Secret Scanning works (and when `.grs/secrets-allowlist.json` is used for false positives vs. rotating/rewriting history for real secrets).
@@ -93,4 +93,4 @@ Now that I verified the cloud branch Preview of workspaces/technician-shift-work
 
 ## Next Step
 
-- Continue to **[Lab 1.4 — Sharing (`play` vs. `edit`), Cloning Existing Apps, Share Links & Ownership](04-sharing-cloning-and-collaboration.md)** — learn how to share apps safely, grant edit access, and clone & edit an existing CMR app!
+- Continue to **[Lab 3.4 — Sharing (`play` vs. `edit`), Cloning Existing Apps, Share Links & Ownership](04-sharing-cloning-and-collaboration.md)** — learn how to share apps safely, grant edit access, and clone & edit an existing CMR app!

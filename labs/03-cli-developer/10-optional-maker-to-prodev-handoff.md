@@ -1,6 +1,6 @@
-# Lab 1.10 — Optional: Maker-to-Pro-Dev Handoff — Create in Copilot Studio / Cowork / Code, Edit via `ms` CLI
+# Lab 3.10 — Optional: Maker-to-Pro-Dev Handoff — Create in Copilot Studio / Cowork / Code, Edit via `ms` CLI
 
-> **Section:** 1 · CLI (Developer Track) | **Time:** ~10 min | **Track:** Optional | **Mode:** Optional Bonus (Standalone — No Dataverse Needed!)
+> **Section:** 3 · CLI & SDK (Developer Track) | **Time:** ~10 min | **Track:** Developer (Optional) | **Mode:** Optional Bonus (Standalone — No Dataverse Needed!)
 > **Plugins & Skills:** `copilot-managed-runtime` (`/list-apps`, `/dev`, `/play`, `/deploy`, `/delete-app`), `ms` CLI (`app list --permission edit`, `app clone`)
 
 ## Goal
@@ -73,4 +73,4 @@ Walk me through the Maker-to-Pro-Dev handoff workflow in Copilot Managed Runtime
 
 ## Next Step
 
-- **Section 1 · CLI (Developer Track) complete!** Return to the **[Welcome & Lab Overview](../WELCOME.md)** or watch this repository for upcoming sections covering **Copilot Studio, Cowork & Code**, **Lovable**, and the **Admin & Governance** track!
+- Explore the new pro-dev deep dives in **[Lab 3.11 — Optional: App Telemetry (Application Insights), CSP Debugging & CLI Telemetry](11-optional-telemetry-app-insights-and-csp.md)** and **[Lab 3.12 — Optional: Shared Connections (`allowedActions` Proxy) & Official Samples](12-optional-shared-connections-proxy-and-samples.md)** — or advance to **[Section 4 · Admin & Governance Track](../04-admin-governance/README.md)**!

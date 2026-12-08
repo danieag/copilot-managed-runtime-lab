@@ -1,6 +1,6 @@
-# Lab 1.4 — Sharing (`play` vs. `edit`), Cloning Existing Apps, Share Links & Ownership
+# Lab 3.4 — Sharing (`play` vs. `edit`), Cloning Existing Apps, Share Links & Ownership
 
-> **Section:** 1 · CLI (Developer Track) | **Time:** ~12 min | **Track:** Core | **Mode:** Standalone or Linked
+> **Section:** 3 · CLI & SDK (Developer Track) | **Time:** ~12 min | **Track:** Developer | **Mode:** Standalone or Linked
 > **Plugins & Skills:** `copilot-managed-runtime` (`/share`, `/share-link`, `/list-apps`, `/dev`, `/play`, `/deploy`), `ms` CLI (`clone`, `info`, `admin`)
 
 ## Goal
@@ -20,7 +20,7 @@ Master **every collaboration and sharing model** in Copilot Managed Runtime:
 
 ## Copy Prompt
 
-> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (`Run Lab 1.4` also works as a shortcut).
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (`Run Lab 3.4` also works as a shortcut).
 
 ### Prompt 1 — Inspect Inventory, Named Sharing (`play` vs. `edit`) & Revocable Share Links
 
@@ -53,7 +53,7 @@ Let's practice the exact workflow a developer uses to connect to an existing CMR
 ## What to Expect & Approvals
 
 - **Every ACL change asks approval first:** `/share` and `/share-link` always display the exact principals or link IDs and wait for your explicit confirmation before mutating permissions.
-- **Remember the golden rule — App sharing ≠ data sharing:** Sharing **Technician Shift Workbench** lets colleagues open the app UI, while Dataverse (`<YOUR_ENV_ALIAS>`), Outlook, Teams, and Office 365 Users still enforce each user's own Entra ID permissions (unless you use a Shared Connection or **Fabric BaaS** from Lab 1.6!).
+- **Remember the golden rule — App sharing ≠ data sharing:** Sharing **Technician Shift Workbench** lets colleagues open the app UI, while Dataverse (`<YOUR_ENV_ALIAS>`), Outlook, Teams, and Office 365 Users still enforce each user's own Entra ID permissions (unless you use a Shared Connection or **Fabric BaaS** from Lab 3.6!).
 - **Collaborating on Cowork / Copilot Studio apps:** Apps created in Copilot Cowork or Copilot Studio are native Git-backed CMR apps too — once the maker grants you `--access edit`, the exact `ms app list --permission edit` → `ms app clone --app <guid>` workflow in Prompt 2 lets you pull them straight into VS Code or GitHub Copilot!
 - **GitHub-backed apps difference:** If an app uses `--repo <github-url>`, `ms app clone` does not apply — collaborators get repo access in GitHub and use standard `git clone <url>`.
 
@@ -72,4 +72,4 @@ Let's practice the exact workflow a developer uses to connect to an existing CMR
 
 ## Next Step
 
-- Continue to **[Lab 1.5 — Bring an Existing Web App (`/init-app`), Troubleshooting & Safe Cleanup](05-init-existing-app-troubleshoot-and-cleanup.md)** — learn how to onboard an existing non-CMR React/Vite app without overwriting its code!
+- Continue to **[Lab 3.5 — Bring an Existing Web App (`/init-app`), Troubleshooting & Safe Cleanup](05-init-existing-app-troubleshoot-and-cleanup.md)** — learn how to onboard an existing non-CMR React/Vite app without overwriting its code!

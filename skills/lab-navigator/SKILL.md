@@ -36,14 +36,18 @@ skills**.
 3. **Never install or invoke `npx ms`:** always verify global `@microsoft/cmr-cli`
    (`ms --version >= 1.1.0`).
 4. **Keep onboarding lightweight — Dataverse & `power-platform-router` are optional.**
-   - Learners can start immediately at **Lab 1.1** using their Personal
-     Developer Environment (`ms auth status`).
-   - When reaching **Lab 1.2 (Cross-Environment Dataverse)**, resolve
-     `<YOUR_ENV_ALIAS>` via `power-platform-router` if installed, or via the
-     learner's active `pac` / Dataverse CLI / MCP setup — blocking only
-     `Production` environments as a safety guardrail. Offer the bundled
-     optional starter solution (`assets/starter-solution/`) + `Seed-SampleData.ps1`
-     if the learner doesn't already have `ContosoEquipmentHub` tables.
+   - Learners can start at **Section 1 (Maker Track — Lab 1.1)** with zero local
+     CLI setup, jump straight into **Section 2 (Lovable — Lab 2.1)**, start
+     **Section 3 (CLI Developer — Lab 3.1)** using their Personal Developer
+     Environment (`ms auth status`), or start **Section 4 (Admin & Governance —
+     Lab 4.1)**!
+   - When reaching **Lab 3.2 (Cross-Environment Dataverse)** (or optional
+     Dataverse steps in Labs 1.3 / 2.2), resolve `<YOUR_ENV_ALIAS>` via
+     `power-platform-router` if installed, or via the learner's active `pac` /
+     Dataverse CLI / MCP setup — blocking only `Production` environments as a
+     safety guardrail. Offer the bundled optional starter solution
+     (`assets/starter-solution/`) + `Seed-SampleData.ps1` if the learner
+     doesn't already have `ContosoEquipmentHub` tables.
 5. **Never invent or bypass approvals.** Keep every confirmation gate required
    by the product plugins before creating/deleting apps, deploying to live,
    modifying sharing/links, importing starter solutions, or running billable
@@ -71,16 +75,31 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
 
 | ID | Track | File |
 | --- | --- | --- |
-| `1.1` | Core | `labs/01-cli-developer/01-prereqs-auth-env-and-scaffold.md` |
-| `1.2` | Core | `labs/01-cli-developer/02-cross-env-dataverse-and-connectors.md` |
-| `1.3` | Core | `labs/01-cli-developer/03-git-preview-deploy-and-rollback.md` |
-| `1.4` | Core | `labs/01-cli-developer/04-sharing-cloning-and-collaboration.md` |
-| `1.5` | Core | `labs/01-cli-developer/05-init-existing-app-troubleshoot-and-cleanup.md` |
-| `1.6` | Optional | `labs/01-cli-developer/06-optional-fabric-backend-and-app-state.md` |
-| `1.7` | Optional | `labs/01-cli-developer/07-optional-ai-connectors-and-shared-policies.md` |
-| `1.8` | Optional | `labs/01-cli-developer/08-optional-github-and-cicd-actions.md` |
-| `1.9` | Optional | `labs/01-cli-developer/09-optional-msagent-cli-copilot-studio.md` |
-| `1.10` | Optional | `labs/01-cli-developer/10-optional-maker-to-prodev-handoff.md` |
+| `1.1` | Maker | `labs/01-maker-cowork-code-studio/01-copilot-cowork-build-app.md` |
+| `1.2` | Maker | `labs/01-maker-cowork-code-studio/02-copilot-code-frontier-app.md` |
+| `1.3` | Maker | `labs/01-maker-cowork-code-studio/03-copilot-studio-create-apps.md` |
+| `1.4` | Maker | `labs/01-maker-cowork-code-studio/04-unified-portal-and-prodev-handoff.md` |
+| `2.1` | Lovable | `labs/02-lovable/01-tenant-and-workspace-setup.md` |
+| `2.2` | Lovable | `labs/02-lovable/02-build-connect-and-preview.md` |
+| `2.3` | Lovable | `labs/02-lovable/03-publish-share-and-revoke-runbook.md` |
+| `3.1` | Developer | `labs/03-cli-developer/01-prereqs-auth-env-and-scaffold.md` |
+| `3.2` | Developer | `labs/03-cli-developer/02-cross-env-dataverse-and-connectors.md` |
+| `3.3` | Developer | `labs/03-cli-developer/03-git-preview-deploy-and-rollback.md` |
+| `3.4` | Developer | `labs/03-cli-developer/04-sharing-cloning-and-collaboration.md` |
+| `3.5` | Developer | `labs/03-cli-developer/05-init-existing-app-troubleshoot-and-cleanup.md` |
+| `3.6` | Developer (Optional) | `labs/03-cli-developer/06-optional-fabric-backend-and-app-state.md` |
+| `3.7` | Developer (Optional) | `labs/03-cli-developer/07-optional-ai-connectors-and-shared-policies.md` |
+| `3.8` | Developer (Optional) | `labs/03-cli-developer/08-optional-github-and-cicd-actions.md` |
+| `3.9` | Developer (Optional) | `labs/03-cli-developer/09-optional-msagent-cli-copilot-studio.md` |
+| `3.10` | Developer (Optional) | `labs/03-cli-developer/10-optional-maker-to-prodev-handoff.md` |
+| `3.11` | Developer (Optional) | `labs/03-cli-developer/11-optional-telemetry-app-insights-and-csp.md` |
+| `3.12` | Developer (Optional) | `labs/03-cli-developer/12-optional-shared-connections-proxy-and-samples.md` |
+| `4.1` | Admin | `labs/04-admin-governance/01-roles-routing-and-default-governance.md` |
+| `4.2` | Admin | `labs/04-admin-governance/02-governing-creation-surfaces.md` |
+| `4.3` | Admin | `labs/04-admin-governance/03-connectors-csp-sharing-and-fabric.md` |
+| `4.4` | Admin | `labs/04-admin-governance/04-licensing-and-copilot-credits.md` |
+| `4.5` | Admin | `labs/04-admin-governance/05-inventory-quarantine-and-owner-handover.md` |
+| `4.6` | Admin (Optional) | `labs/04-admin-governance/06-monitoring-alerts-and-purview-audit.md` |
 
 ---
 
@@ -140,9 +159,11 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
      when `open_canvas` is available, and confirm that local lab progress has
      been reset (ready for `Start lab` at Lab 1.1).
 - If `~/.copilot/copilot-managed-runtime-lab-state.json` does not exist yet and
-  the user says **"Start lab"** or **"Next step"**: recommend the 3-minute
-  `labs/01-cli-developer/KNOWLEDGE.md` guide and start at **Lab 1.1**
-  (`labs/01-cli-developer/01-prereqs-auth-env-and-scaffold.md`).
+  the user says **"Start lab"** or **"Next step"**: ask which track they want
+  to start with — **Section 1 · Maker Track** (Lab 1.1, default), **Section 2 ·
+  Lovable** (Lab 2.1), **Section 3 · CLI Developer** (Lab 3.1), or **Section 4 ·
+  Admin & Governance** (Lab 4.1) — and recommend that section's short
+  `KNOWLEDGE.md` guide first!
 
 ### 2. Run the Selected Chapter
 

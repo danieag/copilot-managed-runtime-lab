@@ -1,6 +1,6 @@
-# Lab 1.8 — Optional: Enterprise GitHub Integration & Multi-Environment CI/CD (GitHub Actions)
+# Lab 3.8 — Optional: Enterprise GitHub Integration & Multi-Environment CI/CD (GitHub Actions)
 
-> **Section:** 1 · CLI (Developer Track) | **Time:** ~10 min (pick any) | **Track:** Optional | **Mode:** Optional Bonus (Pick Any)
+> **Section:** 3 · CLI & SDK (Developer Track) | **Time:** ~10 min (pick any) | **Track:** Developer (Optional) | **Mode:** Optional Bonus (Pick Any)
 > **Plugins & Skills:** `ms` CLI (`pack`, `git auth refresh`, `--repo`), Official CMR GitHub Actions (`install-ms-cli`, `ms-app-pack`, `ms-app-deploy`)
 
 ## Goal
@@ -65,4 +65,4 @@ Prepare a tailored step-by-step setup guide (and run read-only `ms git --help` /
 
 ## Next Step
 
-- Continue to **[Lab 1.9 — Optional (Ignite Preview): Code-First Copilot Studio Agents with `msagent` CLI](09-optional-msagent-cli-copilot-studio.md)**!
+- Continue to **[Lab 3.9 — Optional (Ignite Preview): Code-First Copilot Studio Agents with `msagent` CLI](09-optional-msagent-cli-copilot-studio.md)**!
