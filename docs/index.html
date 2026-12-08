@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copilot Managed Runtime Lab</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("cmr_lab_theme_v1");
+        const theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261208a" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <button id="drawerToggle" class="drawer-toggle" type="button" aria-label="Open chapters menu" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span>Chapters</span>
+        </button>
+        <div class="brand-badge">CMR</div>
+        <div>
+          <h1>Copilot Managed Runtime Lab</h1>
+          <p class="subtitle">Hands-on Microsoft CMR Labs · Copy personalized prompts &amp; auto-advance step by step</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="author-credit" href="https://github.com/danieag" target="_blank" rel="noopener" title="Built by Daniel Aghajani (@danieag)">Built by <strong>Daniel Aghajani</strong></a>
+        <div class="progress-pill" title="Completed chapters stored locally in this browser">
+          <span id="progressText">0 / 0 done</span>
+          <div class="progress-bar"><div id="progressFill"></div></div>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Switch light / dark theme">
+          <span id="themeIcon" class="theme-icon" aria-hidden="true"></span>
+          <span id="themeLabel">Light</span>
+        </button>
+        <button id="topbarResetBtn" class="reset-topbar-btn" type="button" title="Reset saved lab progress">Reset lab</button>
+      </div>
+    </div>
+    <div class="personalizer" aria-label="Prompt Personalizer">
+      <label class="field" title="Optional Dataverse environment alias for Lab 1.2 cross-env binding">
+        <span>Environment Alias</span>
+        <input id="envAlias" type="text" placeholder="my-lab-env" autocomplete="off" />
+      </label>
+      <label class="field" title="Optional Dataverse solution name for Lab 1.2">
+        <span>Solution Name</span>
+        <input id="solutionName" type="text" placeholder="ContosoEquipmentHub" autocomplete="off" />
+      </label>
+      <label class="field field-sm" title="Default: dny (matches the optional bundled starter solution zip)">
+        <span>Prefix</span>
+        <input id="publisherPrefix" type="text" placeholder="dny" maxlength="8" autocomplete="off" />
+      </label>
+    </div>
+  </header>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Chapters Navigation">
+      <div class="sidebar-drawer-header">
+        <strong>All Lab Chapters</strong>
+        <button id="drawerClose" class="drawer-close" type="button" aria-label="Close chapters menu">✕</button>
+      </div>
+      <div class="filter-bar">
+        <input id="searchInput" type="search" placeholder="Filter chapters or skills..." aria-label="Filter chapters or skills" />
+        <div class="track-tabs" role="tablist">
+          <button class="track-btn active" data-track="all" type="button">All</button>
+          <button class="track-btn" data-track="Core" type="button">Core</button>
+          <button class="track-btn" data-track="Optional" type="button">Optional</button>
+        </div>
+      </div>
+      <nav id="navTree" class="nav-tree" aria-label="Lab Chapters"></nav>
+      <div class="sidebar-footer">
+        <a id="setupLink" href="https://github.com/danieag/power-platform-cmr-setup" target="_blank" rel="noopener">Prerequisites Setup Repo ↗</a>
+        <button id="resetProgressBtn" class="link-btn" type="button">Reset lab</button>
+      </div>
+      <div class="sidebar-author-footer">
+        <a href="https://github.com/danieag" target="_blank" rel="noopener">Built by <strong>Daniel Aghajani</strong></a>
+      </div>
+    </aside>
+
+    <main id="chapterView" class="content" aria-live="polite"></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" aria-describedby="resetModalDesc" aria-hidden="true">
+    <div class="modal-card">
+      <h3 id="resetModalTitle">Reset lab progress</h3>
+      <p id="resetModalDesc" class="modal-lead"><strong>Progress from labs will be removed.</strong></p>
+      <p class="modal-note">Paste the prompt below into your AI agent session to clear your saved state (<code>~/.copilot/copilot-managed-runtime-lab-state.json</code>) and reset this portal together. Your cloud CMR apps and Power Platform environments are <strong>not</strong> deleted.</p>
+      <pre class="prompt-pre modal-prompt">Reset lab</pre>
+      <div class="modal-actions">
+        <button id="resetCancelBtn" class="btn" type="button">Close</button>
+        <button id="resetCopyAgentBtn" class="btn btn-primary" type="button" title="Copy 'Reset lab' prompt for your AI agent session">Copy "Reset lab"</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" aria-hidden="true">
+    <div class="lightbox-inner">
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close preview">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="labs-data.js?v=20261208a"></script>
+  <script src="app.js?v=20261208a"></script>
+</body>
+</html>
