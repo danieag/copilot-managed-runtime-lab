@@ -48,6 +48,10 @@ Managed Runtime across your tenant:
      - `DeletedCopilotManagedRuntimeApp`
    - Run **Search**, open an event to inspect `copilotmanagedruntime.analytics.resource.app.id`, `enduser.principal_name`, `quarantine.state`, `permission.role`, `build.id`, and `telemetry_correlation.id`, and click **Export** for CSV evidence! *(For automated SIEM ingestion, pull Record Type `519` via the Office 365 Management Activity API. Note: raw `git push` events are not audited in Purview — use GHEC `--repo` if Git-level audit logs are required!)*
 
+## Visual Preview
+
+![MAC Apps → Monitor — Operational Health, Triggered Alerts, Alert Rules & + New Alert](../../docs/images/sec04-mac-monitor.png)
+
 ## Copy Prompt
 
 > **How to run:** Paste this prompt into GitHub Copilot / Claude Code to generate ready-to-paste **Microsoft Purview Audit search strings**, a **SIEM / SOC Incident Investigation Playbook**, and a recommended **MAC Monitor Alert Rule Starter Pack** (100% read-only!).

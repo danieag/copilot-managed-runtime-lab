@@ -41,6 +41,10 @@ Managed Runtime:
 5. **Step 5 — Configure the Lovable Workspace:**
    - As a Lovable workspace admin, open **Connectors → Admin settings → App + chat connectors** → find **Microsoft Copilot Managed Runtime** and change **Who can create connections and clients** from `No one` / `Admins` to **`Admins`** or **`Editors & admins`** for approved makers.
 
+## Visual Preview
+
+![PPAC Copilot Managed Runtime Settings — External Artifacts & CLI App Creation Toggles](../../docs/images/sec04-ppac-managed-apps.png)
+
 ## Copy Prompt
 
 > **How to run:** Paste this prompt into GitHub Copilot / Claude Code to run a safe, **read-only readiness & preflight audit** for Lovable on CMR (verifying your target environment GUID, tenant ID, consent URL, and connector baseline without modifying any tenant settings until you confirm!).

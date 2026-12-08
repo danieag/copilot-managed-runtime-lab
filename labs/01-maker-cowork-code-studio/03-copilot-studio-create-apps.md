@@ -35,6 +35,10 @@ Dataverse table**), and **Publish & Share** cleanly!
    - Open the app dropdown → **Data** and **Connections** to verify the live connector and confirm you are no longer running on sample/browser-local storage.
 4. **Publish & Share:** Test the connected CRUD flow in preview → select **Publish** → review any build/connection/policy validation messages → confirm publish → select **Share** (choosing specific people, a security/M365 group, or an org link if allowed by policy).
 
+## Visual Preview
+
+![Microsoft Copilot Studio Apps (Preview) — Personal Environment App Catalog & New App Creation](../../docs/images/sec01-copilot-studio-apps.png)
+
 ## Copy Prompt
 
 > **How to run:** Paste **Prompt 1** into **Copilot Studio → Home → App** (`https://copilotstudio.microsoft.com/`), test the generated preview, then pick **Prompt 2A (SharePoint List)** OR **Prompt 2B (Existing Dataverse Table)** to wire live organizational data!

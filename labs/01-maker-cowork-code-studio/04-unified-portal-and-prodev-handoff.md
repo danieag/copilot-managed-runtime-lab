@@ -28,6 +28,10 @@ pro-code engineering**:
 2. **Inspect Sharing & Access Controls in the Portal:** Open one of your published apps from the portal, inspect its sharing options (specific people, security groups, or revocable org link if enabled by your admin), and verify how runtime license/credit coverage works for recipients.
 3. **Bridge to Pro-Dev (`ms app list --permission edit` → `ms app clone`):** Because every first-party maker app is backed by a real platform-managed Git repository (`ms.config.json` + React + Vite), a developer with **Edit** access can list it, clone it locally, test changes on a feature branch via a Cloud Preview URL, and redeploy live in place — covered hands-on right here (or in full detail in **[Lab 3.10](../03-cli-developer/10-optional-maker-to-prodev-handoff.md)**)!
 
+## Visual Preview
+
+![Copilot Managed Runtime Portal (managedapps.cloud.microsoft) — Cowork, Copilot Code & CLI Apps Together](../../docs/images/sec01-managedapps-portal.png)
+
 ## Copy Prompt
 
 > **How to run:** First open [`https://managedapps.cloud.microsoft`](https://managedapps.cloud.microsoft/) in your tenant browser to verify your published maker app(s). Then *(optional — if you have `ms` CLI installed)* paste the prompt below into GitHub Copilot / Claude Code to inspect your maker-built app directly from the CLI!

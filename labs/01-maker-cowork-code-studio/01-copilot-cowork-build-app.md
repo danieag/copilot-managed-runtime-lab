@@ -27,6 +27,10 @@ policies with zero hosting setup.
 3. **Refine conversationally (Prompt 2):** Stay in the same Cowork thread and ask for targeted layout or feature refinements (for example, team cards, severity filter pills, and a clean handoff summary view). Changes save automatically as you iterate.
 4. **Test → Publish → Share:** Open the app from the editing screen or Cowork conversation list to test it as an end user. Click **Publish** to make your latest version live, then click **Share** to generate an organization sharing link — keeping in mind that **Publish** updates the live version, **Share** controls access, and **data-source permissions still apply** per user.
 
+## Visual Preview
+
+![Copilot Cowork (GA) — Contoso Daily Field Standup Live Preview, Code Toggle & Publish Button](../../docs/images/sec01-cowork-app-preview.png)
+
 ## Copy Prompt
 
 > **How to run:** Paste **Prompt 1** directly into **Microsoft Copilot → Cowork** (`https://m365.cloud.microsoft`), wait for the App skill to generate your interactive app, then paste **Prompt 2** to refine it!

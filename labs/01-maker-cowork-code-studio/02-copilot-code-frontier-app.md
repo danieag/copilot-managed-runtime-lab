@@ -31,6 +31,10 @@ Managed Runtime**!
    - Review every **consent prompt** carefully (network calls, extensions/MCP, shell commands, or outside-folder access) — avoid clicking **Always allow** casually because it applies to both existing and future sessions until turned off!
 4. **Explicit Publish & Share to Copilot Managed Runtime (Prompt 3):** Remember that building and auto-saving in Copilot Code does **not** publish the app. Explicitly tell Copilot Code to publish to CMR (`"Publish it"`), then ask it to share with specific colleagues or groups and verify the live app inside [`https://managedapps.cloud.microsoft`](https://managedapps.cloud.microsoft/).
 
+## Visual Preview
+
+![Copilot Code (Frontier) — Live Split-Screen Preview of Contoso Shift SLA & Readiness Board](../../docs/images/sec01-copilot-code-preview.png)
+
 ## Copy Prompt
 
 > **How to run:** Open the **Code** tab in Microsoft Copilot, optionally attach [`assets/sample-data/equipment-assets.csv`](../../assets/sample-data/equipment-assets.csv), and paste **Prompt 1** → **Prompt 2** → **Prompt 3** one turn at a time!

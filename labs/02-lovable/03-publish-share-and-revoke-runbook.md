@@ -41,6 +41,10 @@ Lovable app on Copilot Managed Runtime:
      5. **PPAC → Copilot → Settings → Managed apps** → disable **Allow app creation with CMR CLI** and **External artifacts in managed apps** if no other approved workflow (like CLI or GitHub Actions CI/CD) needs them.
      6. **Microsoft Purview Audit** → search `UploadedCopilotManagedRuntimeAppBuild` and `DeployedCopilotManagedRuntimeApp` under Record Type `CopilotManagedRuntime` (`519`) for full deployment traceability!
 
+## Visual Preview
+
+![Microsoft 365 Admin Center — Centralized All Apps Inventory & Detail Panel Across All Creation Surfaces](../../docs/images/sec04-mac-app-detail-panel.png)
+
 ## Copy Prompt
 
 > **How to run:** After publishing your app in Lovable, paste this prompt into GitHub Copilot / Claude Code to verify your published app via CLI (if installed) and generate a clean, team-ready **Lovable-on-CMR Governance & Revocation Runbook** (100% read-only — makes zero destructive changes!).

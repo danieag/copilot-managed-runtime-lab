@@ -15,6 +15,11 @@ CLI**, **Maker-to-Pro-Dev handoff**, **App Telemetry & CSP debugging**, and
 - **Hosting vs. Data:** Hosted outside Dataverse solutions (Personal Developer Environment by default, or any shared Managed Environment via `--environment-id`), yet connects live across environments to `<YOUR_SOLUTION_NAME>` tables in `<YOUR_ENV_ALIAS>`
 - **Before You Start:** Read the short **[Developer Knowledge & Architecture Guide](KNOWLEDGE.md)** for a plain-English tour of environments, Git, previews, sharing, governance, Fabric & `msagent`
 
+## What You'll Build (Visual Preview)
+
+![Technician Shift Workbench — Live Deployed CMR App Connected Cross-Environment to Dataverse, Office 365 Users, Outlook & Teams](../../docs/images/sec03-cmr-technician-workbench.png)
+![Unified CMR Portal (managedapps.cloud.microsoft) — Published Technician Shift Workbench with Custom Icon](../../docs/images/sec01-managedapps-portal.png)
+
 ## CMR Apps vs. Power Apps Code Apps
 
 | Dimension | CMR Apps (`ms` · This Lab) | Power Apps Code Apps (`pa` · [Companion Repo](https://github.com/danieag/power-platform-cmr-labs)) |

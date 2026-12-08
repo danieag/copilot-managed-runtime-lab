@@ -39,6 +39,10 @@ unlicensed banner** — without risking runaway spend:
      - Only **one** policy applies per user per service: **highest per-user monthly limit wins** → tie-break by **highest policy spending limit** → tie-break by **most recently created**.
      - Reaching a limit does **not** fall back to another policy — users click **Request more** inside the app, and admins approve in MAC **Cost management** (limits reset on the 1st of each month; moving groups mid-month preserves existing month-to-date consumption).
 
+## Visual Preview
+
+![MAC Copilot → Cost Management — Credits Overview, Spending Policies & Credit Requests](../../docs/images/sec04-mac-cost-management.png)
+
 ## Copy Prompt
 
 > **How to run:** Paste this prompt into GitHub Copilot / Claude Code to calculate realistic monthly **Copilot Credits & USD cost estimates** for your organization's CMR rollout and produce a ready-to-apply MAC Spending Policy blueprint (100% read-only!).

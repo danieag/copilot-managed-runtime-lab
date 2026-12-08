@@ -13,6 +13,11 @@ Center inventory, and IT lifecycle governance.
 - **Key Requirement:** Requires a **Lovable Business or Enterprise** workspace (rolling out gradually) + one-time Microsoft tenant admin setup (Entra consent + 2 PPAC environment settings)
 - **Before You Start:** Read the 3-minute **[Lovable + CMR Knowledge & Architecture Guide](KNOWLEDGE.md)** to understand the exact Service Boundary between Lovable and Microsoft
 
+## What You'll Build (Visual Preview)
+
+![PPAC Copilot Settings — Required External Artifacts & CMR CLI App Creation Toggles for Lovable](../../docs/images/sec04-ppac-managed-apps.png)
+![Microsoft 365 Admin Center — Unified All Apps Inventory Showing Every CMR App Across Tools](../../docs/images/sec04-mac-all-apps.png)
+
 ## Lovable Standard Publishing vs. Copilot Managed Runtime
 
 | If You Are Building... | Choose |

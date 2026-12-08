@@ -27,6 +27,10 @@ enrich the header with your live Entra profile & CSP-safe base64 photo via
 3. **M365 identity & escalation connectors (`/add-office365-users`, `/add-office365` / `/add-teams`):** Wires your Entra display name, job title, manager, and base64 `data:` photo (fully compliant with CMR's default `img-src 'self' data:` CSP) plus an optional one-click Shift Escalation email/message modal.
 4. **Shared-connection policy check (`allowedActions`) & live local test:** Verifies `ms.config.json` (confirming `shared_commondataserviceforapps` and zero missing `allowedActions` on any shared connection), builds cleanly, and tests live data inside `ms app dev`.
 
+## Visual Preview
+
+![Technician Shift Workbench — Live Cross-Environment Dataverse Snapshot, Office 365 Profile & M365 Escalation Actions](../../docs/images/sec03-cmr-technician-workbench.png)
+
 ## Copy Prompt
 
 > **How to run:** Run **Prompt 1** first for connector governance + live Office 365 Users + cross-environment Dataverse (`~8 min`), then optionally run **Prompt 2** to add Outlook Handoff Email and/or Teams Shift Alerts (`~5 min`). Keeping them separate keeps each iteration fast and focused!

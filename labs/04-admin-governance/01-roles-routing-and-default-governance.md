@@ -28,6 +28,11 @@ without changing a single production setting:
    - Open [`https://admin.powerplatform.microsoft.com`](https://admin.powerplatform.microsoft.com/) → **Settings → Tenant settings → Environment routing**.
    - Verify **Copilot Managed Runtime** is checked (always on by design), check whether routing targets **Everyone** (must sit last in priority) or **specific security groups only** (which blocks unlisted makers from creating CMR apps!), and compare **PPAC → Manage → Environment groups** against MAC to identify any non-routed environment groups (where CLI apps deployed with `--environment-id` inherit PPAC rules rather than the Default Environment Group!).
 
+## Visual Preview
+
+![MAC Default Environment Group — Routing, Connectors & MCPs, Sharing, CSP & Fabric BaaS](../../docs/images/sec04-mac-env-groups.png)
+![PPAC Environment Groups — Default Routed Group vs. Non-Routed Team Groups & Environment Routing](../../docs/images/sec04-ppac-env-groups.png)
+
 ## Copy Prompt
 
 > **How to run:** Paste this prompt into GitHub Copilot / Claude Code to run a 100% **read-only** Day-0 governance & role readiness audit across your lab tenant (zero tenant mutations!).

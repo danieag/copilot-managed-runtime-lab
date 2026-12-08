@@ -38,6 +38,10 @@ every Copilot Managed Runtime app in your tenant:
    - **Environment Security Group (`PPAC → Manage → Environments → Edit → Security group`):** Acts as a hard boundary — a user must be BOTH in the environment's security group AND shared on the app to launch it.
    - **Fabric BaaS (`Allow Backend as a Service (Fabric)`):** Off by default; enabling allows Rayfin Fabric DBs (Lab 3.6) where sharing the app auto-shares the DB (requires Power BI Pro / PPU / Fabric Free + Copilot Credits). Remember editing this Microsoft-managed rule also stops auto-updates for that rule.
 
+## Visual Preview
+
+![MAC Default Environment Group — Connectors & MCPs, Sharing, CSP & Fabric BaaS Rules](../../docs/images/sec04-mac-env-groups.png)
+
 ## Copy Prompt
 
 > **How to run:** Paste this prompt into GitHub Copilot / Claude Code to verify your **live effective connector & action policies** via `ms connector` (100% read-only!) and generate a tailored CSP + ACP governance review checklist for your lab environment!

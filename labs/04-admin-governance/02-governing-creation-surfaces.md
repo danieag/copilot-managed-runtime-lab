@@ -38,6 +38,11 @@ own default state and admin location:
 5. **Surface 5 — Lovable (`Entra + PPAC`):**
    - Requires tenant-wide admin consent for **Lovable managed apps** (`2679639a-43b1-48b5-add7-85cedd49f1fc`) + **both** PPAC toggles above (full setup in **[Lab 2.1](../02-lovable/01-tenant-and-workspace-setup.md)**).
 
+## Visual Preview
+
+![MAC Copilot Settings — Build Apps in Copilot Control (Governs Cowork App Creation)](../../docs/images/sec04-mac-cowork-build-apps.png)
+![PPAC Copilot Managed Runtime Settings — External Artifacts & CLI App Creation Toggles](../../docs/images/sec04-ppac-managed-apps.png)
+
 ## Copy Prompt
 
 > **How to run:** Paste this prompt into GitHub Copilot / Claude Code to inspect your current Copilot Studio tenant settings read-only via `pac admin` and generate a complete 5-surface pilot rollout playbook (asking explicit confirmation before ever changing any tenant setting!).

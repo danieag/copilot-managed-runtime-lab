@@ -15,6 +15,13 @@ and hand off seamlessly to pro developers.
 - **Time:** ~45–50 min total across 4 modular chapters (pick all or only the surfaces available in your tenant)
 - **Before You Start:** Read the 3-minute **[Maker Surfaces Knowledge & Architecture Guide](KNOWLEDGE.md)** to compare Cowork, Copilot Code, and Copilot Studio licensing, data options, and admin controls
 
+## What You'll Build (Visual Preview)
+
+![Copilot Cowork (GA) — Built-In App Skill Live Interactive Preview & Publish](../../docs/images/sec01-cowork-app-preview.png)
+![Copilot Code (Frontier) — Split Chat, Live Readiness Kanban Preview & Publish](../../docs/images/sec01-copilot-code-preview.png)
+![Microsoft Copilot Studio Apps (Preview) — Cross-Surface CMR App Catalog & New App Entry](../../docs/images/sec01-copilot-studio-apps.png)
+![Unified CMR End-User Portal (managedapps.cloud.microsoft) — All Published Apps in One Place](../../docs/images/sec01-managedapps-portal.png)
+
 ## Comparing the 3 First-Party CMR Creation Surfaces
 
 | Surface | Status | Best For | Authoring Experience | Build Billing |

@@ -40,6 +40,11 @@ one pane of glass — and practice two real-world operational drills safely on a
      - `ms admin remove owner --app <appId> <departing-owner-email-or-object-id>`
    - Built-in safeguards: **last-owner protection** refuses to remove the final owner; accepts up to 100 unique principals per call (Service Principals require **Object ID**, not Client ID); only modifies repository owner assignments (app/contributor roles remain unchanged). *Known UI nuance:* MAC's `All apps` **Owner** column may still display the original creator even after Git & operational ownership transfers!
 
+## Visual Preview
+
+![MAC Apps → All Apps — Centralized Inventory Across Cowork, Copilot Code & CLI Apps](../../docs/images/sec04-mac-all-apps.png)
+![MAC App Detail Panel — Metadata, Usage, Monitor, Connectors & Reversible Block / Delete Controls](../../docs/images/sec04-mac-app-detail-panel.png)
+
 ## Copy Prompt
 
 > **How to run:** Paste this prompt into GitHub Copilot / Claude Code to inspect `ms admin` CLI flags, look up your test app's App ID, and walk safely through the inventory & owner-handover commands (asking explicit confirmation before any write!).

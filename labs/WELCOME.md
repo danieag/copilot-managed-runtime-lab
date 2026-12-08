@@ -12,6 +12,15 @@ official Microsoft Learn and Lovable documentation.
 3. **Personalize the top bar (optional for Dataverse):** If you plan to connect cross-environment Dataverse tables in Labs 1.3, 2.2, or 3.2, set your **Environment Alias**, **Solution Name** (`ContosoEquipmentHub`), and **Prefix** (`dny`) once — every **Copy Prompt** across all **25 labs** updates automatically.
 4. **Paste, review & approve:** Browser labs give ready-to-paste prompts for Cowork, Copilot Code, Copilot Studio, and Lovable; CLI & Admin labs stay local/read-only first and require explicit confirmation before deploying, sharing, or mutating tenant settings.
 
+## What You'll Build (Preview)
+
+![Copilot Cowork (GA) — Live Interactive Preview & Publish of Contoso Daily Field Standup](../docs/images/sec01-cowork-app-preview.png)
+![Copilot Code (Frontier) — Split-Screen Kanban Preview of Contoso Shift SLA & Readiness Board](../docs/images/sec01-copilot-code-preview.png)
+![Technician Shift Workbench — Live CLI-Built CMR App Connected Cross-Environment to Dataverse & M365](../docs/images/sec03-cmr-technician-workbench.png)
+![Unified CMR Portal (managedapps.cloud.microsoft) — Cowork, Copilot Code & CLI Apps Side by Side](../docs/images/sec01-managedapps-portal.png)
+![Microsoft 365 Admin Center — Centralized All Apps Inventory & Quarantine Detail Panel](../docs/images/sec04-mac-app-detail-panel.png)
+![Microsoft 365 Admin Center — Default Environment Group with 5 Day-0 CMR Governance Rules](../docs/images/sec04-mac-env-groups.png)
+
 ## One Governed Runtime, Four Hands-On Tracks
 
 Every build path in Copilot Managed Runtime — from a 60-second chat prompt in

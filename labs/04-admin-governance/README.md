@@ -15,6 +15,15 @@ every Copilot Managed Runtime app across your tenant — whether built in
 - **Admin Surfaces:** **MAC** (`admin.microsoft.com` → `Apps` & `Copilot`), **PPAC** (`admin.powerplatform.microsoft.com`), **Entra** (`entra.microsoft.com`), **Purview** (`purview.microsoft.com`), `pac admin`, and `ms admin`
 - **Before You Start:** Read the 5-minute **[Admin & Governance Knowledge Guide](KNOWLEDGE.md)** to master the MAC vs. PPAC split, RBAC roles, and existing Power Platform customer rules
 
+## What You'll Build (Visual Preview)
+
+![MAC Apps → All Apps — Centralized Inventory & Quarantine Detail Panel (Details, Usage, Monitor & Connectors)](../../docs/images/sec04-mac-app-detail-panel.png)
+![MAC Apps → Settings → Default Environment Group — All 5 Day-0 CMR Governance Rules](../../docs/images/sec04-mac-env-groups.png)
+![PPAC Copilot → Settings → Copilot Managed Runtime — External Artifacts & CLI App Creation Controls](../../docs/images/sec04-ppac-managed-apps.png)
+![MAC Copilot → Cost Management — Credits Consumption, Active Users & Credit Requests](../../docs/images/sec04-mac-cost-management.png)
+![MAC Apps → Monitor — Triggered Alerts, Alert Rules & Operational Health Monitoring](../../docs/images/sec04-mac-monitor.png)
+![PPAC Manage → Environment Groups — Default Environment Group vs. Non-Routed Team Groups](../../docs/images/sec04-ppac-env-groups.png)
+
 ## Where Each Governance Control Lives (MAC vs. PPAC)
 
 | Governance Area | **Microsoft 365 Admin Center (MAC)** | **Power Platform Admin Center (PPAC)** |

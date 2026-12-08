@@ -23,7 +23,32 @@ window.LABS_MANIFEST = {
         "body": "| Section | Track | Chapters | What You'll Build & Learn |\n| --- | --- | --- | --- |\n| **1 · Copilot Cowork, Code & Studio** | **Maker** | 4 Labs + Guide | No-code / chat-driven CMR apps in Cowork (GA), Copilot Code (Frontier), and Copilot Studio (Preview) + unified portal & handoff. |\n| **2 · Lovable on CMR** | **Lovable** | 3 Labs + Guide | Tenant Entra consent & PPAC setup, Lovable CMR app build & cross-env data preview, publish to CMR, MAC oversight & revocation runbook. |\n| **3 · CLI & SDK** | **Developer** | 12 Labs + Guide | Full pro-dev lifecycle: scaffold, cross-env Dataverse & M365, Git preview/deploy/rollback, sharing & `ms app clone`, `/init-app`, Fabric BaaS, AI connectors, CI/CD, `msagent`, App Telemetry/CSP & Shared Connections proxy. |\n| **4 · Admin & Governance** | **Admin** | 6 Labs + Guide | MAC vs. PPAC roles & routing, 5 creation controls, 19 connectors / 12 MCPs / ACP + DLP / 15-directive CSP, Copilot Credits FinOps, `All apps` quarantine & `ms admin` handover, Monitor Low-Latency Alerts & Purview (`519`). |"
       }
     ],
-    "images": []
+    "images": [
+      {
+        "alt": "Copilot Cowork (GA) — Live Interactive Preview & Publish of Contoso Daily Field Standup",
+        "src": "images/sec01-cowork-app-preview.png"
+      },
+      {
+        "alt": "Copilot Code (Frontier) — Split-Screen Kanban Preview of Contoso Shift SLA & Readiness Board",
+        "src": "images/sec01-copilot-code-preview.png"
+      },
+      {
+        "alt": "Technician Shift Workbench — Live CLI-Built CMR App Connected Cross-Environment to Dataverse & M365",
+        "src": "images/sec03-cmr-technician-workbench.png"
+      },
+      {
+        "alt": "Unified CMR Portal (managedapps.cloud.microsoft) — Cowork, Copilot Code & CLI Apps Side by Side",
+        "src": "images/sec01-managedapps-portal.png"
+      },
+      {
+        "alt": "Microsoft 365 Admin Center — Centralized All Apps Inventory & Quarantine Detail Panel",
+        "src": "images/sec04-mac-app-detail-panel.png"
+      },
+      {
+        "alt": "Microsoft 365 Admin Center — Default Environment Group with 5 Day-0 CMR Governance Rules",
+        "src": "images/sec04-mac-env-groups.png"
+      }
+    ]
   },
   "sections": [
     {
@@ -46,7 +71,24 @@ window.LABS_MANIFEST = {
           "body": "| Capability | Included Out of the Box on CMR |\n| --- | --- |\n| **Hosting & Identity** | Microsoft-managed hosting at `managedapps.cloud.microsoft` with automatic Microsoft Entra ID sign-in and Conditional Access. |\n| **Personal Managed Environment** | Automatically provisioned inside your tenant's **Default Environment Group** (19 Entra-only connectors, 12 first-party MCPs, strict 15-directive CSP). |\n| **Publish vs. Share Separation** | Drafts save automatically; end users see updates only after you **Publish**, and access is granted separately via **Share**. |\n| **Centralized IT Governance** | Every app appears automatically in **Microsoft 365 admin center → Apps → All apps** for monitoring, blocking, Purview audit (`519`), and lifecycle management. |"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "alt": "Copilot Cowork (GA) — Built-In App Skill Live Interactive Preview & Publish",
+          "src": "images/sec01-cowork-app-preview.png"
+        },
+        {
+          "alt": "Copilot Code (Frontier) — Split Chat, Live Readiness Kanban Preview & Publish",
+          "src": "images/sec01-copilot-code-preview.png"
+        },
+        {
+          "alt": "Microsoft Copilot Studio Apps (Preview) — Cross-Surface CMR App Catalog & New App Entry",
+          "src": "images/sec01-copilot-studio-apps.png"
+        },
+        {
+          "alt": "Unified CMR End-User Portal (managedapps.cloud.microsoft) — All Published Apps in One Place",
+          "src": "images/sec01-managedapps-portal.png"
+        }
+      ],
       "knowledge": {
         "title": "Maker Surfaces — Knowledge & Architecture Guide",
         "file": "labs/01-maker-cowork-code-studio/KNOWLEDGE.md",
@@ -88,7 +130,12 @@ window.LABS_MANIFEST = {
           "prereq": "- An active **Microsoft 365 Copilot** license.\n- Access to **Cowork** in [Microsoft Copilot](https://m365.cloud.microsoft).\n- **Usage-based billing** enabled for **Cowork** in Microsoft 365 admin center *(see [Lab 4.4](../04-admin-governance/04-licensing-and-copilot-credits.md))*.\n- **Build apps in Copilot** enabled for your account in MAC (**Copilot → Settings → View all → Build apps in Copilot**, On by default — see [Lab 4.2](../04-admin-governance/02-governing-creation-surfaces.md)).",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "Copilot Cowork (GA) — Contoso Daily Field Standup Live Preview, Code Toggle & Publish Button",
+              "src": "images/sec01-cowork-app-preview.png"
+            }
+          ],
           "prompt": "Build an interactive app called \"Contoso Daily Field Standup\" to help my field operations team run our 15-minute shift handoff.\n\nInclude:\n- A top shift summary bar showing Date, Active Shift (Day / Swing / Night), and counts of Open Blockers, Equipment Alerts, and Completed Checkpoints.\n- A filterable list of shift handoff items with Area (Oslo, Stockholm, Amsterdam, Munich, Seattle), Priority (Critical, High, Normal), Owner, Status, and a quick toggle to mark items Resolved.\n- A \"+ Log Handoff Note\" form so technicians can add a new equipment observation or safety note during standup.\n- Keep the interface clean, modern, and scannable for both desktop and mobile screens.",
           "prompts": [
             {
@@ -134,7 +181,12 @@ window.LABS_MANIFEST = {
           "prereq": "- Enrolled in Microsoft's **[Frontier preview program](https://adoption.microsoft.com/copilot/frontier-program/)**.\n- **Microsoft 365 Copilot** license + included in a **Copilot Code** spending policy in Microsoft 365 admin center *(only users in a Copilot Code spending policy can build apps in Copilot Code — see [Lab 4.2](../04-admin-governance/02-governing-creation-surfaces.md) & [Lab 4.4](../04-admin-governance/04-licensing-and-copilot-credits.md))*.\n- Unified **Microsoft Copilot** app on Windows (Beta channel) or the **Microsoft Copilot mobile app** (iOS/iPadOS/Android) for cloud sessions.\n- *(Optional)* Download [`assets/sample-data/equipment-assets.csv`](../../assets/sample-data/equipment-assets.csv) from this repository to drag-and-drop into Copilot Code as sample input.",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "Copilot Code (Frontier) — Live Split-Screen Preview of Contoso Shift SLA & Readiness Board",
+              "src": "images/sec01-copilot-code-preview.png"
+            }
+          ],
           "prompt": "Build a lightweight, interactive web app for Copilot Managed Runtime called \"Contoso Shift SLA & Readiness Board\" that helps regional supervisors review fleet readiness and calculate repair SLA urgency.\n\nUse the attached equipment data (or generate 10 realistic Contoso industrial assets across Oslo, Stockholm, Amsterdam, Munich, and Seattle) and include:\n1. A Kanban board grouped by status (Operational, Needs Inspection, Under Maintenance, Critical Escalation) where users can update status and add quick supervisor notes.\n2. An interactive SLA & Cost Calculator card where entering Condition Score (0–100), Estimated Repair Cost, and Downtime Hours calculates the recommended SLA tier (P1 Immediate / P2 24h / P3 Planned).\n3. Clean filter controls by Site Location and Search, with light/dark theme styling.",
           "prompts": [
             {
@@ -180,7 +232,12 @@ window.LABS_MANIFEST = {
           "prereq": "- Access to [Microsoft Copilot Studio](https://copilotstudio.microsoft.com/) with the **Preview** experience enabled.\n- App creation in Copilot Studio enabled for your account (On by default; admins can scope it via PAC CLI tenant settings — see [Lab 4.2](../04-admin-governance/02-governing-creation-surfaces.md)).\n- **Microsoft Copilot harness** Copilot Credits available for your environment (managed in PPAC or MAC Cost management — see [Lab 4.4](../04-admin-governance/04-licensing-and-copilot-credits.md)).\n- *(For connected data in Prompt 2)* Access to a **SharePoint site** where you can create/use a list, **OR** an **existing Dataverse table** (for example `<YOUR_PREFIX>_equipmentasset` / `<YOUR_PREFIX>_servicerequest` from [`assets/starter-solution/`](../../assets/starter-solution/README.md)).",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "Microsoft Copilot Studio Apps (Preview) — Personal Environment App Catalog & New App Creation",
+              "src": "images/sec01-copilot-studio-apps.png"
+            }
+          ],
           "prompt": "Create an internal app called \"Contoso Service Triage Desk\" for our facilities and field service team to log, prioritize, and track equipment repair requests.\n\nRequirements:\n- KPI strip at the top: Open Requests, Critical Priority, In Progress, and Resolved Today.\n- Main view: searchable, filterable table/cards of service requests showing Request Code, Title, Site Location (Oslo, Stockholm, Amsterdam, Munich, Seattle), Priority (Critical / High / Medium / Low), Status (New / In Triage / Scheduled / Resolved), and Estimated Cost.\n- Detail drawer or form to create a new service request and update an existing request's Status and Triage Notes.\n- Start with realistic sample data so I can review the layout before connecting our organizational data source.",
           "prompts": [
             {
@@ -226,7 +283,12 @@ window.LABS_MANIFEST = {
           "prereq": "- At least **one** published CMR app from **Lab 1.1 (Cowork)**, **Lab 1.2 (Copilot Code)**, or **Lab 1.3 (Copilot Studio)**.\n- *(Optional, for Step 2 CLI handoff)* Node.js `24.11+`, Git `2.27+`, and global `@microsoft/cmr-cli` (`ms`) signed into the same tenant (`ms auth status`) — or skip straight to **Section 2 (Lovable)** / **Section 3 (CLI Developer)**!",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "Copilot Managed Runtime Portal (managedapps.cloud.microsoft) — Cowork, Copilot Code & CLI Apps Together",
+              "src": "images/sec01-managedapps-portal.png"
+            }
+          ],
           "prompt": "Verify the Maker-to-Pro-Dev bridge for the app(s) I just created in Copilot Cowork, Copilot Code, or Copilot Studio (read-only first — do NOT deploy or modify any live app without my explicit approval!):\n\n1. Run `ms auth status` to verify I am signed into the same Entra tenant I used in the browser, then run `/list-apps` (`ms app list --permission edit --json`) to display every CMR app I have Edit access to — highlighting the app(s) I built in Section 1 alongside their App ID, environment ID, and play URL.\n2. Ask me whether I want to:\n   - (A) Stop here as a read-only verification and move on to Section 2 (Lovable) or Section 3 (CLI Developer Track), OR\n   - (B) Clone one of my maker apps into `workspaces/maker-handoff-preview` using `ms app clone workspaces/maker-handoff-preview --app <appId>`, inspect its `ms.config.json` and `src/` folder, and preview it locally with `ms app dev` to prove it is a standard React + Vite CMR codebase!",
           "prompts": [
             {
@@ -268,7 +330,16 @@ window.LABS_MANIFEST = {
           "body": "| Component | Managed By |\n| --- | --- |\n| Lovable project source code, chat history & workspace connections | **Lovable** (outside your Microsoft tenant) |\n| Published application & hosting (`managedapps.cloud.microsoft`) | **Microsoft Copilot Managed Runtime** (inside your tenant) |\n| Sign-in, MFA & Conditional Access | **Microsoft Entra ID** |\n| Runtime connectors, ACP/DLP & data permissions | **Target Microsoft Power Platform environment** |\n| App inventory, usage, monitoring, blocking & deletion | **Microsoft 365 admin center (`Apps → All apps`)** |"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "alt": "PPAC Copilot Settings — Required External Artifacts & CMR CLI App Creation Toggles for Lovable",
+          "src": "images/sec04-ppac-managed-apps.png"
+        },
+        {
+          "alt": "Microsoft 365 Admin Center — Unified All Apps Inventory Showing Every CMR App Across Tools",
+          "src": "images/sec04-mac-all-apps.png"
+        }
+      ],
       "knowledge": {
         "title": "Lovable + CMR — Knowledge & Architecture Guide",
         "file": "labs/02-lovable/KNOWLEDGE.md",
@@ -306,7 +377,12 @@ window.LABS_MANIFEST = {
           "prereq": "- A Microsoft Entra role able to grant **tenant-wide admin consent** (e.g., Global Administrator or Cloud Application Administrator — see [Lab 4.1](../04-admin-governance/01-roles-routing-and-default-governance.md)).\n- A CMR **Manage role** (**Power Platform Administrator** or **Global Administrator**) with access to [Power Platform admin center](https://admin.powerplatform.microsoft.com/).\n- A **Lovable Business or Enterprise** workspace administrator (rolling out gradually; not available on Free or Pro plans).",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "PPAC Copilot Managed Runtime Settings — External Artifacts & CLI App Creation Toggles",
+              "src": "images/sec04-ppac-managed-apps.png"
+            }
+          ],
           "prompt": "Prepare a tailored, READ-ONLY Lovable + Copilot Managed Runtime Admin Readiness Checklist for my non-Production lab environment <YOUR_ENV_ALIAS> (make ZERO tenant mutations):\n\n1. Resolve my lab tenant ID and target environment ID for <YOUR_ENV_ALIAS> (via `pac env who --json` / `ms auth status` / `power-platform-router` if installed) — never display secrets, and block Production environments.\n2. Generate the exact ready-to-open Microsoft Entra admin consent URL for **Lovable managed apps** (`client_id=2679639a-43b1-48b5-add7-85cedd49f1fc`) using my non-Production tenant ID, and remind me to verify the app display name is \"Lovable managed apps\" (NOT \"Lovable SSO\").\n3. Run `ms connector list --only-allowed --json` (if `ms` CLI is available) so I can see which Microsoft connectors (SharePoint, Outlook, Teams, Excel, Dataverse, etc.) are already permitted in my Default Environment Group vs. excluded by default (such as Dynamics 365 Business Central or SQL Server).\n4. Print a concise 5-item verification checklist covering: (a) Entra admin consent, (b) PPAC \"Allow app creation with CMR CLI\", (c) PPAC \"External artifacts in managed apps\", (d) the 6 required network domains for embedded preview, and (e) Lovable Workspace Admin connector setting.",
           "prompts": [
             {
@@ -387,7 +463,12 @@ window.LABS_MANIFEST = {
           "prereq": "- A working CMR preview app in Lovable from **Lab 2.2** (with both PPAC toggles from **Lab 2.1** active).\n- Access to [`https://managedapps.cloud.microsoft`](https://managedapps.cloud.microsoft/) and *(optional, for IT verification)* a Read-only or Manage role in [`https://admin.microsoft.com`](https://admin.microsoft.com/).",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "Microsoft 365 Admin Center — Centralized All Apps Inventory & Detail Panel Across All Creation Surfaces",
+              "src": "images/sec04-mac-app-detail-panel.png"
+            }
+          ],
           "prompt": "Run a READ-ONLY post-publish verification and governance review for my Lovable app published to Microsoft Copilot Managed Runtime (do NOT delete or revoke anything!):\n\n1. If global `ms` CLI is installed and signed in (`ms auth status`), run `ms app list --json` and check whether my newly published Lovable app (\"Contoso Equipment Request Tracker\") appears in my tenant app list along with its App ID, Environment ID, and play URL — and explain why `ms app clone` does NOT apply to externally built (`repoType: \"none\"`) Lovable apps.\n2. Summarize the 3 separate sharing boundaries I need to communicate to makers and workspace admins: (a) Lovable workspace connection sharing (\"Who can use it\"), (b) CMR app sharing at managedapps.cloud.microsoft, and (c) underlying Microsoft connector data permissions & runtime licensing (Power Apps Premium vs. CMR Copilot Credits spending policy).\n3. Produce a concise 6-step IT Revocation & Audit Checklist referencing the exact Entra enterprise app (`Lovable managed apps`, client ID `2679639a-43b1-48b5-add7-85cedd49f1fc`), MAC `Apps > All apps` Block/Delete controls, PPAC External Artifacts toggle, and Purview Audit (`CopilotManagedRuntime`, Record Type `519` — `UploadedCopilotManagedRuntimeAppBuild` & `DeployedCopilotManagedRuntimeApp`).",
           "prompts": [
             {
@@ -430,7 +511,16 @@ window.LABS_MANIFEST = {
           "body": "| Skill | What It Does | Common Use Cases |\n| --- | --- | --- |\n| `/create-app`, `/init-app`, `/dev` | Creates a new React/Vite CMR App, or brings an existing web app onto CMR without overwriting code, and runs it locally. | Going from idea to Entra-secured app in minutes, or onboarding existing web apps / official Microsoft samples. |\n| `/list-connectors`, `/add-dataverse`, `/add-office365-users`, `/add-office365`, `/add-teams` | Checks org connector policies upfront and wires Dataverse tables (even across environments) plus M365 services. | Reading live solution tables, showing user profiles, and sending Outlook/Teams alerts. |\n| `/play`, `/deploy` | Opens cloud Preview URLs for any branch or commit, deploys to live after confirmation, and rolls back in one command. | Testing changes safely on a branch before releasing to end users. |\n| `/share`, `/share-link`, `/list-apps` + `ms app clone` | Shares Play or Edit access, creates revocable org-wide links, and clones existing apps so teammates can edit them. | Rolling apps out to users or handing off maker prototypes (Section 1) to developers. |\n| `/add-backend`, `/state` | Adds a Fabric relational database (Preview) or built-in NoSQL App State (Experimental) right inside the app. | Storing app-owned records like checklists or shift logs without Azure setup. |\n| `/add-workiq`, `/add-mcscopilot`, `/troubleshoot`, `/delete-app` | Connects Work IQ search and Copilot Studio agents, diagnoses issues step by step, and cleans up test apps safely. | Adding AI search/agents to your app and keeping developer environments tidy. |"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "alt": "Technician Shift Workbench — Live Deployed CMR App Connected Cross-Environment to Dataverse, Office 365 Users, Outlook & Teams",
+          "src": "images/sec03-cmr-technician-workbench.png"
+        },
+        {
+          "alt": "Unified CMR Portal (managedapps.cloud.microsoft) — Published Technician Shift Workbench with Custom Icon",
+          "src": "images/sec01-managedapps-portal.png"
+        }
+      ],
       "knowledge": {
         "title": "CMR Apps — Knowledge & Architecture Guide",
         "file": "labs/03-cli-developer/KNOWLEDGE.md",
@@ -528,7 +618,12 @@ window.LABS_MANIFEST = {
           "prereq": "- **Lab 3.1** completed (`workspaces/technician-shift-workbench` running via `ms app dev`).\n- **Optional Dataverse tables:** If you don't already have the `ContosoEquipmentHub` tables in `<YOUR_ENV_ALIAS>`, either fast-track import [`assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip`](../../assets/starter-solution/README.md) + seed 30 rows with `.\\scripts\\Seed-SampleData.ps1`, bind any existing Dataverse tables in your tenant, or run standalone with Office 365 Users, Outlook, and Teams.",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "Technician Shift Workbench — Live Cross-Environment Dataverse Snapshot, Office 365 Profile & M365 Escalation Actions",
+              "src": "images/sec03-cmr-technician-workbench.png"
+            }
+          ],
           "prompt": "Inside workspaces/technician-shift-workbench (using @microsoft/cmr-cli >= 1.1.0 and resolving <YOUR_ENV_ALIAS>'s Dataverse EnvironmentId GUID via power-platform-router if installed, or my active CLI/MCP setup):\n\n1. Run ONE batched governance check using JSON output (`ms connector list --json` + `ms connector list-actions --connector <id> --json` for `shared_commondataserviceforapps`, `shared_office365users`, `shared_office365`, and `shared_teams`), inspecting `.items[]` where `behavior !== \"Allow\"` (note: CLI v1.1.0 reports `\"Block\"`, not `\"Deny\"`). Show a concise table of Allowed vs. Blocked connectors and stripped escape-hatch actions (like `HttpRequest`).\n2. Bind Office 365 Users (`ms app add data-source --connector shared_office365users --as action --use-sso --non-interactive`) and display my real display name, job title, department, manager, and avatar photo (converted to a CSP-safe base64 `data:` URI via `UserPhotoMetadata` + `UserPhoto_V2`) in the Workbench header.\n3. Bind my 3 existing <YOUR_SOLUTION_NAME> tables from <YOUR_ENV_ALIAS> via `shared_commondataserviceforapps` (NEVER create duplicate tables; NEVER use legacy `shared_commondataservice`), running one command per table with `--as table --use-sso --dataverse-environment-id <YOUR_ENV_ALIAS-EnvironmentId> --table <logical> --non-interactive` (no `--dataset`):\n   - <YOUR_PREFIX>_equipmentasset\n   - <YOUR_PREFIX>_servicerequest\n   - <YOUR_PREFIX>_sitelocation\n   (Dataverse services in `generated/services/<Prefix>_*Service.ts` are default exports; use the Choice label maps in `generated/models/<Prefix>_*Model.ts` and unwrap both `data.value` and bare arrays.)\n4. Wire those generated services into the \"Field Equipment Snapshot\" tab:\n   - Live KPIs (Assets Needing Service, Open Critical/High Requests, Total Sites).\n   - Filterable Equipment Assets cards/list with linked Site Location and open Service Requests count.\n   - A compact \"+ Log Shift Service Request\" modal creating a real row in <YOUR_PREFIX>_servicerequest.\n5. Verify `ms.config.json` (confirm `shared_commondataserviceforapps` and zero missing `allowedActions` on any shared connection), run `npm run build` (0 errors), restart `ms app dev`, and print my Local App Player URL.",
           "prompts": [
             {
@@ -985,7 +1080,32 @@ window.LABS_MANIFEST = {
           "body": "| Governance Area | **Microsoft 365 Admin Center (MAC)** | **Power Platform Admin Center (PPAC)** |\n| --- | --- | --- |\n| **Day-0 Setup & Environment Routing** | `Apps > Overview` · `Apps > Settings > Environment groups` *(routed groups)* | `Tenant settings > Environment routing` · `Manage > Environment groups` *(all groups)* |\n| **Creation Surface Controls** | Cowork (`Copilot > Settings > View all > Build apps in Copilot`) · Code (`Cost management`) | CLI Creation & External Artifacts (`Copilot > Settings > Managed apps`) · Copilot Studio (`pac admin`) |\n| **Connectors & MCPs (ACP / DLP)** | Routed Environment Groups (*Connectors and MCP servers*) | **All** Environment Groups (*ACP* + *ACP only*) + classic DLP (`Manage > Data policies`) |\n| **CSP, Sharing & Fabric BaaS** | Primary UI (`Apps > Settings > Environment groups`) | Group Rules (`Manage > Environment groups > Rules`) + Environment Security Groups |\n| **Licensing & Copilot Credits** | **Primary** (`Copilot > Cost management` — runtime CMR policies + Cowork/Code + migrated MCS) | Copilot Studio build capacity for environments not yet moved to MAC (`Manage capacity`) |\n| **Inventory, Block/Delete & Health** | **Primary** (`Apps > All apps` · `Apps > Monitor` · Alerts) | `Manage > Inventory` (Item type = `Copilot Managed Runtime`) + Power Platform for Admins V2 triggers |"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "alt": "MAC Apps → All Apps — Centralized Inventory & Quarantine Detail Panel (Details, Usage, Monitor & Connectors)",
+          "src": "images/sec04-mac-app-detail-panel.png"
+        },
+        {
+          "alt": "MAC Apps → Settings → Default Environment Group — All 5 Day-0 CMR Governance Rules",
+          "src": "images/sec04-mac-env-groups.png"
+        },
+        {
+          "alt": "PPAC Copilot → Settings → Copilot Managed Runtime — External Artifacts & CLI App Creation Controls",
+          "src": "images/sec04-ppac-managed-apps.png"
+        },
+        {
+          "alt": "MAC Copilot → Cost Management — Credits Consumption, Active Users & Credit Requests",
+          "src": "images/sec04-mac-cost-management.png"
+        },
+        {
+          "alt": "MAC Apps → Monitor — Triggered Alerts, Alert Rules & Operational Health Monitoring",
+          "src": "images/sec04-mac-monitor.png"
+        },
+        {
+          "alt": "PPAC Manage → Environment Groups — Default Environment Group vs. Non-Routed Team Groups",
+          "src": "images/sec04-ppac-env-groups.png"
+        }
+      ],
       "knowledge": {
         "title": "Admin & Governance — Knowledge & Architecture Guide",
         "file": "labs/04-admin-governance/KNOWLEDGE.md",
@@ -1027,7 +1147,16 @@ window.LABS_MANIFEST = {
           "prereq": "- Access to [Microsoft 365 admin center](https://admin.microsoft.com/) and [Power Platform admin center](https://admin.powerplatform.microsoft.com/) with at least a **Read-only** role (`Global Reader`, `AI Reader`, or `AI Administrator`) — or a **Manage** role (`Power Platform Administrator` or `Global Administrator`) for full visibility in both portals.\n- *(Optional)* `pac` CLI signed into your non-Production lab tenant (`pac auth list`).",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "MAC Default Environment Group — Routing, Connectors & MCPs, Sharing, CSP & Fabric BaaS",
+              "src": "images/sec04-mac-env-groups.png"
+            },
+            {
+              "alt": "PPAC Environment Groups — Default Routed Group vs. Non-Routed Team Groups & Environment Routing",
+              "src": "images/sec04-ppac-env-groups.png"
+            }
+          ],
           "prompt": "Help me run a 100% READ-ONLY Day-0 Copilot Managed Runtime Governance & Environment Routing Audit for my lab tenant (do NOT modify any tenant settings or environment groups):\n\n1. Check my current signed-in CLI context (`pac auth list` and `ms auth status`, if installed) to confirm I am targeting a non-Production lab tenant.\n2. Run read-only `pac env list` (if available) to identify any personal developer environments vs. shared Managed Environments in my lab tenant, noting which ones contain Dataverse vs. Dataverse-free CMR personal environments.\n3. Produce a clean, printable **Day-0 Admin Audit Worksheet** with exact click-paths and verification checkboxes for me to validate in MAC and PPAC:\n   - **Role separation check:** Manage (`Power Platform Admin` / `Global Admin` / `Dynamics 365 Admin` PPAC-only) vs. Read-Only (`AI Reader` / `Global Reader` / `AI Admin`) vs. Billing (`Billing Admin` for MAC `Copilot > Cost management`) vs. Purview (`Audit Logs` / `View-Only Audit Logs`).\n   - **MAC `Apps > Overview` & `Apps > Settings > Environment groups`:** confirm whether Default Governance is already initialized and review the 5 default rules.\n   - **PPAC `Tenant settings > Environment routing` vs. `Manage > Environment groups`:** verify whether an `Everyone` catch-all rule exists (last in priority) or security-group-only routing applies, and list any non-routed PPAC groups that don't appear in MAC.",
           "prompts": [
             {
@@ -1062,7 +1191,16 @@ window.LABS_MANIFEST = {
           "prereq": "- **Manage role** (`Power Platform Administrator` or `Global Administrator`) in your non-Production lab tenant to inspect (and optionally test reversible changes on) these settings; **Billing Administrator** (or Global Admin) for Copilot Code spending policies.\n- `pac` CLI signed into your lab tenant (`pac auth list`) for inspecting/scoping Copilot Studio app creation.",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "MAC Copilot Settings — Build Apps in Copilot Control (Governs Cowork App Creation)",
+              "src": "images/sec04-mac-cowork-build-apps.png"
+            },
+            {
+              "alt": "PPAC Copilot Managed Runtime Settings — External Artifacts & CLI App Creation Toggles",
+              "src": "images/sec04-ppac-managed-apps.png"
+            }
+          ],
           "prompt": "Run a safe, READ-ONLY audit of my 5 Copilot Managed Runtime app-creation surface controls in my non-Production lab tenant (do NOT modify any tenant setting unless I explicitly approve!):\n\n1. Verify `pac auth list` points to my non-Production lab tenant (block Production!). Run `pac admin list-tenant-settings` (or `pac admin update-tenant-settings --help` if read-only listing isn't exposed in this PAC version) and inspect the current values of:\n   - `powerPlatform.powerapps.enableManagedAppsMcsPreview`\n   - `powerPlatform.powerapps.enabledGroupsManagedAppsMcsPreview`\n2. Build a crisp **5-Surface Pilot Rollout Control Table** tailored for an enterprise pilot (e.g., restricting initial creation to a single Pilot Security Group `<PILOT_SG_GUID>`):\n   - **Copilot Cowork:** exact MAC path (`Copilot > Settings > View all > Build apps in Copilot` → Specific users and groups).\n   - **Copilot Code:** exact MAC path (`Copilot > Cost management` → spending policy selecting `Copilot Code` scoped to pilot group).\n   - **Copilot Studio:** exact ready-to-run `pac admin update-tenant-settings` commands (both disabling globally and scoping to `<PILOT_SG_GUID>`, noting the 15-minute browser tab cache!).\n   - **CMR CLI (`ms`) & External Artifacts:** exact PPAC path (`Copilot > Settings > Managed apps` vs. `Manage > Environment groups > Rules`, noting environment-group rule locking).\n   - **Lovable:** Entra `Lovable managed apps` (`2679639a-43b1-48b5-add7-85cedd49f1fc`) + both PPAC toggles + Lovable workspace admin setting.\n3. Ask me whether I want to keep this read-only OR test scoping `enabledGroupsManagedAppsMcsPreview` to a lab test security group (requiring my explicit confirmation first, with the exact rollback command ready).",
           "prompts": [
             {
@@ -1098,7 +1236,12 @@ window.LABS_MANIFEST = {
           "prereq": "- **Read-only** role to audit all settings (or **Manage** role to practice a safe, reversible adjustment on a **test Environment Group** — never alter a shared production group casually!).\n- *(Optional)* Global `ms` CLI (`ms connector list` / `ms connector list-actions`) to verify effective runtime policy enforcement live from the developer's perspective!",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "MAC Default Environment Group — Connectors & MCPs, Sharing, CSP & Fabric BaaS Rules",
+              "src": "images/sec04-mac-env-groups.png"
+            }
+          ],
           "prompt": "Run a 100% READ-ONLY live policy verification from the `ms` CLI side to cross-check what my CMR environment's ACP, DLP, CSP, and Fabric policies actually allow today (make ZERO admin changes):\n\n1. Run `ms connector list --json` (and count total Allowed vs. Blocked connectors in my Personal Developer Environment) plus `ms connector list-actions --connector <id> --json` for:\n   - `shared_sharepointonline` (check whether HTTP request actions are Blocked)\n   - `shared_commondataserviceforapps` (check whether unbound/bound actions are Blocked)\n   - `shared_excelonlinebusiness` (check whether Office Scripts \"Run script\" is Blocked)\n   - `shared_powerbi` (check whether `ExecuteDatasetQuery` DAX actions are Blocked)\n   - `shared_sql` (check whether SQL Server is Blocked by the default 19-connector allowlist)\n2. Compare the live CLI results against the **Default Environment Group baseline** and explain clearly:\n   - Why testing custom connector policies (like allowing SQL Server or Power BI DAX) is safer in a dedicated PPAC Environment Group rather than clicking **Edit this policy** on the Microsoft-managed Default group.\n   - The exact 4-row **Mixed ACP + Classic DLP (`ACP only`)** evaluation table (including the MAC \"no connectors allowed\" UI nuance when no ACP exists).\n   - How to safely allow an Application Insights endpoint in `connect-src` or a SharePoint site in `frame-ancestors` using **CSP Report-Only** mode first before enforcing.",
           "prompts": [
             {
@@ -1133,7 +1276,12 @@ window.LABS_MANIFEST = {
           "prereq": "- To **create** spending policies or turn on usage-based billing: **Global Administrator** or **Billing Administrator** in MAC.\n- To **edit** existing spending policies/alerts: Global Admin, Billing Admin, **AI Administrator**, or **License Administrator**.\n- To **view** consumption reports only: any of the above, plus **AI Reader** or **Global Reader**. *(Remember: Power Platform Admin alone does NOT include MAC Cost management!)*",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "MAC Copilot → Cost Management — Credits Overview, Spending Policies & Credit Requests",
+              "src": "images/sec04-mac-cost-management.png"
+            }
+          ],
           "prompt": "Act as a Microsoft Copilot Managed Runtime FinOps & Licensing Architect and build a customized **Build vs. Run Spending Policy Blueprint** for my organization (100% read-only — make ZERO billing changes):\n\n1. Ask me 4 quick inputs (or use sensible Contoso defaults if I say \"use defaults\"):\n   - Total employees who may open shared CMR apps (default: 300)\n   - Estimated heavy daily users in operations/field teams (default: 40)\n   - Number of users who already hold Power Apps Premium licenses (default: 25)\n   - Number of active makers using Cowork, Copilot Code, Copilot Studio, and `ms` CLI\n2. Calculate estimated monthly Copilot Credits and approximate USD cost (at US$1 = 100 credits; 0.1 credits/API call) under both an optimistic (1 asset call/launch) and conservative (10 asset calls/launch) model — explicitly showing that Power Apps Premium users consume 0 CMR runtime credits (while flagging that Work IQ MCP calls are billed separately!).\n3. Output the exact MAC **Copilot > Cost management** policy table I should create:\n   - Policy 1: Broad Baseline (`All users`, service = `Copilot Managed Runtime`, 100 credits/user/month)\n   - Policy 2: Operations Cohort (security group, service = `Copilot Managed Runtime`, 1,000 credits/user/month)\n   - Policy 3: Maker Build Policy (security group, services = `Copilot Cowork` + `Copilot Code`, sized separately because building is more credit-intensive than running!)\n   - Plus a short \"How to Handle `Request more` Credit Requests\" internal IT policy snippet and the exact Entra role needed (`Global Admin` or `Billing Admin`, NOT `Power Platform Admin` alone).",
           "prompts": [
             {
@@ -1168,7 +1316,16 @@ window.LABS_MANIFEST = {
           "prereq": "- At least **one** non-Production test CMR app deployed in your lab tenant (from Section 1, 2, or 3 — for example, **Technician Shift Workbench**).\n- **Manage role** (`Power Platform Administrator` or `Global Administrator`) to perform the reversible Block/Unblock and `ms admin` handover drills *(Read-only roles can complete Step 1 inventory inspection cleanly!)*.\n- Global `@microsoft/cmr-cli` (`ms >= 1.1.0`) signed in as an admin for Step 3 (`ms admin`).",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "MAC Apps → All Apps — Centralized Inventory Across Cowork, Copilot Code & CLI Apps",
+              "src": "images/sec04-mac-all-apps.png"
+            },
+            {
+              "alt": "MAC App Detail Panel — Metadata, Usage, Monitor, Connectors & Reversible Block / Delete Controls",
+              "src": "images/sec04-mac-app-detail-panel.png"
+            }
+          ],
           "prompt": "Walk me through Copilot Managed Runtime inventory inspection and owner-handover operations for a test app in my non-Production lab tenant (ALWAYS ask explicit confirmation before running any `ms admin add/remove` mutation!):\n\n1. Run `ms auth status`, `ms app list --json`, `ms admin add owner --help`, and `ms admin remove owner --help` to display my test CMR apps (with exact `appId` and `environmentId`) and verify the exact `ms admin` CLI flags in my installed CLI version.\n2. Give me a step-by-step verification checklist for **MAC > Apps > All apps** (checking the 4 detail panel tabs: `Details`, `Usage`, `Monitor`, `Data & tools`, CSV Export, and cross-referencing `PPAC > Manage > Inventory`) plus a safe, reversible **Block → Verify Blocked → Unblock** quarantine drill on ONE non-Production test app I choose.\n3. Show me the exact `ms admin add owner` and `ms admin remove owner` commands for transferring ownership of that test app to a colleague (or service principal Object ID), clearly noting last-owner protection, platform-managed Git scope, and the MAC Owner column caveat — and ask whether I want to keep this read-only or execute an owner-handover test right now!",
           "prompts": [
             {
@@ -1203,7 +1360,12 @@ window.LABS_MANIFEST = {
           "prereq": "- **MAC Monitor & Alerts:** Read-only roles (`AI Admin`, `AI Reader`, `Global Reader`) can view metrics, alert rules, and triggered alerts; **Global Administrator** or **Power Platform Administrator** is required to create, edit, or delete alert rules.\n- **Microsoft Purview Audit:** Requires the **`Audit Logs`** or **`View-Only Audit Logs`** role in Microsoft Purview (`Audit Manager` or `Audit Reader` role groups) + Purview Audit enabled in your tenant. *(Important: CMR admin roles do NOT replace these Purview roles!)*",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "MAC Apps → Monitor — Operational Health, Triggered Alerts, Alert Rules & + New Alert",
+              "src": "images/sec04-mac-monitor.png"
+            }
+          ],
           "prompt": "Prepare a ready-to-use **Copilot Managed Runtime Monitoring, Alerting & Purview Audit Playbook** tailored to my lab tenant (100% read-only — make ZERO cloud changes):\n\n1. Build a **Recommended Starter Alert Pack** for MAC **Apps > Monitor** (staying well within the 50 daily / 10 hourly tenant caps) covering:\n   - Production availability (`App open success rate < 95%`, 1-hour Low-Latency vs. 24-hour standard),\n   - Performance degradation (`Time to interactive > 5s` P75 / `Data request latency`),\n   - Unexpected usage spike (`App session count`),\n   including email allowlisting (`microsoft-noreply@microsoft.com` and `azure-noreply@microsoft.com`) and how MAC Monitor complements developer-side Application Insights (Lab 3.11).\n2. Give me **3 copy-paste Microsoft Purview Audit (`CopilotManagedRuntime`, Record Type `519`) operation filter strings** ready to paste into Purview > Solutions > Audit > Activities - operations names:\n   - **Lifecycle & Deployments:** `CreatedCopilotManagedRuntimeApp,StartedCopilotManagedRuntimeAppBuild,UploadedCopilotManagedRuntimeAppBuild,DeployedCopilotManagedRuntimeApp,DeletedCopilotManagedRuntimeApp`\n   - **Access, Sharing & Quarantine Security Audit:** `EditedCopilotManagedRuntimeAppPermission,CreatedCopilotManagedRuntimeAppShareLink,DeletedCopilotManagedRuntimeAppShareLink,AdminSetQuarantineStateCopilotManagedRuntimeApp`\n   - **Usage Investigation:** `LaunchedCopilotManagedRuntimeApp,DownloadedCopilotManagedRuntimeAppContent`\n3. List the key JSON correlation fields (`resource.app.id`, `resource.environment.id`, `build.id`, `stage.name`, `permission.change_type`, `permission.role`, `share_link.id`, `quarantine.state`, `telemetry_correlation.id`) and remind my SOC team why raw `git push` events aren't in Purview (and when to pair with GHEC audit logs).",
           "prompts": [
             {
