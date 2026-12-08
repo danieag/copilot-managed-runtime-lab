@@ -17,7 +17,7 @@ the live **embedded CMR host preview** under real Microsoft Entra ID sign-in!
 - **Lab 2.1** admin prerequisites completed (Entra admin consent + both PPAC toggles + Lovable workspace connector enabled).
 - A **Microsoft work account** in your target Entra tenant *(personal Microsoft accounts do not work)*.
 - Permission to create connections in your Lovable Business/Enterprise workspace.
-- *(Optional, for Prompt 2B)* The **Environment ID** GUID of your Dataverse environment (`<YOUR_ENV_ALIAS>`) holding `ContosoEquipmentHub` (or Dynamics 365) tables.
+- *(Optional, for Prompt 2B)* The **Environment ID** GUID of your Dataverse environment (`<YOUR_ENV_ALIAS>`) holding `ContosoEquipmentHub` (or Dynamics 365) tables — need starter tables first? Run **[Lab 0.1 — Optional Dataverse Setup](../00-optional-dataverse-setup/01-optional-dataverse-solution-and-sample-data.md)** (zero-CLI browser download, Cowork Dataverse plugin, or CLI fast-track!).
 
 ## How It Works (Step-by-Step & Skills Breakdown)
 

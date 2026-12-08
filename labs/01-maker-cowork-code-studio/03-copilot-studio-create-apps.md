@@ -18,7 +18,7 @@ Dataverse table**), and **Publish & Share** cleanly!
 - Access to [Microsoft Copilot Studio](https://copilotstudio.microsoft.com/) with the **Preview** experience enabled.
 - App creation in Copilot Studio enabled for your account (On by default; admins can scope it via PAC CLI tenant settings — see [Lab 4.2](../04-admin-governance/02-governing-creation-surfaces.md)).
 - **Microsoft Copilot harness** Copilot Credits available for your environment (managed in PPAC or MAC Cost management — see [Lab 4.4](../04-admin-governance/04-licensing-and-copilot-credits.md)).
-- *(For connected data in Prompt 2)* Access to a **SharePoint site** where you can create/use a list, **OR** an **existing Dataverse table** (for example `<YOUR_PREFIX>_equipmentasset` / `<YOUR_PREFIX>_servicerequest` from [`assets/starter-solution/`](../../assets/starter-solution/README.md)).
+- *(For connected data in Prompt 2)* Access to a **SharePoint site** where you can create/use a list, **OR** an **existing Dataverse table** — if you don't have `ContosoEquipmentHub` tables yet, run **[Lab 0.1 — Optional Dataverse Setup](../00-optional-dataverse-setup/01-optional-dataverse-solution-and-sample-data.md)** (supports zero-CLI `.zip`+Excel download, Cowork Dataverse plugin, or CLI fast-track!).
 
 ## How It Works (Step-by-Step & Skills Breakdown)
 

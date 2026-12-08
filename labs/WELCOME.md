@@ -9,7 +9,7 @@ official Microsoft Learn and Lovable documentation.
 
 1. **Pick your persona track:** Filter the sidebar by **Maker** (Cowork · Code · Copilot Studio), **Lovable** (Partner Builder), **Developer** (`ms` CLI & SDK), or **Admin** (MAC · PPAC · Entra · Purview) — every section is modular and self-contained!
 2. **Scan the 3-minute Knowledge Guide first:** Each of the 4 sections opens with a plain-English **Knowledge & Architecture Guide** covering licensing, data boundaries, and platform rules.
-3. **Personalize the top bar (optional for Dataverse):** If you plan to connect cross-environment Dataverse tables in Labs 1.3, 2.2, or 3.2, set your **Environment Alias**, **Solution Name** (`ContosoEquipmentHub`), and **Prefix** (`dny`) once — every **Copy Prompt** across all **25 labs** updates automatically.
+3. **Optional Dataverse Data Pack (Lab 0.1):** Planning to connect cross-environment Dataverse tables in Labs 1.3, 2.2, or 3.2? Open **[Lab 0.1](00-optional-dataverse-setup/01-optional-dataverse-solution-and-sample-data.md)** to pick zero-CLI `.zip` + Excel import, **Cowork's Microsoft Dataverse plugin**, or the 90-second CLI script — then set your **Environment Alias**, **Solution Name**, and **Prefix** in the top bar once!
 4. **Paste, review & approve:** Browser labs give ready-to-paste prompts for Cowork, Copilot Code, Copilot Studio, and Lovable; CLI & Admin labs stay local/read-only first and require explicit confirmation before deploying, sharing, or mutating tenant settings.
 
 ## What You'll Build (Preview)
@@ -38,6 +38,7 @@ Audit (`519`):
 
 | Section | Track | Chapters | What You'll Build & Learn |
 | --- | --- | --- | --- |
+| **0 · Optional Dataverse Setup** | **Optional Setup** | 1 Lab *(3 paths)* | Provision `ContosoEquipmentHub` sample tables via zero-CLI `.zip`+Excel download, **Cowork + Microsoft Dataverse plugin**, or CLI fast-track. |
 | **1 · Copilot Cowork, Code & Studio** | **Maker** | 4 Labs + Guide | No-code / chat-driven CMR apps in Cowork (GA), Copilot Code (Frontier), and Copilot Studio (Preview) + unified portal & handoff. |
 | **2 · Lovable on CMR** | **Lovable** | 3 Labs + Guide | Tenant Entra consent & PPAC setup, Lovable CMR app build & cross-env data preview, publish to CMR, MAC oversight & revocation runbook. |
 | **3 · CLI & SDK** | **Developer** | 12 Labs + Guide | Full pro-dev lifecycle: scaffold, cross-env Dataverse & M365, Git preview/deploy/rollback, sharing & `ms app clone`, `/init-app`, Fabric BaaS, AI connectors, CI/CD, `msagent`, App Telemetry/CSP & Shared Connections proxy. |

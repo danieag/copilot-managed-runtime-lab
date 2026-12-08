@@ -18,7 +18,7 @@ enrich the header with your live Entra profile & CSP-safe base64 photo via
 ## Prerequisites
 
 - **Lab 3.1** completed (`workspaces/technician-shift-workbench` running via `ms app dev`).
-- **Optional Dataverse tables:** If you don't already have the `ContosoEquipmentHub` tables in `<YOUR_ENV_ALIAS>`, either fast-track import [`assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip`](../../assets/starter-solution/README.md) + seed 30 rows with `.\scripts\Seed-SampleData.ps1`, bind any existing Dataverse tables in your tenant, or run standalone with Office 365 Users, Outlook, and Teams.
+- **Optional Dataverse tables:** If you don't already have the `ContosoEquipmentHub` tables in `<YOUR_ENV_ALIAS>`, complete **[Lab 0.1 — Optional Dataverse Setup](../00-optional-dataverse-setup/01-optional-dataverse-solution-and-sample-data.md)** (choose direct `.zip`+Excel download in `make.powerapps.com`, **Cowork + Microsoft Dataverse plugin**, or the 90-second CLI script `Seed-SampleData.ps1`), bind any existing Dataverse tables in your tenant, or run standalone with Office 365 Users, Outlook, and Teams.
 
 ## How It Works (Step-by-Step & Skills Breakdown)
 

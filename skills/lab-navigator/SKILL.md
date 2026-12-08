@@ -75,6 +75,7 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
 
 | ID | Track | File |
 | --- | --- | --- |
+| `0.1` | Optional Setup | `labs/00-optional-dataverse-setup/01-optional-dataverse-solution-and-sample-data.md` |
 | `1.1` | Maker | `labs/01-maker-cowork-code-studio/01-copilot-cowork-build-app.md` |
 | `1.2` | Maker | `labs/01-maker-cowork-code-studio/02-copilot-code-frontier-app.md` |
 | `1.3` | Maker | `labs/01-maker-cowork-code-studio/03-copilot-studio-create-apps.md` |

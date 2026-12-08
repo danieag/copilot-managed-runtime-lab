@@ -69,6 +69,7 @@ Delete my app named "Contoso Daily Field Standup".
 - **Auto-save vs. Publish:** Changes save automatically while refining in Cowork, but people you share the app with only see updates after you click **Publish** again.
 - **Share link responsibility:** Anyone inside your organization with the Cowork share link can open the app (subject to having Power Apps Premium or a CMR runtime spending policy), while connected data sources continue enforcing each user's own Entra permissions.
 - **Visible to IT immediately:** Within ~15 minutes of creation, your app appears in **Microsoft 365 admin center → Apps → All apps** with its owner, region, environment group, and connected dependencies.
+- **Want Cowork to create Dataverse tables too (Zero Local CLIs)?** If your admin installed the **Microsoft Dataverse plugin** in MAC (`Agents → Tools → Plugins → Microsoft Dataverse`), try **Option 2 in [Lab 0.1](../00-optional-dataverse-setup/01-optional-dataverse-solution-and-sample-data.md)** to design custom Dataverse tables, seed sample data with approval cards, and build a CMR app directly from Cowork!
 
 ## Verify It Worked
 

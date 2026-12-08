@@ -62,7 +62,7 @@ Understanding where an app stores its records prevents the #1 maker surprise
 <details>
 <summary>See more: Surface-Specific Data Capabilities</summary>
 
-- **Copilot Cowork:** Can generate a schema in supported connectors and build an app with live data sources already connected from the first prompt — you do **not** have to start with placeholder data first.
+- **Copilot Cowork:** Can generate a schema in supported connectors and build an app with live data sources already connected from the first prompt — you do **not** have to start with placeholder data first. And when your admin installs the **Microsoft Dataverse plugin for Cowork (Preview)** (`MAC → Agents → Tools → Plugins → Microsoft Dataverse`), Cowork connects directly to a Dataverse environment via the exact same `dv-overview`, `dv-metadata`, and `dv-data` skills + Dataverse MCP server to design tables, load sample rows via approval cards, and build/publish a CMR app on top of them with **zero local CLIs** (see **[Lab 0.1](../00-optional-dataverse-setup/01-optional-dataverse-solution-and-sample-data.md)**)!
 - **Copilot Code (Frontier):** Supports dragging/dropping CSVs, spreadsheets, PDFs, or images, pointing at a local folder (local projects), or attaching live Microsoft 365 work context (documents, emails, meetings, calendar) with user consent.
 - **Copilot Studio Apps:** Supports **SharePoint lists** (creating new lists or connecting existing ones) and **existing Dataverse tables** *(note: creating new Dataverse tables isn't supported in all preview releases)*. Files attached via `+` in chat give authoring context — to keep workbook data live, connect an **Excel table** via connector instead.
 

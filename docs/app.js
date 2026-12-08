@@ -670,6 +670,7 @@
   }
 
   const SECTION_ICONS = {
+    setup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>',
     cli: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
     maker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
     partner: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
@@ -678,6 +679,7 @@
 
   function getSectionIcon(slug) {
     const s = String(slug || "").toLowerCase();
+    if (s.startsWith("00-") || s.includes("dataverse-setup")) return SECTION_ICONS.setup;
     if (s.includes("admin") || s.includes("gov")) return SECTION_ICONS.admin;
     if (s.includes("lovable") || s.includes("partner")) return SECTION_ICONS.partner;
     if (s.includes("studio") || s.includes("cowork") || s.includes("maker")) return SECTION_ICONS.maker;
@@ -852,8 +854,10 @@
       navigateTo(allChapters[0] ? allChapters[0].id : "1.1");
       return;
     }
-    const firstChapterId = allChapters[0] ? allChapters[0].id : "1.1";
-    const firstSection = manifest.sections[0] || null;
+    const makerCh = allChapters.find((c) => c.id === "1.1") || allChapters[0];
+    const firstChapterId = makerCh ? makerCh.id : "1.1";
+    const setupCh = allChapters.find((c) => c.id === "0.1") || null;
+    const firstSection = manifest.sections.find((s) => s.slug.startsWith("01-")) || manifest.sections[0] || null;
     const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${w.file}`;
 
     const blocksHtml = (w.blocks || []).map((b) => renderIntroCardBlock(b, true)).join("");
@@ -902,8 +906,9 @@
         ${renderMarkdownBlock(interpolate(w.intro))}
         <div class="hero-actions">
           <button id="heroStartBtn" class="btn btn-primary" type="button">Start Lab ${escapeHtml(firstChapterId)} — Maker Track →</button>
-          <button id="heroCliBtn" class="btn" type="button">Jump to Section 3 · CLI Developer</button>
-          <button id="heroAdminBtn" class="btn" type="button">Jump to Section 4 · Admin &amp; Governance</button>
+          ${setupCh ? `<button id="heroSetupBtn" class="btn" type="button">Lab 0.1 · Optional Dataverse Setup</button>` : ""}
+          <button id="heroCliBtn" class="btn" type="button">Section 3 · CLI Developer</button>
+          <button id="heroAdminBtn" class="btn" type="button">Section 4 · Admin &amp; Governance</button>
         </div>
       </section>
 
@@ -934,6 +939,8 @@
     if (topStartBtn) topStartBtn.addEventListener("click", () => navigateTo(firstChapterId));
     const heroStartBtn = document.getElementById("heroStartBtn");
     if (heroStartBtn) heroStartBtn.addEventListener("click", () => navigateTo(firstChapterId));
+    const heroSetupBtn = document.getElementById("heroSetupBtn");
+    if (heroSetupBtn && setupCh) heroSetupBtn.addEventListener("click", () => navigateTo(setupCh.id));
     const cliSec = manifest.sections.find((s) => s.slug.includes("cli-developer"));
     const adminSec = manifest.sections.find((s) => s.slug.includes("admin-governance"));
     const heroCliBtn = document.getElementById("heroCliBtn");

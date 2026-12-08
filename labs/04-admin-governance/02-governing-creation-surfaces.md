@@ -24,6 +24,7 @@ own default state and admin location:
 1. **Surface 1 — Copilot Cowork (`MAC → Copilot → Settings → View all → Build apps in Copilot`):**
    - Controls **only** app building in Cowork (`All users`, `No users`, or `Specific users and groups`).
    - Turning it off blocks creating/editing new Cowork apps while still allowing users to open, share, or delete apps they built previously.
+   - **Bonus — Microsoft Dataverse plugin for Cowork *(Preview)*:** To let makers design Dataverse tables, seed sample rows, and build Dataverse-backed CMR apps directly in Cowork (see **[Lab 0.1](../00-optional-dataverse-setup/01-optional-dataverse-solution-and-sample-data.md)**), install the plugin in **MAC → Agents → Tools → Plugins → Microsoft Dataverse → Install** (`All users` or `Specific users and groups`). *(Cowork connects through the Power Platform Dataverse connector, so no separate PPAC MCP client allowlisting is needed!)*
 2. **Surface 2 — Copilot Code (`MAC → Copilot → Cost management`):**
    - Copilot Code has **no separate on/off app-building toggle** — only users included in a **spending policy that selects `Copilot Code`** can build apps in Copilot Code!
 3. **Surface 3 — Microsoft Copilot Studio (`pac admin update-tenant-settings`):**

@@ -90,23 +90,24 @@ flowchart TB
 
 | Section | Track | Chapters | Time | Tools & Surfaces Covered | Start |
 | --- | --- | --- | --- | --- | --- |
+| **0 · Optional Dataverse Setup** | **Optional Setup** | 1 Lab *(3 paths)* | ~2–5 min | Zero-CLI `.zip` + `.xlsx` download (`make.powerapps.com`), **Microsoft Dataverse plugin in Cowork** *(Preview)*, or CLI Fast-Track (`pac` + `Seed-SampleData.ps1`) | [Open Section 0](labs/00-optional-dataverse-setup/README.md) |
 | **1 · Copilot Cowork, Code & Studio** | **Maker** | 4 Labs + Knowledge Guide | ~45 min | Copilot Cowork *(GA)*, Copilot Code *(Frontier)*, Copilot Studio Apps *(Preview)*, `managedapps.cloud.microsoft` | [Open Section 1](labs/01-maker-cowork-code-studio/README.md) |
 | **2 · Lovable on CMR** | **Lovable** | 3 Labs + Knowledge Guide | ~40 min | Lovable *(Business/Enterprise)*, Entra `Lovable managed apps`, PPAC CLI & External Artifacts, MAC `All apps` | [Open Section 2](labs/02-lovable/README.md) |
 | **3 · CLI & SDK** | **Developer** | 12 Labs *(5 core + 7 opt.)* + Knowledge Guide | ~55 min+ | `copilot-managed-runtime` plugin (all 25 skills), `@microsoft/cmr-cli` (`ms` v1.1+), Fabric BaaS, Work IQ, GitHub Actions, `msagent` CLI, Application Insights & CSP, Shared Connections proxy | [Open Section 3](labs/03-cli-developer/README.md) |
-| **4 · Admin & Governance** | **Admin** | 6 Labs *(5 core + 1 opt.)* + Knowledge Guide | ~75 min | MAC (`Apps`, `Cost management`, `Monitor`), PPAC (`Managed apps`, `Environment groups`, `Routing`), Entra RBAC, `pac admin`, `ms admin`, Microsoft Purview Audit (`519`) | [Open Section 4](labs/04-admin-governance/README.md) |
+| **4 · Admin & Governance** | **Admin** | 6 Labs *(5 core + 1 opt.)* + Knowledge Guide | ~75 min | MAC (`Apps`, `Cost management`, `Monitor`, `Agents > Tools > Plugins`), PPAC (`Managed apps`, `Environment groups`, `Routing`), Entra RBAC, `pac admin`, `ms admin`, Microsoft Purview Audit (`519`) | [Open Section 4](labs/04-admin-governance/README.md) |
 
 ---
 
-## Optional Dataverse Starter Data (For Labs 1.3, 2.2 & 3.2)
+## Optional Dataverse Starter Data (Lab 0.1 — Used in Labs 1.3, 2.2 & 3.2)
 
 Labs **1.3**, **2.2**, and **3.2** demonstrate connecting CMR apps to live
-**Dataverse** tables across environments. If you don't already have the
-`ContosoEquipmentHub` tables from
-[`danieag/power-platform-cmr-labs`](https://github.com/danieag/power-platform-cmr-labs),
-you can either:
+**Dataverse** tables across environments. Open **[Lab 0.1 — Optional Dataverse
+Setup](labs/00-optional-dataverse-setup/01-optional-dataverse-solution-and-sample-data.md)**
+to pick any of 3 paths:
 
-1. **Fast-track import** [`assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip`](assets/starter-solution/README.md) + seed 30 sample rows via `.\scripts\Seed-SampleData.ps1` (or [`assets/sample-data/ContosoEquipmentHub-SampleData.xlsx`](assets/sample-data/README.md)), **or**
-2. **Bind any existing Dataverse table or SharePoint list** in your tenant, **or** run standalone with Office 365 Users, Outlook, and Teams!
+1. **Zero-CLI Browser Download:** Download [`ContosoEquipmentHub_Starter_Unmanaged.zip`](https://github.com/danieag/copilot-managed-runtime-lab/raw/main/assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip) + [`ContosoEquipmentHub-SampleData.xlsx`](https://github.com/danieag/copilot-managed-runtime-lab/raw/main/assets/sample-data/ContosoEquipmentHub-SampleData.xlsx) and import directly in `make.powerapps.com`.
+2. **Cowork + Microsoft Dataverse Plugin *(Preview)*:** Zero local CLIs or coding plugins — let Cowork design the 4 tables and load sample rows via approval cards!
+3. **CLI Fast-Track (~90 sec):** Import the `.zip` via `pac solution import` + seed 30 rows via `.\scripts\Seed-SampleData.ps1`.
 
 ---
 
