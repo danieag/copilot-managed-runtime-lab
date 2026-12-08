@@ -675,11 +675,13 @@
     maker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
     partner: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
     admin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+    findings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>',
   };
 
   function getSectionIcon(slug) {
     const s = String(slug || "").toLowerCase();
     if (s.startsWith("00-") || s.includes("dataverse-setup")) return SECTION_ICONS.setup;
+    if (s.includes("finding") || s.includes("field-note")) return SECTION_ICONS.findings;
     if (s.includes("admin") || s.includes("gov")) return SECTION_ICONS.admin;
     if (s.includes("lovable") || s.includes("partner")) return SECTION_ICONS.partner;
     if (s.includes("studio") || s.includes("cowork") || s.includes("maker")) return SECTION_ICONS.maker;
@@ -1163,6 +1165,25 @@
                   <strong>${formatInline(l.title)}</strong>
                   <span>${formatInline(l.desc)}</span>
                 </div>
+              </div>
+            `).join("")}
+          </div>`;
+      }
+      if (/findings|field-notes/i.test(secSlug) && /Cross-Surface Editing/i.test(heading)) {
+        const stages = [
+          { n: "1", t: "Create in Studio", cmd: "Copilot Studio Apps", sub: "Keeps Edit enabled in Studio & Code" },
+          { n: "2", t: "Clone & Edit", cmd: "ms app clone", sub: "Pro-code changes in VS Code / Copilot" },
+          { n: "3", t: "Push to main", cmd: "git push origin main", sub: "Aligns origin/main for Code & Studio" },
+          { n: "4", t: "Deploy Live", cmd: "ms app deploy", sub: "Promotes commit to stable Live URL" },
+          { n: "5", t: "Sync in Studio", cmd: "Ask Studio to pull main", sub: "Fetches remote diff & stays editable!" },
+        ];
+        return `
+          <div class="flow-strip" aria-label="Verified Studio to CLI to Studio Round-Trip">
+            ${stages.map((s) => `
+              <div class="flow-step">
+                <div class="flow-step-head"><span class="flow-step-num">${s.n}</span><strong>${s.t}</strong></div>
+                <code class="flow-step-cmd">${s.cmd}</code>
+                <span class="flow-step-sub">${s.sub}</span>
               </div>
             `).join("")}
           </div>`;

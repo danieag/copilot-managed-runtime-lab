@@ -47,7 +47,7 @@ Verify the Maker-to-Pro-Dev bridge for the app(s) I just created in Copilot Cowo
 
 ## What to Expect & Approvals
 
-- **Zero lock-in for maker prototypes:** An idea sketched in Cowork during a meeting can be handed directly to engineering for branch protection, custom UI polish, Dataverse/Fabric integration, or CI/CD — keeping the **exact same App ID and Live URL**!
+- **Zero lock-in for maker prototypes:** An idea sketched in Cowork or Copilot Studio can be handed directly to engineering for branch protection, custom UI polish, Dataverse/Fabric integration, or CI/CD — keeping the **exact same App ID and Live URL**! *(Pro tip: Want **both** Copilot Studio AND `ms` CLI editing to stay active on the same app? See **[Lab 5.1 — Cross-Surface Round-Trip Finding: Studio ↔ CLI ↔ Copilot Code](../05-findings-and-field-notes/01-studio-cli-code-roundtrip.md)** — always create in Copilot Studio first, push CLI commits to `main`, and tell Studio to pull from the saved remote!)*
 - **Read-only by default:** The prompt above inspects `ms app list` first and waits for your explicit choice before cloning anything locally.
 - **No `ms` CLI installed yet?** No problem! Completing the `https://managedapps.cloud.microsoft` portal check completes Section 1 — you'll set up and verify the full CLI toolchain in **[Lab 3.1](../03-cli-developer/01-prereqs-auth-env-and-scaffold.md)**.
 

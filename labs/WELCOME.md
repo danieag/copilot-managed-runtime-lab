@@ -33,6 +33,7 @@ Audit (`519`):
 - **Section 2 · Lovable Partner Track (3 Labs):** Configure **Lovable managed apps** Entra consent & PPAC External Artifacts, build & preview with live SharePoint or cross-env Dataverse data, publish to CMR, and review the 6-step revocation runbook.
 - **Section 3 · CLI & SDK Developer Track (12 Labs):** Master `@microsoft/cmr-cli` (`ms` v1.1+) and all 25 official `copilot-managed-runtime` skills — cross-env Dataverse, Git branching + Cloud Preview + instant short-SHA rollback, `ms app clone`, `/init-app`, Fabric BaaS, Work IQ, GitHub CI/CD, `msagent` CLI, Application Insights + CSP debugging, and Shared Connections proxy.
 - **Section 4 · Admin & Governance Track (6 Labs):** Master Day-0 governance, Entra Roles & Power Platform RBAC, controlling all 5 creation surfaces, ACP + Classic DLP + CSP, Copilot Credits FinOps (Build vs. Run), centralized `All apps` inventory + Block/Unblock + `ms admin` owner handover, MAC Monitor Low-Latency Alerts, and Purview Audit (`519`).
+- **Section 5 · Field Notes & Verified Findings (3 Labs + Compendium):** Real-world verified patterns & gotchas — including the **Copilot Studio → `ms` CLI → Copilot Studio** dual-editing round-trip, GCM per-hostname caching, Environment Admin CLI bypass, Power BI DAX default ACP differences, and open public GitHub Issues.
 
 ## Tracks & Sections at a Glance
 
@@ -43,3 +44,4 @@ Audit (`519`):
 | **2 · Lovable on CMR** | **Lovable** | 3 Labs + Guide | Tenant Entra consent & PPAC setup, Lovable CMR app build & cross-env data preview, publish to CMR, MAC oversight & revocation runbook. |
 | **3 · CLI & SDK** | **Developer** | 12 Labs + Guide | Full pro-dev lifecycle: scaffold, cross-env Dataverse & M365, Git preview/deploy/rollback, sharing & `ms app clone`, `/init-app`, Fabric BaaS, AI connectors, CI/CD, `msagent`, App Telemetry/CSP & Shared Connections proxy. |
 | **4 · Admin & Governance** | **Admin** | 6 Labs + Guide | MAC vs. PPAC roles & routing, 5 creation controls, 19 connectors / 12 MCPs / ACP + DLP / 15-directive CSP, Copilot Credits FinOps, `All apps` quarantine & `ms admin` handover, Monitor Low-Latency Alerts & Purview (`519`). |
+| **5 · Field Notes & Verified Findings** | **Findings** | 3 Labs + Compendium | Verified Studio ↔ CLI ↔ Code round-trip, GCM & ALM realities, Power BI DAX / Fabric `#45` / Copilot Studio `#16` workarounds & public Issues watchlist. |

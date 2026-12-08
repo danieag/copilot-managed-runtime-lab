@@ -91,9 +91,5 @@ Prepare a ready-to-use **Copilot Managed Runtime Monitoring, Alerting & Purview 
 
 ## Next Step
 
-- **Congratulations — you have completed all 4 tracks of the Copilot Managed Runtime Lab!**
-- Return to the **[Welcome & Lab Overview](../WELCOME.md)** or revisit any track anytime:
-  - **[Section 1 · Maker Track (Cowork · Code · Studio)](../01-maker-cowork-code-studio/README.md)**
-  - **[Section 2 · Lovable Partner Track](../02-lovable/README.md)**
-  - **[Section 3 · CLI & SDK Developer Track](../03-cli-developer/README.md)**
-  - **[Section 4 · Admin & Governance Track](README.md)**
+- **Section 4 · Admin & Governance Track complete!**
+- Don't miss **[Section 5 · Field Notes & Verified Findings](../05-findings-and-field-notes/README.md)** → **[Lab 5.1 — Cross-Surface Round-Trip: Studio ↔ CLI ↔ Copilot Code](../05-findings-and-field-notes/01-studio-cli-code-roundtrip.md)** for real-world quirks, workarounds, and verified field patterns!

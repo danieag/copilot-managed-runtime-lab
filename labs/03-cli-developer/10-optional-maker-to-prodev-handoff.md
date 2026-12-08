@@ -54,7 +54,7 @@ Walk me through the Maker-to-Pro-Dev handoff workflow in Copilot Managed Runtime
 
 ## What to Expect & Approvals
 
-- **One runtime, seamless handoff:** Apps built in **Copilot Studio → Create apps**, **Copilot Cowork**, or **Copilot Code** are backed by the same platform-managed Git repo (`ms.config.json` + React + Vite) as CLI-created apps — no export/import or rewrite required!
+- **One runtime, seamless handoff:** Apps built in **Copilot Studio → Create apps**, **Copilot Cowork**, or **Copilot Code** are backed by the same platform-managed Git repo (`ms.config.json` + React + Vite) as CLI-created apps — no export/import or rewrite required! *(Verified field finding: CLI-created apps currently stay read-only in Copilot Studio, whereas **Copilot Studio–created apps stay fully editable in both Studio and Copilot Code** after CLI deploys as long as you push CLI edits to `main` and ask Studio to pull from remote — see **[Lab 5.1](../05-findings-and-field-notes/01-studio-cli-code-roundtrip.md)**!)*
 - **Branch previews protect the maker's live app:** Pushing `feat/prodev-polish` **never** changes the deployed app. The maker can review your exact UI polish at the `--mode preview --branch feat/prodev-polish` URL before you merge and `/deploy`.
 - **Optional next step for real enterprise apps:** Once a maker prototype is cloned locally, a pro developer can also wire corporate data at any time using `/add-dataverse` (connecting your `<YOUR_SOLUTION_NAME>` tables from `<YOUR_ENV_ALIAS>`) or `/add-teams` / `/add-office365`!
 

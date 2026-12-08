@@ -101,6 +101,9 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
 | `4.4` | Admin | `labs/04-admin-governance/04-licensing-and-copilot-credits.md` |
 | `4.5` | Admin | `labs/04-admin-governance/05-inventory-quarantine-and-owner-handover.md` |
 | `4.6` | Admin (Optional) | `labs/04-admin-governance/06-monitoring-alerts-and-purview-audit.md` |
+| `5.1` | Findings | `labs/05-findings-and-field-notes/01-studio-cli-code-roundtrip.md` |
+| `5.2` | Findings | `labs/05-findings-and-field-notes/02-environments-git-and-alm-findings.md` |
+| `5.3` | Findings | `labs/05-findings-and-field-notes/03-connectors-governance-and-known-issues.md` |
 
 ---
 
