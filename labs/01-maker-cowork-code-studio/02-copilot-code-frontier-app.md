@@ -16,7 +16,7 @@ Managed Runtime**!
 ## Prerequisites
 
 - Enrolled in Microsoft's **[Frontier preview program](https://adoption.microsoft.com/copilot/frontier-program/)**.
-- **Microsoft 365 Copilot** license + included in a **Copilot Code** spending policy in Microsoft 365 admin center *(only users in a Copilot Code spending policy can build apps in Copilot Code — see [Lab 4.2](../04-admin-governance/02-governing-creation-surfaces.md) & [Lab 4.4](../04-admin-governance/04-licensing-and-copilot-credits.md))*.
+- **Microsoft 365 Copilot** license, access to **Copilot Code**, and coverage under a **Copilot Code** spending policy. Once those are in place, there's no separate app-creation switch for Code. See [Lab 4.2](../04-admin-governance/02-governing-creation-surfaces.md) for the admin screens and [Lab 4.4](../04-admin-governance/04-licensing-and-copilot-credits.md) for billing.
 - Unified **Microsoft Copilot** app on Windows (Beta channel) or the **Microsoft Copilot mobile app** (iOS/iPadOS/Android) for cloud sessions.
 - No Dataverse environment, solution, or connector is needed. *(Optional)* Download [`assets/sample-data/equipment-assets.csv`](../../assets/sample-data/equipment-assets.csv) as a reference for columns and sample values.
 

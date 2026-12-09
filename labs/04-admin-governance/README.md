@@ -32,7 +32,7 @@ every Copilot Managed Runtime app across your tenant — whether built in
 | Governance Area | **Microsoft 365 Admin Center (MAC)** | **Power Platform Admin Center (PPAC)** |
 | --- | --- | --- |
 | **Day-0 Setup & Environment Routing** | `Apps > Overview` · `Apps > Settings > Environment groups` *(routed groups)* | `Tenant settings > Environment routing` · `Manage > Environment groups` *(all groups)* |
-| **Creation Surface Controls** | Cowork (`Copilot > Settings > View all > Build apps in Copilot`) · Code (`Cost management`) | CLI Creation & External Artifacts (`Copilot > Settings > Managed apps`) · Copilot Studio (`pac admin`) |
+| **Creation Surface Controls** | Cowork (`Copilot > Settings > View all > Build apps in Copilot`) · Code access and spending policy (`Copilot > Code > Overview`) | CLI Creation & External Artifacts (`Copilot > Settings > Copilot Managed Runtime`) · Copilot Studio (separate tenant settings via `pac admin`) |
 | **Connectors & MCPs (ACP / DLP)** | Routed Environment Groups (*Connectors and MCP servers*) | **All** Environment Groups (*ACP* + *ACP only*) + classic DLP (`Manage > Data policies`) |
 | **CSP, Sharing & Fabric BaaS** | Primary UI (`Apps > Settings > Environment groups`) | Group Rules (`Manage > Environment groups > Rules`) + Environment Security Groups |
 | **Licensing & Copilot Credits** | **Primary** (`Copilot > Cost management` — runtime CMR policies + Cowork/Code + migrated MCS) | Copilot Studio build capacity for environments not yet moved to MAC (`Manage capacity`) |
