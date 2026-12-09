@@ -66,7 +66,7 @@ Let's practice the exact workflow a developer uses to connect to an existing CMR
 ## Troubleshooting
 
 - **Colleague can open the app but sees a Dataverse 403 / empty grid:** App sharing grants access to the CMR app, not Dataverse security roles — assign them a Dataverse Security Role in `<YOUR_ENV_ALIAS>` or ensure they are in the environment's Entra security group.
-- **Guest (B2B) user can't open the app even when guest sharing is On:** Known platform limitation — B2B guest users cannot currently open CMR apps.
+- **Guest (B2B) user can't open the app even when guest sharing is On:** Known platform limitation — B2B guest users cannot currently open CMR apps *(ETA for fix: December 2026)*.
 - **`ms app clone` fails on macOS with a libcurl TLS 1.3 error:** Run `GIT_SSL_VERSION= ms app clone --app <app-id>` (setting `GIT_SSL_VERSION` to an empty string overrides the CLI's explicit TLS 1.3 flag while keeping encryption on).
 - **`ms admin add owner` didn't update the Owner column in M365 Admin Center:** Known UI limitation — ownership access *does* transfer immediately for Git and maintenance, even though MAC `All apps` currently keeps showing the original creator.
 

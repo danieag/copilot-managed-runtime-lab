@@ -27,7 +27,7 @@ documented workaround!
    - `ms connector list-actions --json` uses `behavior: "Block"` (not `"Deny"`) in CLI v1.1.0.
 5. **Governance & Platform Quirks:**
    - **Mixed ACP + Classic DLP:** MAC `Connectors and MCP servers` can display *"no connectors allowed"* on an existing group with no ACP even when classic DLP (or unrestricted access) actually applies.
-   - **Guest (B2B) sharing:** Known limitation — B2B guests cannot open CMR apps even when the toggle is On.
+   - **Guest (B2B) sharing:** Known limitation — B2B guests cannot open CMR apps even when the toggle is On *(ETA for fix: December 2026)*.
    - **Stale MAC Owner column:** After `ms admin add/remove owner`, access transfers immediately while MAC `All apps` may keep showing the original creator.
    - **No Purview audit for raw `git push`:** Purview `CopilotManagedRuntime` (`519`) audits 11 app lifecycle/share/quarantine events, not raw Git pushes.
    - **Public GitHub Issue Watchlist:** `#16` (Copilot Studio Agentic Runtime), `#17` (Deep links), `#18` (`ms app clone` macOS `GIT_SSL_VERSION=` workaround), `#20` (Dataverse connector ID `shared_commondataserviceforapps`), `#29` (GitHub connector SAML recovery), `#45` (Fabric + GitHub sharing), `#47` (App State attachment URI), `#49` (`shared_workiqmcp` SSE), `#50` (`RepositorySize` push timeout).
@@ -57,7 +57,7 @@ Run a 100% READ-ONLY Connectors, Governance & Known-Issues Verification Check in
    - `ms connector list --search workiq --json` and `ms connector list --search sql --json`
 3. Present a concise **Live Tenant Findings Report** showing:
    - Exact Allowed vs. Blocked results from my environment,
-   - The 4 highest-impact platform constraints to remember (Fabric + GitHub sharing `#45`, Copilot Studio modern harness `#16`, Guest B2B sharing limitation, and Power Platform Admin needing Billing Admin for MAC Cost Management), and
+   - The 4 highest-impact platform constraints to remember (Fabric + GitHub sharing `#45`, Copilot Studio modern harness `#16`, Guest B2B sharing limitation [ETA for fix: December 2026], and Power Platform Admin needing Billing Admin for MAC Cost Management), and
    - Exact workarounds for macOS `ms app clone` (`#18`), Dataverse connector binding (`#20`), and connector-only `devMode: 'direct'`.
 ```
 

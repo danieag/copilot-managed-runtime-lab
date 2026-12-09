@@ -9,7 +9,7 @@ Master the **five runtime security & data-governance rules** that protect
 every Copilot Managed Runtime app in your tenant:
 1. **Connectors & MCP Servers (ACP + Classic DLP):** Inspect the 19 Microsoft-curated Entra connectors, 12 first-party MCP servers, blocked escape-hatch actions, the **Edit this policy** trade-off, and the 4-row **Mixed ACP + Classic DLP (`ACP only`)** truth table.
 2. **Content Security Policy (CSP):** Understand all 15 default directives, merge vs. replace-`'none'` semantics, **Report-Only mode** + violation reporting rollout, `connect-src` for Application Insights, and `frame-ancestors` for SharePoint embedding.
-3. **CMR Sharing Controls:** Review **Allow organization-wide sharing** (On by default) and **Allow sharing with guest users** (Off by default + B2B known limitation).
+3. **CMR Sharing Controls:** Review **Allow organization-wide sharing** (On by default) and **Allow sharing with guest users** (Off by default + B2B known limitation; ETA for fix: December 2026).
 4. **Environment Entra Security Group Isolation:** Understand how environment security groups operate independently from app sharing.
 5. **Backend as a Service (Fabric):** Inspect the **Allow Backend as a Service (Fabric) for Copilot Managed Runtime** rule and its auto-sharing + licensing prerequisites.
 
@@ -34,7 +34,7 @@ every Copilot Managed Runtime app in your tenant:
    - Remember the golden merge rule: custom values **merge with** defaults (e.g., `connect-src 'self' https://westus2.in.applicationinsights.azure.com`), **except** when a directive's default is `'none'` (like `worker-src`), where custom values **replace** `'none'`.
    - Always follow Microsoft's 3-step rollout: **Enforce in Dev/Test → Report-Only + reporting endpoint in Production → Enforce in Production** — and never use `*` wildcards or `'unsafe-inline'` for scripts!
 4. **Inspect Sharing, Entra Security Groups & Fabric BaaS:**
-   - **Sharing (`Manage app sharing`):** Group-level only (independent of Power Apps canvas/flow sharing). Note that turning on Guest sharing also exposes org-wide links to directory guests *(though B2B guest launch currently remains a known platform limitation)*.
+   - **Sharing (`Manage app sharing`):** Group-level only (independent of Power Apps canvas/flow sharing). Note that turning on Guest sharing also exposes org-wide links to directory guests *(though B2B guest launch currently remains a known platform limitation — ETA for fix: December 2026)*.
    - **Environment Security Group (`PPAC → Manage → Environments → Edit → Security group`):** Acts as a hard boundary — a user must be BOTH in the environment's security group AND shared on the app to launch it.
    - **Fabric BaaS (`Allow Backend as a Service (Fabric)`):** Off by default; enabling allows Rayfin Fabric DBs (Lab 3.6) where sharing the app auto-shares the DB (requires Power BI Pro / PPU / Fabric Free + Copilot Credits). Remember editing this Microsoft-managed rule also stops auto-updates for that rule.
 

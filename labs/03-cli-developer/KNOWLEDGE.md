@@ -156,7 +156,7 @@ Pick the right data layer based on who owns the records:
 Every CMR App starts **private to its owner** until shared. You can grant named **`play`** access, named **`edit`** access (which also unlocks Git clone/push), or generate a revocable org-wide **Share Link**.
 
 > [!IMPORTANT] App Sharing ≠ Data Sharing
-> Except for **Fabric Database**, sharing an app grants access to the **UI only** — connectors like Dataverse, SharePoint, and Outlook still enforce each user's own Entra permissions (and show a first-launch consent dialog). Also note: **Guest (B2B) users cannot currently open CMR Apps** even if the guest toggle is On.
+> Except for **Fabric Database**, sharing an app grants access to the **UI only** — connectors like Dataverse, SharePoint, and Outlook still enforce each user's own Entra permissions (and show a first-launch consent dialog). Also note: **Guest (B2B) users cannot currently open CMR Apps** even if the guest toggle is On *(ETA for fix: December 2026)*.
 
 > [!TIP] Two Ways to Connect to an Existing App
 > - **Already a CMR App** (teammate, Copilot Cowork, or Copilot Studio app): Get `--access edit` → `ms app list --permission edit` → **`ms app clone --app <guid>`** → `npm install` → `ms app dev`.
