@@ -285,8 +285,7 @@
       if (/^https?:\/\//i.test(rawUrl)) {
         href = rawUrl;
       } else if (/^\.\.\//.test(rawUrl)) {
-        const cleaned = rawUrl.replace(/^(\.\.\/)+/, "");
-        href = `https://github.com/${manifest.repoSlug}/blob/main/${cleaned}`;
+        href = new URL(rawUrl, `https://github.com/${manifest.repoSlug}/blob/main/${getActiveBaseDir()}/`).href;
       } else if (/\.md(?:#.*)?$/i.test(rawUrl)) {
         const base = rawUrl.startsWith("labs/") ? rawUrl : `${getActiveBaseDir()}/${rawUrl}`;
         href = `https://github.com/${manifest.repoSlug}/blob/main/${base}`;
@@ -1623,16 +1622,19 @@
     const liveAltPrompt = ch.altPrompt ? interpolate(ch.altPrompt) : "";
     const multiStep = promptSteps.length > 1;
     const pickAnyOptional = multiStep && (/optional|pick any/i.test(ch.mode || "") || promptSteps.every((s) => /^(Option|Bonus)\b/i.test(s.title)));
+    const promptIds = promptSteps.map((step) => /^Prompt (\d+)([A-Z])?\b/.exec(step.title));
+    const hasChoices = promptIds.some((id) => id?.[2]);
 
     const promptsHtml = promptSteps.map((step, i) => {
       const isFirst = i === 0;
       const isLast = i === promptSteps.length - 1;
-      const badgeLabel = pickAnyOptional
-        ? `Optional · ${i + 1} of ${promptSteps.length}`
-        : (multiStep ? `Step ${i + 1} of ${promptSteps.length}` : "Live-filled from top bar");
-      const copyBtnLabel = pickAnyOptional
-        ? `Copy Option ${i + 1}`
-        : (multiStep ? `Copy Prompt ${i + 1}` : "Copy Prompt");
+      const id = hasChoices ? promptIds[i] : null;
+      const badgeLabel = id
+        ? (id[2] ? `Choose one · Step ${id[1]}` : `Step ${id[1]}`)
+        : (pickAnyOptional ? `Optional · ${i + 1} of ${promptSteps.length}` : (multiStep ? `Step ${i + 1} of ${promptSteps.length}` : "Live-filled from top bar"));
+      const copyBtnLabel = id
+        ? `Copy ${id[0]}`
+        : (pickAnyOptional ? `Copy Option ${i + 1}` : (multiStep ? `Copy Prompt ${i + 1}` : "Copy Prompt"));
       return `
         <section class="card prompt-card">
           <h3>
@@ -1749,9 +1751,10 @@
         const stepIdx = Number(btn.getAttribute("data-step-index") || "0");
         const step = promptSteps[stepIdx];
         if (!step) return;
-        const msg = multiStep
-          ? `Copied Lab ${ch.id} Prompt ${stepIdx + 1} of ${promptSteps.length}!`
-          : `Copied personalized prompt for Lab ${ch.id}!`;
+        const id = hasChoices ? promptIds[stepIdx] : null;
+        const msg = id
+          ? `Copied Lab ${ch.id} ${id[0]}!`
+          : (multiStep ? `Copied Lab ${ch.id} Prompt ${stepIdx + 1} of ${promptSteps.length}!` : `Copied personalized prompt for Lab ${ch.id}!`);
         copyText(step.text, msg);
       });
     });

@@ -190,6 +190,11 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
    - `<YOUR_ENV_ALIAS>` -> `envAlias`
    - `<YOUR_SOLUTION_NAME>` -> `solutionName`
    - `<YOUR_PREFIX>` -> `publisherPrefix`
+   - In **Lab 1.3**, start with Prompt 1, then use **one** follow-up in
+     Copilot Studio → Apps. Default to **2A (fictional in-app data)** unless
+     the learner chooses **2B (existing Dataverse)** or **2C (SharePoint)**.
+     Only 2B needs Dataverse settings or optional Lab 0.1. Do not infer a
+     live connection choice from saved settings. Verify only the chosen path.
 5. Execute the chapter through the **installed official product skill(s)**
    listed in the chapter.
 6. Follow the chapter's **Verify It Worked** checklist and report concrete,
@@ -215,5 +220,7 @@ Only after the chapter's verification succeeds:
      `## Copy Prompt` block inside a fenced ` ```text ` code block — with
      `<YOUR_ENV_ALIAS>`, `<YOUR_SOLUTION_NAME>`, and `<YOUR_PREFIX>` already
      replaced! If the next chapter contains multiple sequential prompts, print
-     **Prompt 1** first, then **Prompt 2** after Prompt 1 completes.
+     **Prompt 1** first, then **Prompt 2** after Prompt 1 completes. If the
+     next step has alternatives, print only the selected or default follow-up
+     in full and note the other options.
    - **Do NOT print a bare `Next step` code block as the primary handoff.**

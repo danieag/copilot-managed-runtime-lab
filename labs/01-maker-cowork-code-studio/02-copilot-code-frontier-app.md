@@ -6,8 +6,8 @@
 ## Goal
 
 Explore **Copilot Code (Frontier Preview)** as a hands-on CMR app builder:
-bring in real sample data (`assets/sample-data/equipment-assets.csv` or M365
-work context), build an interactive **Contoso Shift SLA & Equipment Readiness
+generate fictional records in the app (optionally using the bundled CSV as a
+reference), build an interactive **Contoso Shift SLA & Equipment Readiness
 Board**, practice **Preview**, **Code view**, **Select on canvas**, and
 **Iterate / Revert**, understand Copilot Code's **local vs. cloud** execution
 and consent guardrails, and publish the finished app directly to **Copilot
@@ -18,12 +18,12 @@ Managed Runtime**!
 - Enrolled in Microsoft's **[Frontier preview program](https://adoption.microsoft.com/copilot/frontier-program/)**.
 - **Microsoft 365 Copilot** license + included in a **Copilot Code** spending policy in Microsoft 365 admin center *(only users in a Copilot Code spending policy can build apps in Copilot Code — see [Lab 4.2](../04-admin-governance/02-governing-creation-surfaces.md) & [Lab 4.4](../04-admin-governance/04-licensing-and-copilot-credits.md))*.
 - Unified **Microsoft Copilot** app on Windows (Beta channel) or the **Microsoft Copilot mobile app** (iOS/iPadOS/Android) for cloud sessions.
-- *(Optional)* Download [`assets/sample-data/equipment-assets.csv`](../../assets/sample-data/equipment-assets.csv) from this repository to drag-and-drop into Copilot Code as sample input.
+- No Dataverse environment, solution, or connector is needed. *(Optional)* Download [`assets/sample-data/equipment-assets.csv`](../../assets/sample-data/equipment-assets.csv) as a reference for columns and sample values.
 
 ## How It Works (Step-by-Step & Skills Breakdown)
 
 1. **Choose Cloud vs. Local session:** Open the **Code** tab in Microsoft Copilot. Start a **Cloud** session for a managed, cross-device maker workflow (also accessible from the Copilot mobile app), or a **Local** project if you want to point Copilot Code at a local folder and edit raw files directly in **Code view**.
-2. **Ground with a file or work context (Prompt 1):** Drag and drop `equipment-assets.csv` (or reference your M365 work context via the composer) and describe the interactive app you want. Answer any clarifying questions Copilot Code asks before generating the live preview.
+2. **Generate the demo (Prompt 1):** Start with the prompt alone, or drag and drop `equipment-assets.csv` for context. Copilot Code creates an in-app demo table either way. Answer any clarifying questions before it generates the live preview.
 3. **Explore the interactive canvas (Prompt 2):**
    - Switch between **Preview** (live rendered app) and **Code view** (inspect generated files; editable in local projects).
    - Use **Select on canvas** to click a specific card, KPI, or chart directly in the preview and ask for a surgical change!
@@ -44,7 +44,9 @@ Managed Runtime**!
 ```text
 Build a lightweight, interactive web app for Copilot Managed Runtime called "Contoso Shift SLA & Readiness Board" that helps regional supervisors review fleet readiness and calculate repair SLA urgency.
 
-Use the attached equipment data (or generate 10 realistic Contoso industrial assets across Oslo, Stockholm, Amsterdam, Munich, and Seattle) and include:
+Create an in-app Equipment Assets demo table with 10 fictional Contoso assets across Oslo, Stockholm, Amsterdam, Munich, and Seattle. Include an asset tag, name, site, status, condition score, and supervisor notes. If I attached equipment-assets.csv, use it only as a reference for columns and sample values. Keep changes in app memory for this session only; reset to the original sample rows on reload. Do not create or connect Dataverse tables, SharePoint lists, or any other external data source. Show a "Sample data" badge.
+
+Include:
 1. A Kanban board grouped by status (Operational, Needs Inspection, Under Maintenance, Critical Escalation) where users can update status and add quick supervisor notes.
 2. An interactive SLA & Cost Calculator card where entering Condition Score (0–100), Estimated Repair Cost, and Downtime Hours calculates the recommended SLA tier (P1 Immediate / P2 24h / P3 Planned).
 3. Clean filter controls by Site Location and Search, with light/dark theme styling.
@@ -67,6 +69,7 @@ Publish this app to Copilot Managed Runtime so it is live at a hosted URL. After
 ## What to Expect & Approvals
 
 - **Preview feature notice:** Building and publishing apps to Copilot Managed Runtime from Copilot Code is a **Frontier preview** capability; exact button labels and preview support can vary slightly by client platform.
+- **The CSV is optional context, not a live connection:** Neither publishing nor sharing syncs the demo's edits across sessions or users.
 - **Consent guardrails:** By default, Copilot Code asks your permission before making network calls, running terminal commands, using MCP/extensions, or reading/writing files outside folders already in use. Keep **Always allow** off unless you intentionally trust the full scope.
 - **Publishing is always explicit:** Building previews your draft privately; live production updates only when you explicitly ask Copilot Code to publish (`"Publish it"` / `"Make it live"`).
 - **Bonus capabilities in Copilot Code:** You can also explore scheduled device **Automations** (no GitHub account required) or connect an optional **GitHub** account to open PRs on code projects.
@@ -74,6 +77,7 @@ Publish this app to Copilot Managed Runtime so it is live at a hosted URL. After
 ## Verify It Worked
 
 - [ ] Copilot Code built **Contoso Shift SLA & Readiness Board** and displayed a live interactive **Preview**.
+- [ ] You updated a fictional asset in preview without a data connection. Reloading restored the original rows.
 - [ ] You switched to **Code view** and tested **Select on canvas** to apply a targeted UI change in one turn.
 - [ ] Explicitly asking Copilot Code to **Publish** deployed the app to **Copilot Managed Runtime** and returned a live URL.
 - [ ] The published app appears alongside your other CMR apps at [`https://managedapps.cloud.microsoft`](https://managedapps.cloud.microsoft/).
@@ -86,4 +90,4 @@ Publish this app to Copilot Managed Runtime so it is live at a hosted URL. After
 
 ## Next Step
 
-- Continue to **[Lab 1.3 — Copilot Studio → Apps: Structured Authoring, Canvas Annotation & Live Data](03-copilot-studio-create-apps.md)** to experience Copilot Studio's 5-zone authoring canvas, canvas annotation, and connecting live SharePoint or existing Dataverse tables!
+- Continue to **[Lab 1.3 — Copilot Studio → Apps: Structured Authoring, Canvas Annotation & Live Data](03-copilot-studio-create-apps.md)** to try canvas annotation with fictional data or connect an existing Dataverse table or SharePoint list.

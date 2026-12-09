@@ -28,7 +28,7 @@ and governance runtime for internal Microsoft 365 apps and agents.
 
 ## Prerequisites by Track
 
-- **Section 1 (Maker Track — Cowork, Code & Studio):** Browser / Microsoft Copilot app only (no local CLI required!). Requires the relevant surface access (M365 Copilot + Cowork/Code spending policies, or Copilot Studio Preview + credits).
+- **Section 1 (Maker Track — Cowork, Code & Studio):** No local CLI or Dataverse setup required. Build with fictional in-app data, or connect existing Dataverse tables in Lab 1.3. Requires the relevant surface access (M365 Copilot + Cowork/Code spending policies, or Copilot Studio Preview + credits).
 - **Section 2 (Lovable Partner Track):** Lovable **Business or Enterprise** workspace + one-time Microsoft Entra admin consent (`Lovable managed apps`) and PPAC toggles (**Lab 2.1**).
 - **Section 3 (CLI & SDK Developer Track):** Node.js `24.11.0+`, Git `2.27.0+` (with Git Credential Manager), global `@microsoft/cmr-cli` (`npm install -g @microsoft/cmr-cli@latest` — never `npx ms`), and the official `copilot-managed-runtime` plugin via **[danieag/power-platform-cmr-setup](https://github.com/danieag/power-platform-cmr-setup)**. *(Optional Dataverse tables for Lab 3.2 can be imported in ~1 min from [`assets/starter-solution/`](assets/starter-solution/README.md).)*
 - **Section 4 (Admin & Governance Track):** Microsoft 365 Admin Center (`admin.microsoft.com`) and Power Platform Admin Center (`admin.powerplatform.microsoft.com`) access (Read-Only or Manage role), plus optional `pac` CLI, `ms` CLI, and Purview `Audit Logs` role for Lab 4.6.

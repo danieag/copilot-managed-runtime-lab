@@ -12,6 +12,7 @@ and hand off seamlessly to pro developers.
 
 - **Audience:** Business users, functional makers, citizen developers, and technical architects evaluating Microsoft's first-party CMR creation surfaces
 - **Local Tooling Needed:** **None** for Labs 1.1–1.3 (browser / Microsoft Copilot app only); optional `ms` CLI in Lab 1.4 for the Maker-to-Pro-Dev handoff
+- **Data Setup:** **None** for the sample-only track. Labs 1.1–1.3 generate fictional tables inside each app; preview edits reset on reload. In [Lab 1.3](03-copilot-studio-create-apps.md), keep the demo data (Prompt 2A) or choose an optional live Dataverse (2B) or SharePoint (2C) connection.
 - **Time:** ~45–50 min total across 4 modular chapters (pick all or only the surfaces available in your tenant)
 - **Before You Start:** Read the 3-minute **[Maker Surfaces Knowledge & Architecture Guide](KNOWLEDGE.md)** to compare Cowork, Copilot Code, and Copilot Studio licensing, data options, and admin controls
 

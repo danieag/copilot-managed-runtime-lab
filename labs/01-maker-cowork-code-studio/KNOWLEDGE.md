@@ -46,6 +46,10 @@ an app** and **running an app** are billed through **separate policies**:
 Understanding where an app stores its records prevents the #1 maker surprise
 (*"Why didn't my teammate see the row I added?"*):
 
+Labs 1.1–1.3 start with fictional in-app data. You can complete the whole
+Maker Track that way, or choose the optional Dataverse or SharePoint branch in
+[Lab 1.3](03-copilot-studio-create-apps.md) to try shared records.
+
 | Data Pattern | Where Data Lives | Shared Across Users? | Best For |
 | --- | --- | --- | --- |
 | **Sample Data** | Generated inline inside the app | No (resets on reload/regeneration) | Early UI exploration & layout reviews |
