@@ -88,7 +88,7 @@
   }
 
   let state = loadState();
-  // Apply optional URL query params (?view=welcome | ?section=01-cli-developer | ?guide=01-cli-developer | ?lab=1.3&env=...&sol=...&prefix=...&done=1.1-1.5 | ?reset=1)
+  // Apply optional URL query params (?view=welcome | ?section=03-cli-developer | ?guide=03-cli-developer | ?lab=3.2&env=...&sol=...&prefix=...&done=1.1-1.4 | ?reset=1)
   try {
     const params = new URLSearchParams(window.location.search || "");
     if (params.get("reset") === "1") {

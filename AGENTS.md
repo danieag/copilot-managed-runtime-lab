@@ -3,9 +3,9 @@
 This repository contains **hands-on labs dedicated to Microsoft Copilot Managed
 Runtime (CMR)** — testing Microsoft's official
 [Copilot Managed Runtime plugin](https://github.com/microsoft/Copilot-Managed-Runtime)
-(`@microsoft/cmr-cli` / `ms` CLI), optional `msagent` CLI, and upcoming Maker,
-Lovable, Developer, and Admin tracks in **GitHub Copilot** (desktop app, VS
-Code, or CLI) or **Claude Code**.
+(`@microsoft/cmr-cli` / `ms` CLI), optional `msagent` CLI, and full Maker,
+Lovable, Developer, Admin & Governance, and Field Notes tracks in **GitHub
+Copilot** (desktop app, VS Code, or CLI) or **Claude Code**.
 
 It is a companion lab repo to
 [`danieag/power-platform-cmr-setup`](https://github.com/danieag/power-platform-cmr-setup)
@@ -50,9 +50,9 @@ lab"*, *"Where am I?"*, *"Lab status"*, *"Reset lab"*, *"Run Lab 1.3"*, or
      `?view=welcome&reset=1`.
    - If no saved state exists yet, ask which track the learner wants to start
      with (defaulting to **Section 1 · Maker Track** at **Lab 1.1**, or jumping
-     straight to **Section 2 · Lovable**, **Section 3 · CLI Developer**, or
-     **Section 4 · Admin & Governance** if requested) and recommend the
-     section's short `KNOWLEDGE.md` guide first.
+     straight to **Section 2 · Lovable**, **Section 3 · CLI Developer**,
+     **Section 4 · Admin & Governance**, or **Section 5 · Field Notes** if
+     requested) and recommend the section's short `KNOWLEDGE.md` guide first.
    - If saved state exists, read `envAlias`, `environmentUrl`, `environmentId`,
      `solutionName`, `publisherPrefix`, `routingMode`, and `completedChapters`
      from `~/.copilot/copilot-managed-runtime-lab-state.json` and substitute

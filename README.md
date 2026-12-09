@@ -1,22 +1,24 @@
 # Copilot Managed Runtime Lab
 
+[![Animated tour of the CMR lab: welcome, knowledge guides, and all 33 chapters across the Maker, Lovable, Developer, Admin, and Field Notes tracks](docs/images/cmr-lab-gallery.webp)](https://danieag.github.io/copilot-managed-runtime-lab/)
+
+*A 69-second visual tour using real lab screenshots — click the preview to open the interactive guide.*
+
 > **Interactive Lab Guide:** **[https://danieag.github.io/copilot-managed-runtime-lab/](https://danieag.github.io/copilot-managed-runtime-lab/)**
+>
+> **Looking for broader Power Platform labs** (Dataverse, Canvas Apps, Model-Driven Apps, Code Apps, Power Pages, Power Automate, PCF)? See the companion **[Power Platform & CMR Labs](https://github.com/danieag/power-platform-cmr-labs)** repository.
 
 Hands-on, step-by-step labs dedicated exclusively to **Microsoft Copilot
 Managed Runtime (CMR)** — Microsoft's generally available hosting, data, AI,
 and governance runtime for internal Microsoft 365 apps and agents.
 
-[![Animated tour of the CMR lab: welcome, knowledge guides, and all 33 chapters across the Maker, Lovable, Developer, Admin, and Field Notes tracks](docs/images/cmr-lab-gallery.webp)](https://danieag.github.io/copilot-managed-runtime-lab/)
-
-*A 69-second tour using real lab screenshots. Click the preview to open the interactive guide.*
-
 - **Five complete tracks + Optional Dataverse Setup (33 Chapters & Guides + 5 Knowledge Guides):**
-  0. **Section 0 · Optional Dataverse Setup** — Zero-CLI `.zip` + `.xlsx` download, **Copilot Cowork + Microsoft Dataverse plugin** *(Preview)*, or 90-second CLI fast-track.
+  0. **Section 0 · Optional Dataverse Setup** — 100% optional starter data pack (`ContosoEquipmentHub`, 4 tables, 30 demo records): zero-CLI `.zip` + `.xlsx` download, **Copilot Cowork + Microsoft Dataverse plugin** *(Preview)*, or 90-second CLI fast-track.
   1. **Section 1 · Maker Track** — **Copilot Cowork** *(GA)*, **Copilot Code** *(Frontier Preview)*, and **Copilot Studio Apps** *(Preview)* + unified `managedapps.cloud.microsoft` discovery & Pro-Dev handoff.
   2. **Section 2 · Lovable (Partner Track)** — Tenant admin setup (`Lovable managed apps` Entra consent + PPAC toggles), building & connecting Microsoft data in Lovable, publishing to CMR, and the 6-step revocation runbook.
   3. **Section 3 · CLI & SDK (Developer Track)** — Full pro-code lifecycle with `@microsoft/cmr-cli` (`ms` v1.1+) and all 25 official `copilot-managed-runtime` skills, plus Fabric BaaS, Work IQ, Copilot Studio, GitHub CI/CD, `msagent` CLI, App Telemetry + CSP debugging, Shared Connections proxy, and official Microsoft samples.
   4. **Section 4 · Admin & Governance Track** — Day-0 governance, Entra Roles & Power Platform RBAC, governing all 5 creation surfaces, ACP + Classic DLP + 15-directive CSP, Copilot Credits spending policies, centralized `All apps` inventory + Block/Unblock + `ms admin` owner handover, MAC Monitor Low-Latency Alerts, and Microsoft Purview Audit (`519`).
-  5. **Section 5 · Field Notes & Verified Findings** — Hands-on verified patterns, gotchas & workarounds: **Copilot Studio ↔ `ms` CLI ↔ Copilot Code round-trip**, Environment Admin CLI bypass, GCM per-host caching, `Default-<tenantId>` prefix, Power BI DAX default ACP vs. shared env, Fabric + GitHub (`#45`), and open public GitHub Issues.
+  5. **Section 5 · Field Notes, Best Practices & Findings** — 3 hands-on verification labs (**Copilot Studio ↔ `ms` CLI ↔ Copilot Code round-trip**, Git/ALM, connector policies & open GitHub Issues) + 4 pure Concept & Best-Practice Guides (**Admin 30/60/90-Day Playbook & RACI**, **Copilot Studio Data Residency & EU Data Boundary**, **Lovable Enterprise Architecture & Governance**, and **Personal Env Offboarding + OTLP Monitor Export API**).
 - **Built to follow [`danieag/power-platform-cmr-setup`](https://github.com/danieag/power-platform-cmr-setup):**
   installs the official `copilot-managed-runtime` plugin, `@microsoft/cmr-cli`
   (`ms`), and optional `power-platform-router` bindings.
@@ -36,6 +38,7 @@ and governance runtime for internal Microsoft 365 apps and agents.
 - **Section 2 (Lovable Partner Track):** Lovable **Business or Enterprise** workspace + one-time Microsoft Entra admin consent (`Lovable managed apps`) and PPAC toggles (**Lab 2.1**).
 - **Section 3 (CLI & SDK Developer Track):** Node.js `24.11.0+`, Git `2.27.0+` (with Git Credential Manager), global `@microsoft/cmr-cli` (`npm install -g @microsoft/cmr-cli@latest` — never `npx ms`), and the official `copilot-managed-runtime` plugin via **[danieag/power-platform-cmr-setup](https://github.com/danieag/power-platform-cmr-setup)**. *(Optional Dataverse tables for Lab 3.2 can be imported in ~1 min from [`assets/starter-solution/`](assets/starter-solution/README.md).)*
 - **Section 4 (Admin & Governance Track):** Microsoft 365 Admin Center (`admin.microsoft.com`) and Power Platform Admin Center (`admin.powerplatform.microsoft.com`) access (Read-Only or Manage role), plus optional `pac` CLI, `ms` CLI, and Purview `Audit Logs` role for Lab 4.6.
+- **Section 5 (Field Notes, Best Practices & Findings):** Optional `ms` CLI / read-only tenant checks for Labs 5.1–5.3; zero setup required for Concept & Best-Practice Guides 5.4–5.7.
 - **Runtime licensing (all tracks):** Running any CMR app (including `ms app dev` and shared apps) requires **Power Apps Premium** or a **Copilot Managed Runtime** spending policy in MAC.
 
 ---
@@ -46,7 +49,7 @@ and governance runtime for internal Microsoft 365 apps and agents.
 
 Open **[danieag.github.io/copilot-managed-runtime-lab](https://danieag.github.io/copilot-managed-runtime-lab/)**
 *(or open `docs/index.html` locally)*, filter by **All**, **Maker**,
-**Lovable**, **Developer**, or **Admin**, set your optional Dataverse top-bar
+**Lovable**, **Developer**, **Admin**, or **Findings**, set your optional Dataverse top-bar
 values once, and click **Copy Prompt** on any chapter!
 
 ### Option B — Open the Repo in Your AI Agent (Recommended for CLI & Admin CLI Audits)
@@ -79,11 +82,13 @@ flowchart TB
     S2["Section 2 · Lovable Partner Track (3 Labs)<br/>Entra Consent + PPAC Setup · Cross-Env Data · Publish & 6-Step Revoke Runbook"]
     S3["Section 3 · CLI & SDK Developer Track (12 Labs)<br/>ms CLI · React/Vite · Cross-Env Dataverse · Git Preview & Rollback<br/>Sharing & ms app clone · Fabric BaaS · Work IQ · CI/CD · msagent · Telemetry & Proxy"]
     S4["Section 4 · Admin & Governance Track (6 Labs)<br/>MAC vs. PPAC · Roles & Routing · 5 Creation Controls · ACP/DLP & CSP<br/>Copilot Credits FinOps · All Apps Inventory & Quarantine · Monitor & Purview"]
+    S5["Section 5 · Field Notes, Best Practices & Findings (7 Chapters)<br/>Studio ↔ CLI ↔ Code Round-Trip · 90-Day Admin Playbook & RACI<br/>Data Residency / EUDB · Lovable Governance · Offboarding & OTLP Export"]
 
     S1 --> CMR
     S2 --> CMR
     S3 --> CMR
     S4 --> CMR
+    S5 --> CMR
 ```
 
 ---
@@ -112,7 +117,7 @@ Labs **1.3**, **2.2**, and **3.2** demonstrate connecting CMR apps to live
 Setup](labs/00-optional-dataverse-setup/01-optional-dataverse-solution-and-sample-data.md)**
 to pick any of 3 paths:
 
-1. **Zero-CLI Browser Download:** Download [`ContosoEquipmentHub_Starter_Unmanaged.zip`](https://github.com/danieag/copilot-managed-runtime-lab/raw/main/assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip) + [`ContosoEquipmentHub-SampleData.xlsx`](https://github.com/danieag/copilot-managed-runtime-lab/raw/main/assets/sample-data/ContosoEquipmentHub-SampleData.xlsx) and import directly in `make.powerapps.com`.
+1. **Zero-CLI Browser Download:** Open [`ContosoEquipmentHub_Starter_Unmanaged.zip`](assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip) + [`ContosoEquipmentHub-SampleData.xlsx`](assets/sample-data/ContosoEquipmentHub-SampleData.xlsx) (select **Download raw file** on each page) and import directly in `make.powerapps.com`.
 2. **Cowork + Microsoft Dataverse Plugin *(Preview)*:** Zero local CLIs or coding plugins — let Cowork design the 4 tables and load sample rows via approval cards!
 3. **CLI Fast-Track (~90 sec):** Import the `.zip` via `pac solution import` + seed 30 rows via `.\scripts\Seed-SampleData.ps1`.
 
