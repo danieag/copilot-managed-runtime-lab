@@ -9,7 +9,7 @@ If you want to run the **cross-environment Dataverse** exercises in **Lab 1.3 (C
 - **Used By:** Optional Dataverse binding in **Lab 1.3 (Copilot Studio)**, **Lab 2.2 (Lovable)**, and **Lab 3.2 (CLI Developer)**
 - **Time:** ~2–5 min depending on path
 - **What It Provisions:** Unmanaged solution `ContosoEquipmentHub` with 4 linked tables (`Asset Category`, `Site Location`, `Equipment Asset`, `Service Request`), 4 Alternate Keys, and 30 linked demo rows
-- **Direct Downloads:** [`ContosoEquipmentHub_Starter_Unmanaged.zip`](https://github.com/danieag/copilot-managed-runtime-lab/raw/main/assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip) · [`ContosoEquipmentHub-SampleData.xlsx`](https://github.com/danieag/copilot-managed-runtime-lab/raw/main/assets/sample-data/ContosoEquipmentHub-SampleData.xlsx)
+- **Open in GitHub:** [`ContosoEquipmentHub_Starter_Unmanaged.zip`](https://github.com/danieag/copilot-managed-runtime-lab/blob/main/assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip) · [`ContosoEquipmentHub-SampleData.xlsx`](https://github.com/danieag/copilot-managed-runtime-lab/blob/main/assets/sample-data/ContosoEquipmentHub-SampleData.xlsx). Select **Download raw file** on each page.
 
 ## Choose Your Setup Path in Lab 0.1
 

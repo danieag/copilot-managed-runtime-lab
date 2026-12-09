@@ -23,12 +23,14 @@ plugins** unless you choose Option 3!
 
 Pick **one** of the three self-contained paths below:
 
-### Direct Download Links (For Option 1 — Zero CLIs Needed!)
+### File Links for Option 1 (No CLI Needed)
+
+Open the starter solution and sample workbook in GitHub, then select **Download raw file** on each page.
 
 - **Unmanaged Starter Solution (`.zip` · publisher `dny` / prefix `dny_`, 4 tables + 4 Alternate Keys, zero external dependencies):**
-  [Download `ContosoEquipmentHub_Starter_Unmanaged.zip`](https://github.com/danieag/copilot-managed-runtime-lab/raw/main/assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip)
+  [Open `ContosoEquipmentHub_Starter_Unmanaged.zip` on GitHub](https://github.com/danieag/copilot-managed-runtime-lab/blob/main/assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip)
 - **All-in-One Excel Sample Data Workbook (5 sheets — easiest for Maker Portal import):**
-  [Download `ContosoEquipmentHub-SampleData.xlsx`](https://github.com/danieag/copilot-managed-runtime-lab/raw/main/assets/sample-data/ContosoEquipmentHub-SampleData.xlsx)
+  [Open `ContosoEquipmentHub-SampleData.xlsx` on GitHub](https://github.com/danieag/copilot-managed-runtime-lab/blob/main/assets/sample-data/ContosoEquipmentHub-SampleData.xlsx)
 - **Individual CSV Files (if you prefer CSV import in Tier 0 → 1 → 2 order):**
   1. [asset-categories.csv](https://github.com/danieag/copilot-managed-runtime-lab/raw/main/assets/sample-data/asset-categories.csv) *(5 rows)*
   2. [site-locations.csv](https://github.com/danieag/copilot-managed-runtime-lab/raw/main/assets/sample-data/site-locations.csv) *(5 rows)*
@@ -50,18 +52,18 @@ Pick **one** of the three self-contained paths below:
 
 ## Copy Prompt
 
-> **How to run:** Using **Option 1 (Manual Browser Import)**? Just click the direct download links in *How It Works* above — no prompt needed! Want **AI-native setup via Cowork (Option 2)** or **90-second CLI Fast-Track (Option 3)**? Copy the matching prompt below!
+> **How to run:** Using **Option 1 (Manual Browser Import)**? Open the GitHub file links in *How It Works* above — no prompt needed. For **Cowork (Option 2)** or **CLI Fast-Track (Option 3)**, copy the matching prompt below.
 
 ### Option 1 — Quick Reference Checklist (Zero-CLI Manual Download & Import)
 
-*(No AI agent or CLI required — copy as a quick checklist or follow the direct download links above!)*
+*(No AI agent or CLI required. Copy this checklist or use the clickable GitHub file links under **How It Works** above.)*
 
 ```text
 Manual Zero-CLI Dataverse Setup Checklist (make.powerapps.com):
-1. Download solution zip: https://github.com/danieag/copilot-managed-runtime-lab/raw/main/assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip
+1. Open the solution zip and select Download raw file: https://github.com/danieag/copilot-managed-runtime-lab/blob/main/assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip
 2. Open https://make.powerapps.com -> select your non-Production Dataverse environment -> Solutions -> Import solution -> upload ContosoEquipmentHub_Starter_Unmanaged.zip -> Publish.
 3. Wait ~30 seconds for the 4 Alternate Keys on dny_assetcategory, dny_sitelocation, dny_equipmentasset, and dny_servicerequest to become Active.
-4. Download sample workbook: https://github.com/danieag/copilot-managed-runtime-lab/raw/main/assets/sample-data/ContosoEquipmentHub-SampleData.xlsx
+4. Open the sample workbook and select Download raw file: https://github.com/danieag/copilot-managed-runtime-lab/blob/main/assets/sample-data/ContosoEquipmentHub-SampleData.xlsx
 5. Inside Solutions -> ContosoEquipmentHub -> Tables, import sheets in exact order:
    (1) Asset Category -> (2) Site Location -> (3) Equipment Asset (map lookups to Category Code & Site Code) -> (4) Service Request (map lookups to Asset Tag & Site Code).
 6. Set this portal's top bar to Solution = ContosoEquipmentHub and Prefix = dny, then continue to Lab 1.3, Lab 2.2, or Lab 3.2!
