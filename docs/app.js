@@ -870,6 +870,7 @@
     const firstChapterId = makerCh ? makerCh.id : "1.1";
     const setupCh = allChapters.find((c) => c.id === "0.1") || null;
     const firstSection = manifest.sections.find((s) => s.slug.startsWith("01-")) || manifest.sections[0] || null;
+    const findingsSec = manifest.sections.find((s) => s.slug.startsWith("05-"));
     const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${w.file}`;
 
     const blocksHtml = (w.blocks || []).map((b) => renderIntroCardBlock(b, true)).join("");
@@ -921,6 +922,7 @@
           ${setupCh ? `<button id="heroSetupBtn" class="btn" type="button">Lab 0.1 · Optional Dataverse Setup</button>` : ""}
           <button id="heroCliBtn" class="btn" type="button">Section 3 · CLI Developer</button>
           <button id="heroAdminBtn" class="btn" type="button">Section 4 · Admin &amp; Governance</button>
+          ${findingsSec ? `<button id="heroFindingsBtn" class="btn" type="button">Section 5 · Field Notes &amp; Best Practices</button>` : ""}
         </div>
       </section>
 
@@ -959,6 +961,8 @@
     if (heroCliBtn && cliSec) heroCliBtn.addEventListener("click", () => navigateTo(`sec:${cliSec.slug}`));
     const heroAdminBtn = document.getElementById("heroAdminBtn");
     if (heroAdminBtn && adminSec) heroAdminBtn.addEventListener("click", () => navigateTo(`sec:${adminSec.slug}`));
+    const heroFindingsBtn = document.getElementById("heroFindingsBtn");
+    if (heroFindingsBtn && findingsSec) heroFindingsBtn.addEventListener("click", () => navigateTo(`sec:${findingsSec.slug}`));
     const footerStartBtn = document.getElementById("footerStartBtn");
     if (footerStartBtn && firstSection) footerStartBtn.addEventListener("click", () => navigateTo(`sec:${firstSection.slug}`));
 
@@ -986,6 +990,9 @@
     const doneInSec = (sec.chapters || []).filter((c) => state.completed.includes(c.id)).length;
     const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${sec.readmeFile}`;
 
+    const prereqHtml = firstCh?.id === "3.1" && firstCh.prereq
+      ? renderIntroCardBlock({ heading: "Prerequisites", body: firstCh.prereq }, false)
+      : "";
     const blocksHtml = (sec.introBlocks || []).map((b) => renderIntroCardBlock(b, false)).join("");
 
     const chaptersListHtml = (sec.chapters || []).map((ch) => {
@@ -1030,6 +1037,8 @@
           <button id="backWelcomeBtn" class="btn" type="button">← Welcome Overview</button>
         </div>
       </section>
+
+      ${prereqHtml}
 
       ${renderGallerySection(sec.images, "What You'll Build in This Section")}
 

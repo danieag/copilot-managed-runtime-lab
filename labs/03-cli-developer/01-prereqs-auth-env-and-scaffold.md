@@ -14,6 +14,27 @@ Workbench** (`templates/vite8`) with `/create-app`, inspect `ms.config.json`,
 and launch the **Local App Player** via `ms app dev` — without deploying to the
 cloud yet!
 
+## Prerequisites
+
+**Guided setup (Windows):** Open [Power Platform CMR Setup](https://github.com/danieag/power-platform-cmr-setup)
+and choose **Copilot Managed Runtime (Managed Apps)**. It checks and installs
+the required tools and plugin with your approval.
+
+**Manual setup:** Install Node.js **24.11.0+** (with npm) and Git **2.27.0+**
+with Git Credential Manager. Then install the CMR CLI globally in a terminal:
+
+```bash
+npm install -g @microsoft/cmr-cli
+```
+
+**GitHub Copilot desktop app:** [Add Microsoft's CMR marketplace](https://github.com/copilot/app/launch?open=ghapp%3A%2F%2Fplugins%2Fmarketplace%2Fadd%3Fsource%3Dmicrosoft%252FCopilot-Managed-Runtime)
+and confirm **Add**, then [install the `copilot-managed-runtime` plugin](https://github.com/copilot/app/launch?open=ghapp%3A%2F%2Fplugins%2Finstall%3Fsource%3Dcopilot-managed-runtime%2540Copilot-Managed-Runtime)
+and confirm **Install**. If the links don't open the app, go to
+**Customize → Browse** and add `microsoft/Copilot-Managed-Runtime` as a marketplace.
+
+Before starting, check that `ms --version` reports **1.1.0 or later** and
+that the plugin appears under **Customize → Installed**. Do not use `npx ms`.
+
 ## How It Works (Step-by-Step & Skills Breakdown)
 
 1. **Toolchain & freshness check (`copilot-managed-runtime` `/create-app`):** Validates Node `24.11.0+`, Git `2.27.0+`, and global `ms --version` (`@microsoft/cmr-cli@latest`, never `npx ms`), checks `ms auth status`, and inspects `ms feature list` (`fabric` vs. `state`).

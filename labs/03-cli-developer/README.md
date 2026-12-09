@@ -10,6 +10,7 @@ CLI**, **Maker-to-Pro-Dev handoff**, **App Telemetry & CSP debugging**, and
 
 ## Quick Facts
 
+- **Get Set Up:** [Lab 3.1 prerequisites](01-prereqs-auth-env-and-scaffold.md#prerequisites) cover guided Windows setup, manual CLI installation, and the GitHub Copilot desktop plugin.
 - **Plugin & CLI:** `copilot-managed-runtime` (`@microsoft/cmr-cli` / `ms` · Node.js `24.11+` & Git)
 - **Time:** ~55 min core journey (`Labs 3.1–3.5`) + pick-any optional deep dives (`Labs 3.6–3.12`)
 - **Hosting vs. Data:** Hosted outside Dataverse solutions (Personal Developer Environment by default, or any shared Managed Environment via `--environment-id`), yet connects live across environments to `<YOUR_SOLUTION_NAME>` tables in `<YOUR_ENV_ALIAS>`
