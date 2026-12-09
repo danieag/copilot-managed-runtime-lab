@@ -6,6 +6,10 @@ Hands-on, step-by-step labs dedicated exclusively to **Microsoft Copilot
 Managed Runtime (CMR)** — Microsoft's generally available hosting, data, AI,
 and governance runtime for internal Microsoft 365 apps and agents.
 
+[![Animated tour of the CMR lab: welcome, knowledge guides, and all 33 chapters across the Maker, Lovable, Developer, Admin, and Field Notes tracks](docs/images/cmr-lab-gallery.webp)](https://danieag.github.io/copilot-managed-runtime-lab/)
+
+*A 69-second tour using real lab screenshots. Click the preview to open the interactive guide.*
+
 - **Five complete tracks + Optional Dataverse Setup (33 Chapters & Guides + 5 Knowledge Guides):**
   0. **Section 0 · Optional Dataverse Setup** — Zero-CLI `.zip` + `.xlsx` download, **Copilot Cowork + Microsoft Dataverse plugin** *(Preview)*, or 90-second CLI fast-track.
   1. **Section 1 · Maker Track** — **Copilot Cowork** *(GA)*, **Copilot Code** *(Frontier Preview)*, and **Copilot Studio Apps** *(Preview)* + unified `managedapps.cloud.microsoft` discovery & Pro-Dev handoff.
