@@ -18,12 +18,14 @@ every Copilot Managed Runtime app across your tenant — whether built in
 
 ## What You'll Build (Visual Preview)
 
-![MAC Apps → All Apps — Centralized Inventory & Quarantine Detail Panel (Details, Usage, Monitor & Connectors)](../../docs/images/sec04-mac-app-detail-panel.png)
+![MAC Apps → Overview — App Governance Group Created, Inventory KPIs & Environment Groups](../../docs/images/sec04-mac-apps-overview.png)
+![MAC Apps → All Apps — Instant Reversible Block / Delete Quarantine Menu](../../docs/images/sec04-mac-all-apps-block-menu.png)
 ![MAC Apps → Settings → Default Environment Group — All 5 Day-0 CMR Governance Rules](../../docs/images/sec04-mac-env-groups.png)
+![MAC Default Environment Group — Action-Level Dataverse Connector Controls (Delete a Row Off)](../../docs/images/sec04-mac-acp-dataverse-actions.png)
+![MAC Default Environment Group — Content Security Policy (All 15 Directives & Blocked-Content Report)](../../docs/images/sec04-mac-csp-15-directives.png)
+![MAC Copilot → Cost Management — Spending Policy with Copilot Managed Runtime Service Toggle](../../docs/images/sec04-mac-spending-policy-cmr.png)
+![MAC Apps → Monitor — Live Per-App Telemetry (5 Preview P75 Metrics & + New Alert Rule)](../../docs/images/sec04-mac-app-detail-monitor.png)
 ![PPAC Copilot → Settings → Copilot Managed Runtime — External Artifacts & CLI App Creation Controls](../../docs/images/sec04-ppac-managed-apps.png)
-![MAC Copilot → Cost Management — Credits Consumption, Active Users & Credit Requests](../../docs/images/sec04-mac-cost-management.png)
-![MAC Apps → Monitor — Triggered Alerts, Alert Rules & Operational Health Monitoring](../../docs/images/sec04-mac-monitor.png)
-![PPAC Manage → Environment Groups — Default Environment Group vs. Non-Routed Team Groups](../../docs/images/sec04-ppac-env-groups.png)
 
 ## Where Each Governance Control Lives (MAC vs. PPAC)
 

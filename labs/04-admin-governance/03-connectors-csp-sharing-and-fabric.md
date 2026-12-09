@@ -41,6 +41,13 @@ every Copilot Managed Runtime app in your tenant:
 ## Visual Preview
 
 ![MAC Default Environment Group — Connectors & MCPs, Sharing, CSP & Fabric BaaS Rules](../../docs/images/sec04-mac-env-groups.png)
+![MAC Control Data Sources — Allowed Connectors & MCP Servers (64 Allowed vs. 1,472 Blocked)](../../docs/images/sec04-mac-acp-connectors.png)
+![MAC Connector Catalog — Browsing 1,500+ Tenant Connectors Before Adding to an Environment Group](../../docs/images/sec04-mac-connector-catalog.png)
+![MAC Action-Level Connector Governance — Dataverse (Environment) with Delete a Row Toggled Off](../../docs/images/sec04-mac-acp-dataverse-actions.png)
+![MAC Content Security Policy — Built-In Microsoft-Managed Rule Banner & Edit Trade-Off Warning](../../docs/images/sec04-mac-csp-managed-banner.png)
+![MAC Content Security Policy — All 15 Directives Expanded & Blocked-Content Report Toggle](../../docs/images/sec04-mac-csp-15-directives.png)
+![MAC Manage App Sharing — Allow Organization-Wide Sharing & Guest User Sharing Toggles](../../docs/images/sec04-mac-sharing-rule.png)
+![MAC Allow Backend as a Service (Fabric) for Copilot Managed Runtime (Preview)](../../docs/images/sec04-mac-fabric-baas-rule.png)
 
 ## Copy Prompt
 

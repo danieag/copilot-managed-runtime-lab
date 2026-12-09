@@ -46,6 +46,8 @@ To safely transfer apps when a maker leaves, capture both the **departed user's
 Entra Object ID** (emails often fail to resolve once an account is deleted!)
 and the **new owner's Entra Object ID**:
 
+![MAC App Detail Panel → Details — Capturing Exact Owner ID & App ID Before Running ms admin Handover](../../docs/images/sec04-mac-app-detail-ids.png)
+
 <details open>
 <summary>See the exact 5-step Handover Procedure & PowerShell / CLI Commands</summary>
 
@@ -89,6 +91,8 @@ long-term executive reporting, historical trend storage, or OpenTelemetry
 pipelines (**Datadog**, **Splunk**, **Power BI**, or SIEMs), Microsoft provides
 the **Monitor Metrics Export API (Preview)** on `https://api.powerplatform.com`
 returning **OTLP JSON**:
+
+![MAC App Detail Panel → Monitor — All 5 Live Operational Metrics & P75 Trend Chart](../../docs/images/sec04-mac-app-detail-monitor.png)
 
 | API Parameter / Requirement | Authoritative Value / Rule |
 | --- | --- |

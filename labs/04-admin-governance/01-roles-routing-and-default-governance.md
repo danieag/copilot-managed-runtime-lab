@@ -30,6 +30,7 @@ without changing a single production setting:
 
 ## Visual Preview
 
+![MAC Apps → Overview — App Governance Group Created, Inventory KPIs & Quick Links](../../docs/images/sec04-mac-apps-overview.png)
 ![MAC Default Environment Group — Routing, Connectors & MCPs, Sharing, CSP & Fabric BaaS](../../docs/images/sec04-mac-env-groups.png)
 ![PPAC Environment Groups — Default Routed Group vs. Non-Routed Team Groups & Environment Routing](../../docs/images/sec04-ppac-env-groups.png)
 

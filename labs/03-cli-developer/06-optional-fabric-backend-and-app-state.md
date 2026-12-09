@@ -16,6 +16,10 @@ or both** of CMR's native persistence capabilities:
 1. **Fabric BaaS (`copilot-managed-runtime` `/add-backend`):** Verifies CLI/SDK `>=1.0.0`, checks `ms feature status --name fabric --json`, runs `ms app add backend --provider fabric --json` (which validates your environment's **Allow Backend as a Service (Fabric) for Copilot Managed Runtime** admin rule live!), installs Rayfin `^2.0.0` dependencies, models a `ShiftHandoffLog` entity under `rayfin/data/`, initializes through `@microsoft/cmr-apps/rayfin` (`initializeRayfin()`), and waits for `rayfin/rayfin.yml` before running `ms app dev`.
 2. **Built-in App State (`copilot-managed-runtime` `/state`):** Runs the mandatory signed-in feature gate (`ms feature status --name state --json`), defines a typed `ShiftCheckItem` collection via `ms project state` CLI commands (never hand-editing schema JSON), generates the typed client (`ms project state generate-code`), enables `copilotManagedRuntime({ devMode: 'localGateway' })`, and verifies persistence across browser reloads.
 
+## Visual Preview
+
+![MAC Default Environment Group — Allow Backend as a Service (Fabric) for Copilot Managed Runtime (Preview)](../../docs/images/sec04-mac-fabric-baas-rule.png)
+
 ## Copy Prompt
 
 > **How to run:** This chapter is **100% optional** — pick Option 1 (Fabric BaaS), Option 2 (App State), or both! Both options check your environment's live feature/admin gates first and stop cleanly without breaking your app if a preview toggle isn't enabled yet in your tenant.

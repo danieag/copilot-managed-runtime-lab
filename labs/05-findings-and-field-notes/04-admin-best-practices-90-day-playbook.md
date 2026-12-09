@@ -24,6 +24,10 @@ exact same mental model as **OneDrive**:
 
 Governance activates automatically the moment either (a) the first maker starts creating an app, or (b) an admin clicks **Set up governance** under **MAC → Apps → Overview** *(whichever comes first — once initialized, the button disappears)*.
 
+![MAC Apps → Overview — App Governance Group Created & Tenant-Wide KPIs](../../docs/images/sec04-mac-apps-overview.png)
+![MAC Content Security Policy — Built-In Microsoft-Managed Rule Warning (Editing Stops Automatic Updates)](../../docs/images/sec04-mac-csp-managed-banner.png)
+![MAC Copilot → Cost Management — Enabling Copilot Managed Runtime in Your All-Users Spending Policy](../../docs/images/sec04-mac-spending-policy-cmr.png)
+
 | Principle | Governance Area | Day-0 Default | Can Change? | Recommended Starting Stance |
 | --- | --- | --- | --- | --- |
 | **Safe by Default** | **Sign-in & Conditional Access** | Microsoft Entra ID checked before delivering any app code | **No** *(always on)* | Pair with your existing Entra Conditional Access policies. |

@@ -42,6 +42,7 @@ unlicensed banner** — without risking runaway spend:
 ## Visual Preview
 
 ![MAC Copilot → Cost Management — Credits Overview, Spending Policies & Credit Requests](../../docs/images/sec04-mac-cost-management.png)
+![MAC Spending Policy — Selecting Copilot Managed Runtime Alongside Work IQ API & Copilot Cowork](../../docs/images/sec04-mac-spending-policy-cmr.png)
 
 ## Copy Prompt
 

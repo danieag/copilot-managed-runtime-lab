@@ -42,8 +42,9 @@ one pane of glass — and practice two real-world operational drills safely on a
 
 ## Visual Preview
 
-![MAC Apps → All Apps — Centralized Inventory Across Cowork, Copilot Code & CLI Apps](../../docs/images/sec04-mac-all-apps.png)
-![MAC App Detail Panel — Metadata, Usage, Monitor, Connectors & Reversible Block / Delete Controls](../../docs/images/sec04-mac-app-detail-panel.png)
+![MAC Apps → All Apps — Instant Reversible Block & Delete Context Menu](../../docs/images/sec04-mac-all-apps-block-menu.png)
+![MAC App Detail Panel → Details — Owner ID, App ID, Location, Environment Group & Block/Delete Controls](../../docs/images/sec04-mac-app-detail-ids.png)
+![MAC App Detail Panel → Connectors — Inspecting All 4 Connectors Used by Technician Shift Workbench](../../docs/images/sec04-mac-app-detail-connectors.png)
 
 ## Copy Prompt
 

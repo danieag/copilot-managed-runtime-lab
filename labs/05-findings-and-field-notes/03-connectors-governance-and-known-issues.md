@@ -42,6 +42,11 @@ documented workaround!
 2. **CLI version & feature-gate probe:** Runs `ms --version` and `ms feature list` so you know which preview/experimental features (`fabric`, `state`) are active locally.
 3. **Open GitHub Issues check (optional read-only):** Summarizes which public `microsoft/Copilot-Managed-Runtime` issues still apply to your installed CLI version and which workarounds to keep in your team's runbook.
 
+## Visual Preview
+
+![MAC Action-Level Connector Governance — Dataverse (Environment) with Granular Per-Action Toggles](../../docs/images/sec04-mac-acp-dataverse-actions.png)
+![MAC Manage App Sharing — Organization-Wide & Guest User Sharing Toggles (Guest Launch Fix ETA Dec 2026)](../../docs/images/sec04-mac-sharing-rule.png)
+
 ## Copy Prompt
 
 > **How to run:** Paste this prompt into GitHub Copilot or Claude Code to run a 100% **read-only** live policy & known-issues check against your CMR environment!

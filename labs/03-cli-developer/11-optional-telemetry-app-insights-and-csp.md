@@ -26,6 +26,10 @@ Runtime developers — and experience firsthand how CMR's strict default
 2. **Wire `setConfig` once at app startup:** Register a single `logger.logMetric(value: Metric)` handler (in `src/main.tsx` or `src/telemetry.ts`) forwarding `value.type` and `value.data` either to `appInsights.trackEvent({ name: value.type }, value.data)` or to structured console inspection in local dev — never logging sensitive/PII data.
 3. **Diagnose CSP (`connect-src 'self'` & `frame-ancestors`) in DevTools:** Understand why Application Insights ingestion endpoints are blocked by default until an admin appends the exact ingestion origin to `connect-src` (merging with `'self'`), and why embedding a CMR app in SharePoint/another portal requires adding that host origin to `frame-ancestors` (default `'self' https://*.powerapps.com`).
 
+## Visual Preview
+
+![MAC Default Environment Group — 15-Directive Content Security Policy & Blocked-Content Report](../../docs/images/sec04-mac-csp-15-directives.png)
+
 ## Copy Prompt
 
 > **How to run:** This chapter is **100% optional** — pick **Option 1** (App Telemetry + CSP diagnostic lab) and/or **Option 2** (CLI Telemetry & Build Diagnostics)!

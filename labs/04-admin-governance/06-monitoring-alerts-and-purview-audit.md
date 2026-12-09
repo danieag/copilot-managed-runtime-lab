@@ -50,7 +50,10 @@ Managed Runtime across your tenant:
 
 ## Visual Preview
 
-![MAC Apps → Monitor — Operational Health, Triggered Alerts, Alert Rules & + New Alert](../../docs/images/sec04-mac-monitor.png)
+![MAC Apps → Monitor — Triggered Alerts, Alert Rules & + New Alert](../../docs/images/sec04-mac-monitor.png)
+![MAC App Detail Panel → Usage — Daily Active Users & Daily Active Sessions (Last 28 Days)](../../docs/images/sec04-mac-app-detail-usage.png)
+![MAC App Detail Panel → Monitor — All 5 Live P75 Operational Metrics & Trend Chart](../../docs/images/sec04-mac-app-detail-monitor.png)
+![MAC Monitor → New Alert Rule — Selecting Any of the 5 Preview Metrics & Email Recipients](../../docs/images/sec04-mac-new-alert-rule.png)
 
 ## Copy Prompt
 
