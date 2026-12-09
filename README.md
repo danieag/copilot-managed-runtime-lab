@@ -6,7 +6,7 @@ Hands-on, step-by-step labs dedicated exclusively to **Microsoft Copilot
 Managed Runtime (CMR)** — Microsoft's generally available hosting, data, AI,
 and governance runtime for internal Microsoft 365 apps and agents.
 
-- **Five complete tracks + Optional Dataverse Setup (29 Labs + 5 Knowledge Guides):**
+- **Five complete tracks + Optional Dataverse Setup (33 Chapters & Guides + 5 Knowledge Guides):**
   0. **Section 0 · Optional Dataverse Setup** — Zero-CLI `.zip` + `.xlsx` download, **Copilot Cowork + Microsoft Dataverse plugin** *(Preview)*, or 90-second CLI fast-track.
   1. **Section 1 · Maker Track** — **Copilot Cowork** *(GA)*, **Copilot Code** *(Frontier Preview)*, and **Copilot Studio Apps** *(Preview)* + unified `managedapps.cloud.microsoft` discovery & Pro-Dev handoff.
   2. **Section 2 · Lovable (Partner Track)** — Tenant admin setup (`Lovable managed apps` Entra consent + PPAC toggles), building & connecting Microsoft data in Lovable, publishing to CMR, and the 6-step revocation runbook.
@@ -97,7 +97,7 @@ flowchart TB
 | **2 · Lovable on CMR** | **Lovable** | 3 Labs + Knowledge Guide | ~40 min | Lovable *(Business/Enterprise)*, Entra `Lovable managed apps`, PPAC CLI & External Artifacts, MAC `All apps` | [Open Section 2](labs/02-lovable/README.md) |
 | **3 · CLI & SDK** | **Developer** | 12 Labs *(5 core + 7 opt.)* + Knowledge Guide | ~55 min+ | `copilot-managed-runtime` plugin (all 25 skills), `@microsoft/cmr-cli` (`ms` v1.1+), Fabric BaaS, Work IQ, GitHub Actions, `msagent` CLI, Application Insights & CSP, Shared Connections proxy | [Open Section 3](labs/03-cli-developer/README.md) |
 | **4 · Admin & Governance** | **Admin** | 6 Labs *(5 core + 1 opt.)* + Knowledge Guide | ~75 min | MAC (`Apps`, `Cost management`, `Monitor`, `Agents > Tools > Plugins`), PPAC (`Managed apps`, `Environment groups`, `Routing`), Entra RBAC, `pac admin`, `ms admin`, Microsoft Purview Audit (`519`) | [Open Section 4](labs/04-admin-governance/README.md) |
-| **5 · Field Notes & Verified Findings** | **Findings** | 3 Labs + Field Compendium | ~30 min | Studio ↔ CLI ↔ Code round-trip, GCM per-host caching, Env Admin CLI bypass, Power BI DAX ACP, Fabric + GitHub (`#45`), and public GitHub Issues tracker | [Open Section 5](labs/05-findings-and-field-notes/README.md) |
+| **5 · Field Notes, Best Practices & Findings** | **Findings** | 3 Labs + 4 Concept Guides + Compendium | ~45 min | Studio ↔ CLI ↔ Code round-trip, Admin 30/60/90-Day Playbook & RACI, Copilot Studio Data Residency & EU Data Boundary, Lovable Enterprise Architecture, Personal Env Offboarding & OTLP Monitor Export API, and public GitHub Issues | [Open Section 5](labs/05-findings-and-field-notes/README.md) |
 
 ---
 

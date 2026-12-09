@@ -13,6 +13,7 @@ every Copilot Managed Runtime app across your tenant — whether built in
 - **Audience:** Microsoft 365 Administrators, Power Platform Administrators, Security / Compliance Architects, FinOps / Billing Admins, and CoE Leads
 - **Time:** ~75 min total across 6 modular labs (all designed for safe, non-Production read-only audits + reversible drills!)
 - **Admin Surfaces:** **MAC** (`admin.microsoft.com` → `Apps` & `Copilot`), **PPAC** (`admin.powerplatform.microsoft.com`), **Entra** (`entra.microsoft.com`), **Purview** (`purview.microsoft.com`), `pac admin`, and `ms admin`
+- **Companion Best-Practice Guides:** Pair these hands-on labs with our zero-CLI concept guides in Section 5 — **[Guide 5.4 (Admin 30/60/90-Day Playbook & RACI)](../05-findings-and-field-notes/04-admin-best-practices-90-day-playbook.md)**, **[Guide 5.5 (Copilot Studio Data Residency & EU Data Boundary)](../05-findings-and-field-notes/05-copilot-studio-data-residency-and-eudb.md)**, **[Guide 5.6 (Lovable Enterprise Governance)](../05-findings-and-field-notes/06-lovable-enterprise-governance-guide.md)**, and **[Guide 5.7 (Personal Env Offboarding & OTLP Monitor Export)](../05-findings-and-field-notes/07-personal-env-lifecycle-and-monitor-export.md)**!
 - **Before You Start:** Read the 5-minute **[Admin & Governance Knowledge Guide](KNOWLEDGE.md)** to master the MAC vs. PPAC split, RBAC roles, and existing Power Platform customer rules
 
 ## What You'll Build (Visual Preview)

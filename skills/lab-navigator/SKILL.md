@@ -104,6 +104,10 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
 | `5.1` | Findings | `labs/05-findings-and-field-notes/01-studio-cli-code-roundtrip.md` |
 | `5.2` | Findings | `labs/05-findings-and-field-notes/02-environments-git-and-alm-findings.md` |
 | `5.3` | Findings | `labs/05-findings-and-field-notes/03-connectors-governance-and-known-issues.md` |
+| `5.4` | Findings | `labs/05-findings-and-field-notes/04-admin-best-practices-90-day-playbook.md` |
+| `5.5` | Findings | `labs/05-findings-and-field-notes/05-copilot-studio-data-residency-and-eudb.md` |
+| `5.6` | Findings | `labs/05-findings-and-field-notes/06-lovable-enterprise-governance-guide.md` |
+| `5.7` | Findings | `labs/05-findings-and-field-notes/07-personal-env-lifecycle-and-monitor-export.md` |
 
 ---
 

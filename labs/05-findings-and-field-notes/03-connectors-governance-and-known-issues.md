@@ -79,10 +79,8 @@ Run a 100% READ-ONLY Connectors, Governance & Known-Issues Verification Check in
 
 ## Next Step
 
-- **Section 5 · Field Notes & Verified Findings complete!**
-- Return to the **[Welcome & Lab Overview](../WELCOME.md)** or revisit any track anytime:
-  - **[Section 0 · Optional Dataverse Setup](../00-optional-dataverse-setup/README.md)**
-  - **[Section 1 · Maker Track (Cowork · Code · Studio)](../01-maker-cowork-code-studio/README.md)**
-  - **[Section 2 · Lovable Partner Track](../02-lovable/README.md)**
-  - **[Section 3 · CLI & SDK Developer Track](../03-cli-developer/README.md)**
-  - **[Section 4 · Admin & Governance Track](../04-admin-governance/README.md)**
+- Continue into our **Concept & Best-Practice Reading Guides** (no CLI prompts needed!):
+  - **[Guide 5.4 — Admin Best Practices: Day-0 Defaults, 30/60/90-Day Playbook & RACI](04-admin-best-practices-90-day-playbook.md)**
+  - **[Guide 5.5 — Data Residency & EU Data Boundary for Copilot Studio App Building](05-copilot-studio-data-residency-and-eudb.md)**
+  - **[Guide 5.6 — Lovable Enterprise Architecture, Governance & Partner Integration Guide](06-lovable-enterprise-governance-guide.md)**
+  - **[Guide 5.7 — Personal Environment Lifecycle, Offboarding Handover & Monitor Export API](07-personal-env-lifecycle-and-monitor-export.md)**

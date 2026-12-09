@@ -78,6 +78,14 @@ $chapterFiles = Get-ChildItem -LiteralPath (Join-Path $RepoRoot 'labs') -Recurse
 foreach ($cf in $chapterFiles) {
     $rel = $cf.FullName.Substring($RepoRoot.Length).TrimStart('\','/')
     $text = Get-Content -LiteralPath $cf.FullName -Raw -Encoding UTF8
+    $isConceptGuide = ($text -match '(?m)^>.*\*\*Mode:\*\*.*\bGuide\b')
+    if ($isConceptGuide) {
+        $h2Count = ([regex]::Matches($text, '(?m)^##\s+')).Count
+        if ($h2Count -lt 2) {
+            Add-Failure "Concept Guide $rel must contain at least 2 '##' topic headings (found $h2Count)"
+        }
+        continue
+    }
     foreach ($req in @('## Goal', '## How It Works (Step-by-Step & Skills Breakdown)', '## Copy Prompt', '## What to Expect & Approvals', '## Verify It Worked')) {
         if ($text -notmatch ("(?m)^" + [regex]::Escape($req))) {
             Add-Failure "Missing '$req' heading in $rel"
@@ -91,7 +99,7 @@ foreach ($cf in $chapterFiles) {
         }
     }
 }
-Add-Pass "Validated structure & Copy Prompt blocks across $($chapterFiles.Count) lab chapters"
+Add-Pass "Validated structure across $($chapterFiles.Count) lab & concept-guide chapters"
 
 # 4. Verify every chapter in labs/ is registered in skills/lab-navigator/SKILL.md
 $navText = Get-Content -LiteralPath $primarySkill -Raw -Encoding UTF8

@@ -11,6 +11,7 @@ Center inventory, and IT lifecycle governance.
 - **Audience:** Makers using Lovable (Business or Enterprise plan) AND IT administrators enabling Lovable safely in a Microsoft Entra tenant
 - **Time:** ~40 min total across 3 chapters (Lab 2.1 Admin Setup · Lab 2.2 Builder Flow · Lab 2.3 Publish, Share & Revoke)
 - **Key Requirement:** Requires a **Lovable Business or Enterprise** workspace (rolling out gradually) + one-time Microsoft tenant admin setup (Entra consent + 2 PPAC environment settings)
+- **Deep-Dive Architecture Guide:** Read **[Guide 5.6 — Lovable Enterprise Architecture, Governance & Partner Integration Guide](../05-findings-and-field-notes/06-lovable-enterprise-governance-guide.md)** for the opinionated-to-open spectrum, Default vs. Designated environment design, Conditional Access/TLS preview details, and full revocation architecture.
 - **Before You Start:** Read the 3-minute **[Lovable + CMR Knowledge & Architecture Guide](KNOWLEDGE.md)** to understand the exact Service Boundary between Lovable and Microsoft
 
 ## What You'll Build (Visual Preview)

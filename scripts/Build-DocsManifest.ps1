@@ -165,10 +165,10 @@ foreach ($secDir in $sectionDirs) {
         $titleMatch = [regex]::Match($raw, '(?m)^#\s+(.+)$')
         $fullTitle = if ($titleMatch.Success) { $titleMatch.Groups[1].Value.Trim() } else { $cf.BaseName }
 
-        $idMatch = [regex]::Match($fullTitle, 'Lab\s+(\d+\.\d+)')
+        $idMatch = [regex]::Match($fullTitle, '(?:Lab|Guide)\s+(\d+\.\d+)')
         $labId = if ($idMatch.Success) { $idMatch.Groups[1].Value } else { $cf.BaseName }
 
-        $shortTitle = ($fullTitle -replace '^Lab\s+\d+\.\d+\s+[\u2014\u2013-]+\s*', '').Trim()
+        $shortTitle = ($fullTitle -replace '^(?:Lab|Guide)\s+\d+\.\d+\s+[\u2014\u2013-]+\s*', '').Trim()
 
         $metaBlock = ""
         $metaLines = ($raw -split '\r?\n') | Where-Object { $_ -match '^>\s+\*\*' } | Select-Object -First 2
@@ -255,16 +255,38 @@ foreach ($secDir in $sectionDirs) {
         }
 
         $relPath = ("labs/{0}/{1}" -f $secDir.Name, $cf.Name)
+        $modeVal = if ($modeMatch.Success) { $modeMatch.Groups[1].Value.Trim() } else { "" }
+        $isGuideChapter = ($modeVal -match '(?i)\bGuide\b') -and (-not $promptText)
+        $guideIntro = ""
+        $guideBlocks = New-Object System.Collections.Generic.List[object]
+        $guideImages = New-Object System.Collections.Generic.List[object]
+        if ($isGuideChapter) {
+            $gParsed = Parse-IntroMarkdown -Markdown $raw -SkipHeadings @('Next Step', 'Related Official Microsoft Learn Sources')
+            $guideIntro = ([regex]::Replace($gParsed.intro, '(?m)^>\s+\*\*.*$\r?\n?', '')).Trim()
+            $guideBlocks = $gParsed.blocks
+            $guideImages = $gParsed.images
+            $sourcesSec = Get-SectionContent -Markdown $raw -Heading 'Related Official Microsoft Learn Sources'
+            if (-not [string]::IsNullOrWhiteSpace($sourcesSec)) {
+                $guideBlocks.Add([ordered]@{
+                    heading = 'Related Official Microsoft Learn Sources'
+                    body    = $sourcesSec
+                })
+            }
+        }
 
         $chapters.Add([ordered]@{
             id               = $labId
             title            = $shortTitle
             fullTitle        = $fullTitle
             file             = $relPath
+            isGuide          = $isGuideChapter
             time             = if ($timeMatch.Success) { $timeMatch.Groups[1].Value.Trim() } else { "" }
             track            = if ($trackMatch.Success) { $trackMatch.Groups[1].Value.Trim() } else { "Core" }
-            mode             = if ($modeMatch.Success) { $modeMatch.Groups[1].Value.Trim() } else { "" }
+            mode             = $modeVal
             skills           = if ($skillsMatch.Success) { $skillsMatch.Groups[1].Value.Trim() } else { "" }
+            intro            = $guideIntro
+            guideBlocks      = $guideBlocks
+            guideImages      = $guideImages
             goal             = $goal
             lifecycle        = $lifecycle
             howItWorks       = $howItWorks

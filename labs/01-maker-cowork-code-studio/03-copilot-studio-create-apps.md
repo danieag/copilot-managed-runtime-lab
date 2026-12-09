@@ -83,6 +83,7 @@ After binding, show me the connected tables in Data and Connections so I can ver
 - **Attached Excel/CSV files are context, not live tables:** Uploading a CSV/workbook via `+` teaches Copilot Studio your columns and sample rows; for live workbook sync, ask Copilot Studio to connect an **Excel table** via the Excel Online connector instead.
 - **No manual connection setup:** Simply ask in chat to add (or remove) a connector like Outlook or Teams — Copilot Studio configures the connection automatically if your org's ACP/DLP policies allow it.
 - **Data access & consent:** Sharing the app does **not** grant SharePoint or Dataverse permissions; recipients connect under their own Entra account and approve a one-time consent prompt on first open.
+- **Data residency note (EU Data Boundary & Multi-Geo):** While your published app lives in your Power Platform environment's region, Copilot Studio app-building data follows the maker's Entra token (`PreferredDataLocation` → 2-letter `country` → tenant country). See **[Guide 5.5 — Data Residency & EU Data Boundary for Copilot Studio App Building](../05-findings-and-field-notes/05-copilot-studio-data-residency-and-eudb.md)** before broad enterprise rollout!
 
 ## Verify It Worked
 

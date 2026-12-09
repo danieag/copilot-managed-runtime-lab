@@ -985,7 +985,7 @@
           <button class="nav-check chapter-check" type="button" data-check-id="${escapeHtml(ch.id)}" role="checkbox" aria-checked="${isDone}" aria-label="Mark Lab ${escapeHtml(ch.id)} as ${isDone ? "not done" : "done"}" title="${isDone ? `Mark Lab ${escapeHtml(ch.id)} as not done` : `Mark Lab ${escapeHtml(ch.id)} as done`}">${isDone ? "✓" : ""}</button>
           <button class="chapter-row-open" type="button" data-ch-id="${escapeHtml(ch.id)}">
             <div class="chapter-row-left">
-              <span class="nav-id">Lab ${escapeHtml(ch.id)}</span>
+              <span class="nav-id">${ch.isGuide ? "Guide" : "Lab"} ${escapeHtml(ch.id)}</span>
               <span class="chapter-row-title">${escapeHtml(ch.title)}</span>
             </div>
             <span class="chapter-row-meta">${escapeHtml(ch.time || "")}</span>
@@ -1416,11 +1416,211 @@
     const prev = idx > 0 ? allChapters[idx - 1] : null;
     const next = idx < allChapters.length - 1 ? allChapters[idx + 1] : null;
     const isDone = state.completed.includes(ch.id);
+    const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${ch.file}`;
+
+    // Dedicated reading view for Concept & Best-Practice Guide chapters (no artificial Copy Prompt box)
+    if (ch.isGuide) {
+      const blocks = Array.isArray(ch.guideBlocks) ? ch.guideBlocks : [];
+      const tocHtml = blocks.length > 2 ? `
+        <nav class="guide-toc" aria-label="Guide Topics">
+          <div class="guide-toc-top">
+            <span class="guide-toc-label">Jump to topic</span>
+            <button type="button" id="toggleAllDetailsBtn" class="guide-expand-btn">Expand all details</button>
+          </div>
+          <div class="guide-toc-pills">
+            ${blocks.map((b, i) => {
+              const cleanTitle = String(b.heading || "").replace(/^\d+\.\s*/, "");
+              return `<button type="button" class="guide-toc-pill" data-guide-target="ch-guide-sec-${i}"><span class="guide-pill-num">${String(i + 1).padStart(2, "0")}</span>${escapeHtml(cleanTitle)}</button>`;
+            }).join("")}
+          </div>
+        </nav>
+      ` : "";
+
+      const renderChapterGuideVisual = (chId, heading) => {
+        if (chId === "5.4" && /30\/60\/90|Rollout/i.test(heading)) {
+          const stages = [
+            { n: "D1", t: "Day 1 (~2h)", cmd: "10-Item Checklist", sub: "Roles, defaults, pilot SG, baseline policy & Purview smoke test" },
+            { n: "30", t: "Days 0–30", cmd: "Learn & Pilot", sub: "5–20 builders · keep defaults · weekly All apps & health alerts" },
+            { n: "60", t: "Days 31–60", cmd: "Harden Exceptions", sub: "Intake form · CSP Report-Only · sharing stance · monthly review" },
+            { n: "90", t: "Days 61–90", cmd: "Scale Deliberately", sub: "Expand SGs · team env groups · offboarding · leadership brief" },
+          ];
+          return `
+            <div class="flow-strip" aria-label="30 60 90 Day Rollout Phases">
+              ${stages.map((s) => `
+                <div class="flow-step">
+                  <div class="flow-step-head"><span class="flow-step-num">${s.n}</span><strong>${s.t}</strong></div>
+                  <code class="flow-step-cmd">${s.cmd}</code>
+                  <span class="flow-step-sub">${s.sub}</span>
+                </div>
+              `).join("")}
+            </div>`;
+        }
+        if (chId === "5.5" && /Priority|How.*Determined/i.test(heading)) {
+          const layers = [
+            { tag: "Priority 1", title: "Preferred Data Location (PDL)", desc: "Multi-Geo tenants only (`Update-MgUser -PreferredDataLocation`). Overrides everything below." },
+            { tag: "Priority 2", title: "User Entra `country` Attribute (2-Letter ISO Code)", desc: "Any 2-letter value (e.g., `FR`, `DE`, `US`) **overrides tenant country**. Unrecognized 2-letter code = *service unavailable* (no fallback!). Spelled-out names & `usageLocation` are ignored." },
+            { tag: "Priority 3", title: "Tenant Country or Region (Fallback)", desc: "Used **only** when no PDL is set and user `country` is empty or not a 2-letter code." },
+          ];
+          return `
+            <div class="stack-diagram" aria-label="Copilot Studio App-Building Data Residency Token Priority">
+              ${layers.map((l) => `
+                <div class="stack-layer">
+                  <span class="stack-tag">${l.tag}</span>
+                  <div class="stack-body">
+                    <strong>${formatInline(l.title)}</strong>
+                    <span>${formatInline(l.desc)}</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>`;
+        }
+        if (chId === "5.6" && /Spectrum|Where CMR Fits/i.test(heading)) {
+          const stages = [
+            { n: "1", t: "Power Platform", cmd: "Opinionated & Governed", sub: "Low-code Canvas, Model-Driven & Flows inside Power Platform model" },
+            { n: "2", t: "Copilot Managed Runtime", cmd: "Open Code + Built-In Host", sub: "Standard web SPAs (Cowork, Code, Studio, Lovable, CLI) on Entra-governed host" },
+            { n: "3", t: "Azure Custom Apps", cmd: "Full DIY Control", sub: "Customer-managed hosting, auth, networking, CI/CD & compliance" },
+          ];
+          return `
+            <div class="flow-strip" aria-label="Opinionated to Open Application Spectrum">
+              ${stages.map((s) => `
+                <div class="flow-step">
+                  <div class="flow-step-head"><span class="flow-step-num">${s.n}</span><strong>${s.t}</strong></div>
+                  <code class="flow-step-cmd">${s.cmd}</code>
+                  <span class="flow-step-sub">${s.sub}</span>
+                </div>
+              `).join("")}
+            </div>`;
+        }
+        if (chId === "5.7" && /Handover|Departed/i.test(heading)) {
+          const stages = [
+            { n: "1", t: "Find Apps & Env", cmd: "MAC All apps + PPAC", sub: "App ID, Owner ID & Developer Env GUID" },
+            { n: "2", t: "Env Admin Access", cmd: "PPAC / PowerShell", sub: "EnvironmentAdmin (or SysAdmin if Dataverse)" },
+            { n: "3", t: "Reassign Apps", cmd: "ms admin add/remove", sub: "Add new owner FIRST; remove by Object ID" },
+            { n: "4", t: "Protect Data", cmd: "OneDrive + Shared Conn", sub: "Move OneDrive files & replace `sharedConnectionId`" },
+            { n: "5", t: "Clean Up Env", cmd: "Delete Personal Env", sub: "7-day recovery window after deletion" },
+          ];
+          return `
+            <div class="flow-strip" aria-label="5-Step Departed Owner Handover Process">
+              ${stages.map((s) => `
+                <div class="flow-step">
+                  <div class="flow-step-head"><span class="flow-step-num">${s.n}</span><strong>${s.t}</strong></div>
+                  <code class="flow-step-cmd">${s.cmd}</code>
+                  <span class="flow-step-sub">${s.sub}</span>
+                </div>
+              `).join("")}
+            </div>`;
+        }
+        return "";
+      };
+
+      const blocksHtml = blocks.map((b, i) => {
+        const cleanHeading = String(b.heading || "").replace(/^\d+\.\s*/, "");
+        return `
+          <section class="card prose guide-block" id="ch-guide-sec-${i}">
+            <h3 class="guide-block-head">
+              <span class="guide-head-left">
+                <span class="guide-num">${String(i + 1).padStart(2, "0")}</span>
+                <span>${formatInline(cleanHeading)}</span>
+              </span>
+            </h3>
+            ${renderChapterGuideVisual(ch.id, b.heading)}
+            ${renderMarkdownBlock(interpolate(b.body))}
+          </section>
+        `;
+      }).join("");
+
+      chapterView.innerHTML = `
+        <div class="chapter-switcher-bar">
+          <button id="topDrawerBtn" class="btn" type="button">☰ All Chapters</button>
+          <span class="chapter-switcher-pos">Guide ${escapeHtml(ch.id)} (${idx + 1} / ${allChapters.length})</span>
+          <div>
+            ${prev ? `<button id="topPrevBtn" class="btn" type="button" title="Previous: ${escapeHtml(prev.id)}">←</button>` : ""}
+            ${next ? `<button id="topNextBtn" class="btn btn-primary" type="button" title="Next: ${escapeHtml(next.id)}">Next →</button>` : ""}
+          </div>
+        </div>
+        <div class="badges">
+          <button id="secOverviewBadge" class="badge accent badge-link" type="button">← ${escapeHtml(ch.sectionTitle)} (Overview)</button>
+          <span class="badge done">Concept &amp; Best-Practice Guide</span>
+          ${ch.time ? `<span class="badge">${escapeHtml(ch.time)}</span>` : ""}
+          ${isDone ? '<span class="badge done">✓ Read</span>' : ""}
+        </div>
+        <h2 class="chapter-title">Guide ${escapeHtml(ch.id)} — ${escapeHtml(ch.title)}</h2>
+        ${ch.skills ? `<p class="skills-line"><strong>Topics:</strong> ${formatInline(ch.skills)}</p>` : ""}
+
+        <section class="card welcome-hero prose">
+          ${ch.intro ? renderMarkdownBlock(interpolate(ch.intro)) : ""}
+          ${tocHtml}
+          <div class="hero-actions">
+            <button id="toggleDoneBtn" class="btn btn-success" type="button">${isDone ? "Marked as Read ✓ (Undo)" : "Mark Guide as Read ✓"}</button>
+            ${next ? `<button id="guideNextBtn" class="btn btn-primary" type="button">Continue to ${next.isGuide ? "Guide" : "Lab"} ${escapeHtml(next.id)} →</button>` : ""}
+          </div>
+        </section>
+
+        ${renderGallerySection(ch.guideImages, "Visual Reference")}
+
+        ${blocksHtml}
+
+        <footer class="chapter-footer">
+          <div>
+            ${prev ? `<button id="prevBtn" class="btn" type="button">← ${prev.isGuide ? "Guide" : "Lab"} ${escapeHtml(prev.id)}: ${escapeHtml(prev.title)}</button>` : ""}
+          </div>
+          <a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener">View Markdown on GitHub ↗</a>
+          <div>
+            ${next ? `<button id="nextBtn" class="btn btn-primary" type="button">${next.isGuide ? "Guide" : "Lab"} ${escapeHtml(next.id)}: ${escapeHtml(next.title)} →</button>` : ""}
+          </div>
+        </footer>
+      `;
+
+      const topDrawerBtn = document.getElementById("topDrawerBtn");
+      if (topDrawerBtn) topDrawerBtn.addEventListener("click", () => setDrawerOpen(true));
+      const secOverviewBadge = document.getElementById("secOverviewBadge");
+      if (secOverviewBadge) secOverviewBadge.addEventListener("click", () => navigateTo(`sec:${ch.sectionSlug}`));
+      const topPrevBtn = document.getElementById("topPrevBtn");
+      if (topPrevBtn && prev) topPrevBtn.addEventListener("click", () => navigateTo(prev.id));
+      const topNextBtn = document.getElementById("topNextBtn");
+      if (topNextBtn && next) topNextBtn.addEventListener("click", () => navigateTo(next.id));
+      const prevBtn = document.getElementById("prevBtn");
+      if (prevBtn && prev) prevBtn.addEventListener("click", () => navigateTo(prev.id));
+      const nextBtn = document.getElementById("nextBtn");
+      if (nextBtn && next) nextBtn.addEventListener("click", () => navigateTo(next.id));
+      const guideNextBtn = document.getElementById("guideNextBtn");
+      if (guideNextBtn && next) {
+        guideNextBtn.addEventListener("click", () => {
+          toggleComplete(ch.id, true);
+          navigateTo(next.id);
+        });
+      }
+      const toggleDoneBtn = document.getElementById("toggleDoneBtn");
+      if (toggleDoneBtn) {
+        toggleDoneBtn.addEventListener("click", () => {
+          toggleComplete(ch.id);
+          renderChapter();
+        });
+      }
+      chapterView.querySelectorAll(".guide-toc-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const targetId = pill.getAttribute("data-guide-target");
+          const el = targetId ? document.getElementById(targetId) : null;
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      const toggleAllBtn = document.getElementById("toggleAllDetailsBtn");
+      if (toggleAllBtn) {
+        let expanded = false;
+        toggleAllBtn.addEventListener("click", () => {
+          expanded = !expanded;
+          chapterView.querySelectorAll(".md-details").forEach((d) => { d.open = expanded; });
+          toggleAllBtn.textContent = expanded ? "Collapse all details" : "Expand all details";
+        });
+      }
+      bindGalleryEvents();
+      return;
+    }
+
     const promptSteps = Array.isArray(ch.prompts) && ch.prompts.length
       ? ch.prompts.map((p) => ({ title: p.title || "Personalized Copy Prompt", note: p.note || "", text: interpolate(p.text) }))
       : [{ title: "Personalized Copy Prompt", note: "", text: interpolate(ch.prompt) }];
     const liveAltPrompt = ch.altPrompt ? interpolate(ch.altPrompt) : "";
-    const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${ch.file}`;
     const multiStep = promptSteps.length > 1;
     const pickAnyOptional = multiStep && (/optional|pick any/i.test(ch.mode || "") || promptSteps.every((s) => /^(Option|Bonus)\b/i.test(s.title)));
 
@@ -1442,7 +1642,7 @@
           ${step.note ? `<div class="prose">${renderMarkdownBlock(interpolate(step.note))}</div>` : ""}
           <div class="prompt-actions">
             <button class="btn btn-primary copy-step-btn" data-step-index="${i}" type="button">${copyBtnLabel}</button>
-            ${isLast && next ? `<button id="copyAndNextBtn" class="btn btn-success" type="button">Mark Done &amp; Copy Lab ${escapeHtml(next.id)} ➔</button>` : ""}
+            ${isLast && next ? `<button id="copyAndNextBtn" class="btn btn-success" type="button">${next.isGuide ? `Mark Done &amp; Open Guide ${escapeHtml(next.id)} ➔` : `Mark Done &amp; Copy Lab ${escapeHtml(next.id)} ➔`}</button>` : ""}
             ${isLast && !next ? `<button id="markDoneBtn" class="btn btn-success" type="button">${isDone ? "Completed ✓" : "Mark Chapter Complete"}</button>` : ""}
             ${isFirst ? `<button id="copyShortcutBtn" class="btn" type="button">Copy Repo Shortcut (Run Lab ${escapeHtml(ch.id)})</button>` : ""}
             ${isLast ? `<button id="toggleDoneBtn" class="btn" type="button">${isDone ? "Undo Complete" : "Mark Done"}</button>` : ""}
@@ -1580,7 +1780,11 @@
         saveState();
         renderNav();
         renderChapter();
-        copyText(interpolate(next.prompt), `Lab ${ch.id} marked done — Lab ${next.id} prompt copied!`);
+        if (next.isGuide) {
+          showToast(`Lab ${ch.id} marked done — opened Guide ${next.id}!`);
+        } else {
+          copyText(interpolate(next.prompt), `Lab ${ch.id} marked done — Lab ${next.id} prompt copied!`);
+        }
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
