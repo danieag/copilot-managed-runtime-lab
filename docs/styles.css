@@ -1706,6 +1706,18 @@ body {
   background: var(--warn-bg);
 }
 
+.md-callout.callout-caution {
+  border-width: 1px;
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+}
+
+.md-callout a.callout-chapter-link {
+  display: inline-block;
+  color: var(--text);
+  text-decoration: none;
+}
+
 .md-callout.callout-note {
   border-color: var(--border);
   border-left-color: var(--muted);
@@ -1724,6 +1736,7 @@ body {
 
 .md-callout.callout-tip .md-callout-head { color: var(--success); }
 .md-callout.callout-warning .md-callout-head { color: var(--warn); }
+.md-callout.callout-caution .md-callout-head,
 .md-callout.callout-note .md-callout-head { color: var(--text); }
 
 .md-callout-icon {

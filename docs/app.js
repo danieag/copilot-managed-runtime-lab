@@ -277,7 +277,7 @@
     return cur && cur.sectionSlug ? `labs/${cur.sectionSlug}` : "labs";
   }
 
-  function formatInline(text) {
+  function formatInline(text, chapterLinks = false) {
     let s = escapeHtml(text);
     // Markdown links: [label](https://...) or repo-relative links
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, rawUrl) => {
@@ -291,6 +291,12 @@
         href = `https://github.com/${manifest.repoSlug}/blob/main/${base}`;
       } else {
         return label;
+      }
+      if (chapterLinks) {
+        const chapter = allChapters.find((ch) => href === `https://github.com/${manifest.repoSlug}/blob/main/${ch.file}`);
+        if (chapter) {
+          return `<a class="btn callout-chapter-link" href="?lab=${encodeURIComponent(chapter.id)}">${label}</a>`;
+        }
       }
       return `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
     });
@@ -312,7 +318,7 @@
     return /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line);
   }
 
-  function renderMarkdownBlock(md) {
+  function renderMarkdownBlock(md, chapterLinks = false) {
     if (!md) return "";
     const lines = md.split(/\r?\n/);
     const blocks = [];
@@ -419,6 +425,11 @@
         label: "Watch Out",
         icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
       },
+      CAUTION: {
+        cls: "callout-caution",
+        label: "Caution",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/><path d="M12 7v6m0 4h.01"/></svg>',
+      },
       NOTE: {
         cls: "callout-note",
         label: "Good to Know",
@@ -457,7 +468,7 @@
       } else if (b.type === "quote") {
         closeList();
         const qLines = b.lines || [];
-        const alertMatch = qLines.length ? qLines[0].match(/^\[!(TIP|IMPORTANT|WARNING|NOTE)\](?:\s+(.+))?$/i) : null;
+        const alertMatch = qLines.length ? qLines[0].match(/^\[!(TIP|IMPORTANT|WARNING|CAUTION|NOTE)\](?:\s+(.+))?$/i) : null;
         if (alertMatch) {
           const kind = alertMatch[1].toUpperCase();
           const meta = CALLOUT_META[kind] || CALLOUT_META.NOTE;
@@ -469,7 +480,7 @@
                 <span class="md-callout-icon" aria-hidden="true">${meta.icon}</span>
                 <span>${formatInline(customLabel)}</span>
               </div>
-              <div class="md-callout-body">${renderMarkdownBlock(bodyMd)}</div>
+              <div class="md-callout-body">${renderMarkdownBlock(bodyMd, kind === "CAUTION")}</div>
             </div>`;
         } else {
           html += `<blockquote class="md-callout callout-note"><div class="md-callout-body">${renderMarkdownBlock(qLines.join("\n"))}</div></blockquote>`;
@@ -489,7 +500,7 @@
         html += `<li>${formatInline(b.text)}</li>`;
       } else {
         closeList();
-        html += `<p>${formatInline(b.text)}</p>`;
+        html += `<p>${formatInline(b.text, chapterLinks)}</p>`;
       }
     }
     closeList();

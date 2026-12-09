@@ -70,7 +70,14 @@ Refine the annotated area and add a "Critical & Open Only" filter that shows Cri
 
 ### Prompt 2B — Connect Existing Dataverse Tables (Optional)
 
-Use this if your non-Production Dataverse solution already has the two tables and rows. Fill in the environment, solution, and prefix placeholders; if your tables have different logical names, substitute those too.
+> [!CAUTION]
+> **Before running Prompt 2B, import the `ContosoEquipmentHub` starter solution and its sample data** into the non-Production Dataverse environment you plan to connect.
+>
+> The app connects to existing Service Request and Equipment Asset tables and uses their records. Prompt 2B does not create the tables or load the data. If you already have the populated tables, skip the import.
+>
+> [Go to Lab 0.1: Import the solution and sample data](../00-optional-dataverse-setup/01-optional-dataverse-solution-and-sample-data.md)
+
+Fill in the environment, solution, and prefix placeholders; if your tables have different logical names, substitute those too.
 
 ```text
 Confirm that <YOUR_ENV_ALIAS> is a non-Production Dataverse environment and that <YOUR_SOLUTION_NAME> contains these existing tables. Ask me to confirm the target before connecting:
