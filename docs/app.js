@@ -98,8 +98,33 @@
               url: "https://github.com/copilot/app/launch?open=ghapp%3A%2F%2Fplugins%2Finstall%3Fsource%3Dcopilot-managed-runtime%2540Copilot-Managed-Runtime",
             },
           ],
+          media: [
+            {
+              label: "Show screenshot: Finding Copilot Managed Runtime Plugin in Customize > Browse",
+              images: [
+                {
+                  src: "images/sec03-copilot-plugin-browse.png",
+                  alt: "GitHub Copilot desktop app Customize > Browse showing Copilot Managed Runtime Plugin installed",
+                },
+              ],
+            },
+          ],
         },
       ],
+      agentAlt: {
+        heading: "OR paste this to your coding agent",
+        note: "Let GitHub Copilot or Claude Code check prerequisites and guide the CLI + plugin install for you (with your approval before installing anything).",
+        prompts: [
+          {
+            label: "Setup Prompt 1: Check and install Node.js 24.11.0+ and Git 2.27.0+ (GCM)",
+            text: "Check my local prerequisites for Microsoft Copilot Managed Runtime: verify Node.js >= 24.11.0 (with npm) and Git >= 2.27.0 (with Git Credential Manager). Show me what is installed vs. missing, and ask my approval before installing or upgrading any missing tool (using winget on Windows or Homebrew on macOS).",
+          },
+          {
+            label: "Setup Prompt 2: Install @microsoft/cmr-cli globally and the copilot-managed-runtime plugin",
+            text: "Install Microsoft Copilot Managed Runtime CLI and plugin for my coding agent (ask my approval before installing):\n1. Run `npm install -g @microsoft/cmr-cli@latest` (never `npx ms`) and verify `ms --version` is >= 1.1.0.\n2. Help me install the official `copilot-managed-runtime` plugin from https://github.com/microsoft/Copilot-Managed-Runtime/tree/main/plugins/copilot-managed-runtime (GitHub Copilot desktop app Customize > Browse > add `microsoft/Copilot-Managed-Runtime` marketplace, VS Code, Copilot CLI, or Claude Code) and confirm the Managed Apps skills are available.",
+          },
+        ],
+      },
     },
     "2.1": {
       mode: "portal-only",
@@ -2647,6 +2672,29 @@
       })
       .join("");
 
+    const agentAltHtml =
+      guide.agentAlt && Array.isArray(guide.agentAlt.prompts) && guide.agentAlt.prompts.length
+        ? `
+          <div class="wk-or-divider">${escapeHtml(guide.agentAlt.heading || "OR paste this to your coding agent")}</div>
+          <div class="wk-or-body">
+            ${guide.agentAlt.note ? `<p class="wk-or-note">${formatInline(guide.agentAlt.note)}</p>` : ""}
+            <div class="wk-snippets">
+              ${guide.agentAlt.prompts
+                .map(
+                  (pr) => `
+                  <div class="wk-snippet wk-snippet-clickable is-prompt" data-copy-box="${escapeHtml(pr.text)}" data-copy-label="${escapeHtml(pr.label)}">
+                    <div class="wk-snippet-main">
+                      <span class="wk-snippet-label">${escapeHtml(pr.label)}</span>
+                      <code class="wk-snippet-code">${escapeHtml(pr.text)}</code>
+                    </div>
+                    <button type="button" class="wk-copy-mini" data-copy-snippet="${escapeHtml(pr.text)}" data-copy-label="${escapeHtml(pr.label)}">${COPY_SVG}<span>Copy</span></button>
+                  </div>`
+                )
+                .join("")}
+            </div>
+          </div>`
+        : "";
+
     return `
       <section class="walkthrough-card" aria-label="${escapeHtml(guide.title || "Step-by-step guide")}">
         <div class="wk-header">
@@ -2657,6 +2705,7 @@
           ${hasMedia ? `<button id="wkToggleMediaBtn" class="wb-view-toggle" type="button">Expand screenshots</button>` : ""}
         </div>
         <ol class="wk-list">${stepsHtml}</ol>
+        ${agentAltHtml}
       </section>`;
   }
 

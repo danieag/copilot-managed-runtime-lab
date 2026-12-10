@@ -35,11 +35,28 @@ and confirm **Install**. If the links don't open the app, go to
 Before starting, check that `ms --version` reports **1.1.0 or later** and
 that the plugin appears under **Customize → Installed**. Do not use `npx ms`.
 
+**OR paste this to your coding agent** (to check/install prerequisites and the CMR CLI + plugin with your approval):
+
+1. *Check & install Node.js `24.11.0+` (with npm) and Git `2.27.0+` (with Git Credential Manager):*
+   ```text
+   Check my local prerequisites for Microsoft Copilot Managed Runtime: verify Node.js >= 24.11.0 (with npm) and Git >= 2.27.0 (with Git Credential Manager). Show me what is installed vs. missing, and ask my approval before installing or upgrading any missing tool (using winget on Windows or Homebrew on macOS).
+   ```
+2. *Install `@microsoft/cmr-cli` globally and the [`copilot-managed-runtime` plugin](https://github.com/microsoft/Copilot-Managed-Runtime/tree/main/plugins/copilot-managed-runtime):*
+   ```text
+   Install Microsoft Copilot Managed Runtime CLI and plugin for my coding agent (ask my approval before installing):
+   1. Run `npm install -g @microsoft/cmr-cli@latest` (never `npx ms`) and verify `ms --version` is >= 1.1.0.
+   2. Help me install the official `copilot-managed-runtime` plugin from https://github.com/microsoft/Copilot-Managed-Runtime/tree/main/plugins/copilot-managed-runtime (GitHub Copilot desktop app Customize > Browse > add `microsoft/Copilot-Managed-Runtime` marketplace, VS Code, Copilot CLI, or Claude Code) and confirm the Managed Apps skills are available.
+   ```
+
 ## How It Works (Step-by-Step & Skills Breakdown)
 
 1. **Toolchain & freshness check (`copilot-managed-runtime` `/create-app`):** Validates Node `24.11.0+`, Git `2.27.0+`, and global `ms --version` (`@microsoft/cmr-cli@latest`, never `npx ms`), checks `ms auth status`, and inspects `ms feature list` (`fabric` vs. `state`).
 2. **Intentional environment choice:** Defaults to omitting `--environment-id` so CMR auto-provisions your isolated **Personal Developer Environment** (inheriting Microsoft's Day-0 Default Environment Group), while showing how to pass `--environment-id <guid>` if you explicitly want to target a shared Managed Environment.
 3. **Local-first Vite 8 scaffold & App Player launch (`/create-app` + `/dev`):** Creates a native Git-backed React 19 + TypeScript 6 + Vite 8 app under `workspaces/technician-shift-workbench`, writes `ms.config.json` (with `repoType: "native"` and auto-pinned `@microsoft/cmr-cli`), builds cleanly, and opens the live local App Player (`https://play.managedapps.cloud.microsoft/...`).
+
+## Visual Preview
+
+![GitHub Copilot Customize → Browse — Searching "copilot managed runtime" and Installing the Copilot Managed Runtime Plugin](../../docs/images/sec03-copilot-plugin-browse.png)
 
 ## Copy Prompt
 
