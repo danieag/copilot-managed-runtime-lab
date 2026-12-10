@@ -34,11 +34,17 @@
         {
           title: "Confirm all maker apps appear in one portal",
           surface: "portal",
-          path: "managedapps.cloud.microsoft",
+          path: "https://managedapps.cloud.microsoft/",
           bullets: [
-            "Open **managedapps.cloud.microsoft** signed into your lab tenant.",
+            "Click the URL below to copy it, then open it in your lab tenant browser profile.",
             "Confirm your published apps from **Cowork (1.1)**, **Copilot Code (1.2)**, and **Copilot Studio (1.3)** appear side by side.",
-            "Open an app's **Share** menu to see Play vs. Edit access (granting **Edit** lets a developer run `ms app clone` below).",
+            "Open an app's **Share** menu to see People in your org vs. Only people added, and add specific colleagues or grant **Edit** access so a developer can run `ms app clone` below.",
+          ],
+          snippets: [
+            {
+              label: "Managed Apps portal URL (click to copy)",
+              text: "https://managedapps.cloud.microsoft/",
+            },
           ],
           media: [
             {
@@ -168,10 +174,16 @@
         {
           title: "Share from the CMR Portal (3 separate boundaries)",
           surface: "portal",
-          path: "managedapps.cloud.microsoft",
+          path: "https://managedapps.cloud.microsoft/",
           bullets: [
-            "Open **managedapps.cloud.microsoft**, find your newly published app, and share it with colleagues or a security group.",
+            "Click the URL below to copy it, open it in your lab tenant browser, find your newly published app, and share it with colleagues or a security group.",
             "Keep three boundaries distinct: **Lovable connection sharing** (who can edit/publish), **CMR app sharing** (who can open), and **Microsoft data permissions** (SharePoint/Dataverse per user).",
+          ],
+          snippets: [
+            {
+              label: "Managed Apps portal URL (click to copy)",
+              text: "https://managedapps.cloud.microsoft/",
+            },
           ],
         },
         {
@@ -595,7 +607,7 @@
     ppac:    { label: "PPAC",           cls: "sf-ppac",    url: "https://admin.powerplatform.microsoft.com/",   hint: "Open Power Platform Admin Center" },
     mac:     { label: "MAC",            cls: "sf-mac",     url: "https://admin.microsoft.com/",                 hint: "Open Microsoft 365 Admin Center" },
     lovable: { label: "Lovable",        cls: "sf-lovable", url: "https://lovable.dev/",                         hint: "Open Lovable workspace" },
-    portal:  { label: "CMR Portal",     cls: "sf-portal",  url: "https://managedapps.cloud.microsoft/",         hint: "Open unified CMR portal (managedapps.cloud.microsoft)" },
+    portal:  { label: "CMR Portal (copy URL)", cls: "sf-portal",  url: "", copyUrl: "https://managedapps.cloud.microsoft/", hint: "Copy https://managedapps.cloud.microsoft/ to paste in your lab browser" },
     entra:   { label: "Entra",          cls: "sf-entra",   url: "https://entra.microsoft.com/",                 hint: "Open Microsoft Entra Admin Center" },
     purview: { label: "Purview",        cls: "sf-purview", url: "https://purview.microsoft.com/",               hint: "Open Microsoft Purview Audit" },
     maker:   { label: "Maker Portal",   cls: "sf-maker",   url: "https://make.powerapps.com/",                  hint: "Open Power Apps Maker Portal" },
@@ -1070,6 +1082,14 @@
     return null;
   }
 
+  const MANAGED_APPS_URL = "https://managedapps.cloud.microsoft/";
+
+  function renderCopyUrlPill(url, labelText) {
+    const cleanUrl = String(url || MANAGED_APPS_URL);
+    const display = labelText || cleanUrl;
+    return `<button type="button" class="copy-url-pill" data-copy-url="${escapeHtml(cleanUrl)}" title="Click to copy ${escapeHtml(cleanUrl)}">${COPY_SVG}<span>${escapeHtml(display)}</span></button>`;
+  }
+
   function formatInline(str) {
     const tokens = [];
     const stash = (html) => {
@@ -1079,6 +1099,14 @@
     };
 
     let s = String(str || "");
+    // Markdown links pointing to managedapps.cloud.microsoft -> copyable URL pill
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/managedapps\.cloud\.microsoft\/?)\)/gi, () =>
+      stash(renderCopyUrlPill(MANAGED_APPS_URL, MANAGED_APPS_URL))
+    );
+    // Inline code containing managedapps.cloud.microsoft -> copyable URL pill
+    s = s.replace(/`((?:https?:\/\/)?managedapps\.cloud\.microsoft\/?)`/gi, () =>
+      stash(renderCopyUrlPill(MANAGED_APPS_URL, MANAGED_APPS_URL))
+    );
     s = s.replace(/`([^`]+)`/g, (_, code) => stash(`<code>${escapeHtml(code)}</code>`));
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
       const internal = resolveRelativeLabTarget(href);
@@ -1288,6 +1316,8 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
   }
 
+  const copyResetTimers = new WeakMap();
+
   async function copyText(text, label, btn) {
     try {
       await navigator.clipboard.writeText(text);
@@ -1303,11 +1333,26 @@
     }
     showToast(label || "Copied to clipboard");
     if (btn) {
-      const prevHtml = btn.innerHTML;
-      btn.innerHTML = `${CHECK_SVG}<span>Copied</span>`;
-      setTimeout(() => {
-        btn.innerHTML = prevHtml;
-      }, 1500);
+      if (!btn.dataset.origHtml) {
+        btn.dataset.origHtml = btn.innerHTML;
+      }
+      if (copyResetTimers.has(btn)) {
+        clearTimeout(copyResetTimers.get(btn));
+      }
+      btn.classList.add("is-copied");
+      const isUrlBtn = btn.hasAttribute("data-copy-url");
+      btn.innerHTML = isUrlBtn
+        ? `${CHECK_SVG}<span>Copied · ${escapeHtml(text)}</span>`
+        : `${CHECK_SVG}<span>Copied</span>`;
+      const tid = setTimeout(() => {
+        btn.classList.remove("is-copied");
+        if (btn.dataset.origHtml) {
+          btn.innerHTML = btn.dataset.origHtml;
+          delete btn.dataset.origHtml;
+        }
+        copyResetTimers.delete(btn);
+      }, 1600);
+      copyResetTimers.set(btn, tid);
     }
   }
 
@@ -1316,11 +1361,15 @@
     if (!sf) return "";
     const compact = Boolean(opts && opts.compact);
     const jumpLab = opts && opts.jumpLab;
+    const shortLabel = sf.copyUrl ? "CMR Portal" : sf.label;
     if (jumpLab) {
-      return `<button type="button" class="surface-btn ${sf.cls}" data-jump-lab="${escapeHtml(jumpLab)}" title="${escapeHtml(opts.title || sf.hint)}"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(sf.label)}</span></button>`;
+      return `<button type="button" class="surface-btn ${sf.cls}" data-jump-lab="${escapeHtml(jumpLab)}" title="${escapeHtml(opts.title || sf.hint)}"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(shortLabel)}</span></button>`;
     }
     if (compact) {
-      return `<span class="surface-btn compact ${sf.cls}" title="${escapeHtml(sf.hint)}"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(sf.label)}</span></span>`;
+      return `<span class="surface-btn compact ${sf.cls}" title="${escapeHtml(sf.hint)}"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(shortLabel)}</span></span>`;
+    }
+    if (sf.copyUrl) {
+      return `<button type="button" class="surface-btn ${sf.cls}" data-copy-url="${escapeHtml(sf.copyUrl)}" title="${escapeHtml(sf.hint)}" aria-label="Copy ${escapeHtml(sf.copyUrl)}"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(sf.copyUrl)}</span>${COPY_SVG.replace("<svg ", '<svg class="surface-copy" ')}</button>`;
     }
     if (sf.url) {
       return `<a class="surface-btn ${sf.cls}" href="${escapeHtml(sf.url)}" target="_blank" rel="noopener" title="${escapeHtml(sf.hint)}" aria-label="${escapeHtml(sf.hint)} (opens in new tab)"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(sf.label)}</span>${EXT_SVG}</a>`;
@@ -1608,12 +1657,24 @@
 
   function bindJumpLinks() {
     chapterView.querySelectorAll("[data-jump-lab]").forEach((link) => {
+      if (link.dataset.boundJump) return;
+      link.dataset.boundJump = "1";
       link.addEventListener("click", (e) => {
         const target = link.getAttribute("data-jump-lab");
         if (target) {
           e.preventDefault();
           navigateTo(target);
         }
+      });
+    });
+
+    chapterView.querySelectorAll("[data-copy-url]").forEach((btn) => {
+      if (btn.dataset.boundCopyUrl) return;
+      btn.dataset.boundCopyUrl = "1";
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const url = btn.getAttribute("data-copy-url") || MANAGED_APPS_URL;
+        copyText(url, `Copied ${url}`, btn);
       });
     });
   }
@@ -2502,7 +2563,11 @@
     const stepsHtml = guide.steps
       .map((step, idx) => {
         const surfaceBadge = step.surface ? renderSurfaceButton(step.surface, { compact: true }) : "";
-        const pathPill = step.path ? `<span class="wk-step-path">${escapeHtml(step.path)}</span>` : "";
+        const pathPill = step.path
+          ? /^https?:\/\/managedapps\.cloud\.microsoft\/?$/i.test(step.path)
+            ? renderCopyUrlPill(MANAGED_APPS_URL, MANAGED_APPS_URL)
+            : `<span class="wk-step-path">${escapeHtml(step.path)}</span>`
+          : "";
         const bulletsHtml =
           Array.isArray(step.bullets) && step.bullets.length
             ? `<ul class="wk-bullets">${step.bullets.map((b) => `<li>${formatInline(b)}</li>`).join("")}</ul>`
@@ -2521,7 +2586,7 @@
             ? `<div class="wk-snippets">${step.snippets
                 .map(
                   (sn) => `
-                  <div class="wk-snippet">
+                  <div class="wk-snippet wk-snippet-clickable" data-copy-box="${escapeHtml(sn.text)}" data-copy-label="${escapeHtml(sn.label || "Snippet")}">
                     <div class="wk-snippet-main">
                       ${sn.label ? `<span class="wk-snippet-label">${escapeHtml(sn.label)}</span>` : ""}
                       <code class="wk-snippet-code">${escapeHtml(sn.text)}</code>
@@ -2596,11 +2661,13 @@
   }
 
   function bindWalkthroughEvents() {
-    chapterView.querySelectorAll("[data-copy-snippet]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const text = btn.getAttribute("data-copy-snippet") || "";
-        const lbl = btn.getAttribute("data-copy-label") || "Snippet";
-        copyText(text, `Copied ${lbl}`, btn);
+    chapterView.querySelectorAll("[data-copy-box]").forEach((box) => {
+      box.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        const mini = box.querySelector("[data-copy-snippet]");
+        const text = box.getAttribute("data-copy-box") || "";
+        const lbl = box.getAttribute("data-copy-label") || "Snippet";
+        copyText(text, `Copied ${lbl}`, mini || box);
       });
     });
 

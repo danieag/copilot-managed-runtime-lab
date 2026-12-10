@@ -1091,6 +1091,72 @@ table,
   height: 6px;
 }
 
+.surface-btn svg.surface-copy {
+  width: 12px;
+  height: 12px;
+  opacity: 0.78;
+  flex: none;
+}
+
+.surface-btn.is-copied {
+  border-color: var(--positive);
+  background: var(--pill-positive-bg);
+  color: var(--pill-positive-ink);
+}
+
+.copy-url-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 7px;
+  border: 1px solid var(--sf-portal-bd);
+  border-radius: 5px;
+  background: var(--sf-portal-bg);
+  color: var(--sf-portal-ink);
+  font-family: var(--font-mono); /* taste-skill-ignore */
+  font-size: 12px;
+  line-height: 1.45;
+  cursor: pointer;
+  vertical-align: baseline;
+  transition: filter var(--t-hover) ease, background-color var(--t-hover) ease, color var(--t-hover) ease, border-color var(--t-hover) ease;
+}
+
+.copy-url-pill svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  opacity: 0.8;
+}
+
+.copy-url-pill:hover {
+  filter: brightness(0.96);
+}
+
+:root[data-theme="dark"] .copy-url-pill:hover {
+  filter: brightness(1.12);
+}
+
+.copy-url-pill.is-copied {
+  border-color: var(--positive);
+  background: var(--pill-positive-bg);
+  color: var(--pill-positive-ink);
+}
+
+.wk-snippet-clickable {
+  cursor: pointer;
+}
+
+.wk-snippet-clickable:hover {
+  border-color: var(--control);
+}
+
+.wk-copy-mini.is-copied {
+  border-color: var(--positive);
+  background: var(--pill-positive-bg);
+  color: var(--pill-positive-ink);
+}
+
 .surface-ext {
   width: 11px;
   height: 11px;
