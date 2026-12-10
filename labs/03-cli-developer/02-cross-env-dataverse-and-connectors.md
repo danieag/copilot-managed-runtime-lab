@@ -30,6 +30,7 @@ enrich the header with your live Entra profile & CSP-safe base64 photo via
 ## Visual Preview
 
 ![Technician Shift Workbench — Live Cross-Environment Dataverse Snapshot, Office 365 Profile & M365 Escalation Actions](../../docs/images/sec03-cmr-technician-workbench.png)
+![First-Launch Connection Consent Dialog — End-User Per-Connector Approval for Office 365 Users, Outlook, Teams & Dataverse](../../docs/images/sec03-cmr-connection-consent.png)
 
 ## Copy Prompt
 

@@ -652,6 +652,10 @@ window.LABS_MANIFEST = {
           "src": "images/sec03-cmr-technician-workbench.png"
         },
         {
+          "alt": "First-Launch Connection Consent — End-User Per-Connector Approval for Office 365 Users, Outlook, Teams & Dataverse",
+          "src": "images/sec03-cmr-connection-consent.png"
+        },
+        {
           "alt": "Unified CMR Portal (managedapps.cloud.microsoft) — Published Technician Shift Workbench with Custom Icon",
           "src": "images/sec01-managedapps-portal.png"
         }
@@ -780,6 +784,10 @@ window.LABS_MANIFEST = {
             {
               "alt": "Technician Shift Workbench — Live Cross-Environment Dataverse Snapshot, Office 365 Profile & M365 Escalation Actions",
               "src": "images/sec03-cmr-technician-workbench.png"
+            },
+            {
+              "alt": "First-Launch Connection Consent Dialog — End-User Per-Connector Approval for Office 365 Users, Outlook, Teams & Dataverse",
+              "src": "images/sec03-cmr-connection-consent.png"
             }
           ],
           "prompt": "Inside `workspaces/technician-shift-workbench`, run `ms connector list --json` and `ms connector list-actions --connector <id> --json` for `shared_commondataserviceforapps`, `shared_office365users`, `shared_office365`, and `shared_teams`. Flag items where `behavior !== \"Allow\"` (v1.1.0 reports `\"Block\"`) and show a short Allowed vs. Blocked summary table including stripped actions like `HttpRequest`.",
@@ -909,6 +917,10 @@ window.LABS_MANIFEST = {
             {
               "alt": "CMR Portal Share — Adding Specific People or Groups to an App",
               "src": "images/sec01-cmr-share-add-people.png"
+            },
+            {
+              "alt": "Shared App First-Launch Connection Consent — Recipients Approve Each Connector Under Their Own Entra Identity",
+              "src": "images/sec03-cmr-connection-consent.png"
             }
           ],
           "prompt": "Inside `workspaces/technician-shift-workbench`, run `/list-apps` (`ms app list --permission edit --json`), `ms app info --json`, and `ms app share list` for both `--access play` and `--access edit`. Summarize how named `play` access, named `edit` access (platform Git), JIT share links, and `ms admin` ownership transfer differ. Keep this read-only.",

@@ -22,6 +22,7 @@ Master **every collaboration and sharing model** in Copilot Managed Runtime:
 
 ![CMR Portal Share Dialog — Link Sharing Scope (People in Your Org vs. Only People Added) & Copy Link](../../docs/images/sec01-cmr-share-dialog.png)
 ![CMR Portal Share — Adding Specific People or Groups to an App](../../docs/images/sec01-cmr-share-add-people.png)
+![Shared App First-Launch Connection Consent — Recipients Approve Each Connector Under Their Own Entra Identity](../../docs/images/sec03-cmr-connection-consent.png)
 
 ## Copy Prompt
 

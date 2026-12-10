@@ -19,6 +19,7 @@ CLI**, **Maker-to-Pro-Dev handoff**, **App Telemetry & CSP debugging**, and
 ## What You'll Build (Visual Preview)
 
 ![Technician Shift Workbench — Live Deployed CMR App Connected Cross-Environment to Dataverse, Office 365 Users, Outlook & Teams](../../docs/images/sec03-cmr-technician-workbench.png)
+![First-Launch Connection Consent — End-User Per-Connector Approval for Office 365 Users, Outlook, Teams & Dataverse](../../docs/images/sec03-cmr-connection-consent.png)
 ![Unified CMR Portal (managedapps.cloud.microsoft) — Published Technician Shift Workbench with Custom Icon](../../docs/images/sec01-managedapps-portal.png)
 
 ## CMR Apps vs. Power Apps Code Apps
