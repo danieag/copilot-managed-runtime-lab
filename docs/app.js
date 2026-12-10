@@ -42,8 +42,12 @@
           ],
           media: [
             {
-              label: "Show screenshot: Unified CMR Portal (managedapps.cloud.microsoft)",
-              images: [{ src: "images/sec01-managedapps-portal.png", alt: "Unified CMR Portal showing published apps across creation surfaces" }],
+              label: "Show screenshots: CMR Portal & Share Dialog (3)",
+              images: [
+                { src: "images/sec01-managedapps-portal.png", alt: "Unified CMR Portal showing published apps across creation surfaces" },
+                { src: "images/sec01-cmr-share-dialog.png", alt: "CMR Portal Share dialog showing Link sharing scope (People in your org vs. Only people added) and Copy link" },
+                { src: "images/sec01-cmr-share-add-people.png", alt: "CMR Portal Add people picker for sharing an app with specific colleagues or groups" },
+              ],
             },
           ],
         },
@@ -493,8 +497,11 @@
           ],
           media: [
             {
-              label: "Show screenshot: MAC Apps > All apps Block & Delete menu",
-              images: [{ src: "images/sec04-mac-all-apps-block-menu.png", alt: "MAC Apps All Apps instant reversible Block and Delete context menu" }],
+              label: "Show screenshots: MAC All Apps Block menu & confirmation dialog (2)",
+              images: [
+                { src: "images/sec04-mac-all-apps-block-menu.png", alt: "MAC Apps All Apps instant reversible Block and Delete context menu" },
+                { src: "images/sec04-mac-block-confirm.png", alt: "MAC Apps Block confirmation dialog preventing end-user access immediately" },
+              ],
             },
           ],
         },

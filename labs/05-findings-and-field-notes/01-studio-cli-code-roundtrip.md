@@ -37,6 +37,11 @@ Code actually behave when sharing the exact same Managed App!**
 2. **Verify Copilot Code & Live URL:** Confirms the live URL shows `(CLI-test)` immediately and opening the app in **Copilot Code** automatically loads the updated `origin/main` commit.
 3. **Sync back into Copilot Studio (`Prompt 2`):** Returns to the app's **Copilot Studio** conversation (note that Studio initially still shows its pre-CLI draft!), pastes Prompt 2 asking Studio to check and pull remote updates from `main`, watches Studio diff & sync the CLI commit cleanly, and notes whether Studio's publish status still lags behind the CLI deploy!
 
+## Visual Preview
+
+![Copilot Studio Apps — Edit Button Disabled on Apps Created Outside Copilot Studio (CLI / Code / Cowork)](../../docs/images/sec05-studio-edit-disabled.png)
+![Copilot Studio Apps — Edit Button Enabled on Apps Created in Copilot Studio (Even After ms CLI Commits & Deploys)](../../docs/images/sec05-studio-edit-enabled.png)
+
 ## Copy Prompt
 
 > **How to run:** Run **Prompt 1** in your AI coding agent (GitHub Copilot / Claude Code) to clone, minimally edit, push to `main`, and deploy a Copilot Studio–created app — then paste **Prompt 2** back inside that app's **Copilot Studio** chat to complete the round-trip!

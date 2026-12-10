@@ -31,6 +31,8 @@ pro-code engineering**:
 ## Visual Preview
 
 ![Copilot Managed Runtime Portal (managedapps.cloud.microsoft) — Cowork, Copilot Code & CLI Apps Together](../../docs/images/sec01-managedapps-portal.png)
+![CMR Portal Share Dialog — Link Sharing Scope (People in Your Org vs. Only People Added) & Copy Link](../../docs/images/sec01-cmr-share-dialog.png)
+![CMR Portal Share — Adding Specific People or Groups to an App](../../docs/images/sec01-cmr-share-add-people.png)
 
 ## Copy Prompt
 

@@ -397,6 +397,14 @@ window.LABS_MANIFEST = {
             {
               "alt": "Copilot Managed Runtime Portal (managedapps.cloud.microsoft) — Cowork, Copilot Code & CLI Apps Together",
               "src": "images/sec01-managedapps-portal.png"
+            },
+            {
+              "alt": "CMR Portal Share Dialog — Link Sharing Scope (People in Your Org vs. Only People Added) & Copy Link",
+              "src": "images/sec01-cmr-share-dialog.png"
+            },
+            {
+              "alt": "CMR Portal Share — Adding Specific People or Groups to an App",
+              "src": "images/sec01-cmr-share-add-people.png"
             }
           ],
           "prompt": "Run `ms auth status` to confirm I am signed into the same Entra tenant I used in the browser, then run `/list-apps` (`ms app list --permission edit --json`). Highlight the app(s) I created in Section 1 with their App ID, environment ID, and play URL. Keep this read-only.",
@@ -893,7 +901,16 @@ window.LABS_MANIFEST = {
           "prereq": "",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "CMR Portal Share Dialog — Link Sharing Scope (People in Your Org vs. Only People Added) & Copy Link",
+              "src": "images/sec01-cmr-share-dialog.png"
+            },
+            {
+              "alt": "CMR Portal Share — Adding Specific People or Groups to an App",
+              "src": "images/sec01-cmr-share-add-people.png"
+            }
+          ],
           "prompt": "Inside `workspaces/technician-shift-workbench`, run `/list-apps` (`ms app list --permission edit --json`), `ms app info --json`, and `ms app share list` for both `--access play` and `--access edit`. Summarize how named `play` access, named `edit` access (platform Git), JIT share links, and `ms admin` ownership transfer differ. Keep this read-only.",
           "prompts": [
             {
@@ -1650,6 +1667,10 @@ window.LABS_MANIFEST = {
               "src": "images/sec04-mac-all-apps-block-menu.png"
             },
             {
+              "alt": "MAC Apps → All Apps — Block App Confirmation Dialog Stopping End-User Access",
+              "src": "images/sec04-mac-block-confirm.png"
+            },
+            {
               "alt": "MAC App Detail Panel → Details — Owner ID, App ID, Location, Environment Group & Block/Delete Controls",
               "src": "images/sec04-mac-app-detail-ids.png"
             },
@@ -1801,7 +1822,16 @@ window.LABS_MANIFEST = {
           "prereq": "- An app created in **Copilot Studio → Apps** (for example, from **[Lab 1.3](../01-maker-cowork-code-studio/03-copilot-studio-create-apps.md)**).\n- Global `@microsoft/cmr-cli` (`ms >= 1.1.0`) signed into the **exact same tenant and account** (`ms auth status`), or Edit access granted by the Studio maker.",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "Copilot Studio Apps — Edit Button Disabled on Apps Created Outside Copilot Studio (CLI / Code / Cowork)",
+              "src": "images/sec05-studio-edit-disabled.png"
+            },
+            {
+              "alt": "Copilot Studio Apps — Edit Button Enabled on Apps Created in Copilot Studio (Even After ms CLI Commits & Deploys)",
+              "src": "images/sec05-studio-edit-enabled.png"
+            }
+          ],
           "prompt": "Let's verify the Copilot Studio → `ms` CLI → Copilot Studio round-trip cleanly on ONE non-Production app I created in Copilot Studio (always ask my explicit approval before pushing or deploying!):\n\n1. Run `ms auth status` and `ms app list --permission edit --json`, and ask me to pick the exact `appId` of a test app I created in **Copilot Studio** (NOT a CLI-created app).\n2. Clone it into gitignored folder `workspaces/studio-cli-roundtrip` using `ms app clone workspaces/studio-cli-roundtrip --app <appId>`, record the baseline `origin/main` commit SHA, and make sure we are directly on branch `main` (so `origin/main` stays in sync for Copilot Code and Copilot Studio!).\n3. Make ONE tiny, reversible visual edit to a single visible page heading (appending ` (CLI-test)`), run `npm run build` (0 errors), commit cleanly to `main`, and ask my explicit approval to:\n   - Push to `origin/main` (`git push origin main`), AND\n   - Deploy live via `/deploy` (`ms app deploy --commit <new-sha>`).\n4. After deployment succeeds, print the baseline SHA, new deployed SHA, and live URL so I can verify the `(CLI-test)` heading live — and remind me I can easily revert by removing ` (CLI-test)` and redeploying once our Studio round-trip check finishes!",
           "prompts": [
             {

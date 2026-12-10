@@ -18,6 +18,11 @@ Master **every collaboration and sharing model** in Copilot Managed Runtime:
 3. **Collaborating on an existing CMR app (`ms app clone`):** Clones **Technician Shift Workbench** by `--app <app-id>` into a fresh collaborator directory (`workspaces/shift-workbench-collab`), installs dependencies (`npm install`), launches `ms app dev`, pushes a small edit from the clone, previews it, and proves how `git pull` syncs both workspaces.
 4. **Revocable org-wide Share Links (`/share-link`):** Creates a *People in your organization* JIT redemption link (`Microsoft App Reader`), inspects redeemers via `ms app share link list`, and cleanly revokes it (`ms app share link revoke` — which also strips role assignments from prior redeemers!).
 
+## Visual Preview
+
+![CMR Portal Share Dialog — Link Sharing Scope (People in Your Org vs. Only People Added) & Copy Link](../../docs/images/sec01-cmr-share-dialog.png)
+![CMR Portal Share — Adding Specific People or Groups to an App](../../docs/images/sec01-cmr-share-add-people.png)
+
 ## Copy Prompt
 
 > **How to run:** Run Prompts 1–5 one at a time — every permission or link change pauses for your explicit approval before executing.
