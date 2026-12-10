@@ -20,7 +20,7 @@ pro-code engineering**:
 ## Prerequisites
 
 - At least **one** published CMR app from **Lab 1.1 (Cowork)**, **Lab 1.2 (Copilot Code)**, or **Lab 1.3 (Copilot Studio)**.
-- *(Optional, for Step 2 CLI handoff)* Node.js `24.11+`, Git `2.27+`, and global `@microsoft/cmr-cli` (`ms`) signed into the same tenant (`ms auth status`) — or skip straight to **Section 2 (Lovable)** / **Section 3 (CLI Developer)**!
+- *(Optional, for Prompt 2 CLI handoff)* Node.js `24.11+`, Git `2.27+`, and global `@microsoft/cmr-cli` (`ms`) signed into the same tenant (`ms auth status`) — or skip straight to **Section 2 (Lovable)** / **Section 3 (CLI Developer)**!
 
 ## How It Works (Step-by-Step & Skills Breakdown)
 
@@ -34,15 +34,22 @@ pro-code engineering**:
 
 ## Copy Prompt
 
-> **How to run:** First open [`https://managedapps.cloud.microsoft`](https://managedapps.cloud.microsoft/) in your tenant browser to verify your published maker app(s). Then *(optional — if you have `ms` CLI installed)* paste the prompt below into GitHub Copilot / Claude Code to inspect your maker-built app directly from the CLI!
+> **How to run:** First open [`https://managedapps.cloud.microsoft`](https://managedapps.cloud.microsoft/) in your tenant browser to verify your published maker app(s). Then *(optional, if `ms` CLI is installed)* run Prompt 1 to inspect your app via CLI, and Prompt 2 to clone it locally.
+
+### Prompt 1 — List your maker apps via CLI
+
+Read-only check confirming your browser-built app is visible to `ms` CLI under the same Entra tenant.
 
 ```text
-Verify the Maker-to-Pro-Dev bridge for the app(s) I just created in Copilot Cowork, Copilot Code, or Copilot Studio (read-only first — do NOT deploy or modify any live app without my explicit approval!):
+Run `ms auth status` to confirm I am signed into the same Entra tenant I used in the browser, then run `/list-apps` (`ms app list --permission edit --json`). Highlight the app(s) I created in Section 1 with their App ID, environment ID, and play URL. Keep this read-only.
+```
 
-1. Run `ms auth status` to verify I am signed into the same Entra tenant I used in the browser, then run `/list-apps` (`ms app list --permission edit --json`) to display every CMR app I have Edit access to — highlighting the app(s) I built in Section 1 alongside their App ID, environment ID, and play URL.
-2. Ask me whether I want to:
-   - (A) Stop here as a read-only verification and move on to Section 2 (Lovable) or Section 3 (CLI Developer Track), OR
-   - (B) Clone one of my maker apps into `workspaces/maker-handoff-preview` using `ms app clone workspaces/maker-handoff-preview --app <appId>`, inspect its `ms.config.json` and `src/` folder, and preview it locally with `ms app dev` to prove it is a standard React + Vite CMR codebase!
+### Prompt 2 *(Optional)* — Clone and preview a maker app locally
+
+Pulls one of your browser-built apps into a local React + Vite workspace and runs it with `ms app dev` without touching production.
+
+```text
+Ask which of my Section 1 apps I want to clone, then run `ms app clone workspaces/maker-handoff-preview --app <appId>`. Show me `ms.config.json` and the `src/` folder structure, and start `ms app dev` locally without deploying or modifying the live app.
 ```
 
 ## What to Expect & Approvals

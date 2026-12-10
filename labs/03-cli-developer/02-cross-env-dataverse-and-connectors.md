@@ -33,39 +33,52 @@ enrich the header with your live Entra profile & CSP-safe base64 photo via
 
 ## Copy Prompt
 
-> **How to run:** Run **Prompt 1** first for connector governance + live Office 365 Users + cross-environment Dataverse (`~8 min`), then optionally run **Prompt 2** to add Outlook Handoff Email and/or Teams Shift Alerts (`~5 min`). Keeping them separate keeps each iteration fast and focused!
+> **How to run:** Run Prompts 1–4 one action at a time to check connector governance, wire your Entra profile, bind cross-environment Dataverse tables, and verify locally. Add optional Prompt 5 for Outlook and Teams escalation actions.
 
-### Prompt 1 — Governance Preflight, Office 365 Users & Cross-Environment Dataverse
+### Prompt 1 — Check connector governance policies
 
-Inspect live ACP/DLP connector policies, wire your Entra profile + CSP-safe avatar photo, and connect your Personal-Env Managed App directly to live `<YOUR_SOLUTION_NAME>` Dataverse tables in `<YOUR_ENV_ALIAS>`.
+Inspects live ACP/DLP policies before adding any connectors so you see what is allowed or blocked up front.
 
 ```text
-Inside workspaces/technician-shift-workbench (using @microsoft/cmr-cli >= 1.1.0 and resolving <YOUR_ENV_ALIAS>'s Dataverse EnvironmentId GUID via power-platform-router if installed, or my active CLI/MCP setup):
-
-1. Run ONE batched governance check using JSON output (`ms connector list --json` + `ms connector list-actions --connector <id> --json` for `shared_commondataserviceforapps`, `shared_office365users`, `shared_office365`, and `shared_teams`), inspecting `.items[]` where `behavior !== "Allow"` (note: CLI v1.1.0 reports `"Block"`, not `"Deny"`). Show a concise table of Allowed vs. Blocked connectors and stripped escape-hatch actions (like `HttpRequest`).
-2. Bind Office 365 Users (`ms app add data-source --connector shared_office365users --as action --use-sso --non-interactive`) and display my real display name, job title, department, manager, and avatar photo (converted to a CSP-safe base64 `data:` URI via `UserPhotoMetadata` + `UserPhoto_V2`) in the Workbench header.
-3. Bind my 3 existing <YOUR_SOLUTION_NAME> tables from <YOUR_ENV_ALIAS> via `shared_commondataserviceforapps` (NEVER create duplicate tables; NEVER use legacy `shared_commondataservice`), running one command per table with `--as table --use-sso --dataverse-environment-id <YOUR_ENV_ALIAS-EnvironmentId> --table <logical> --non-interactive` (no `--dataset`):
-   - <YOUR_PREFIX>_equipmentasset
-   - <YOUR_PREFIX>_servicerequest
-   - <YOUR_PREFIX>_sitelocation
-   (Dataverse services in `generated/services/<Prefix>_*Service.ts` are default exports; use the Choice label maps in `generated/models/<Prefix>_*Model.ts` and unwrap both `data.value` and bare arrays.)
-4. Wire those generated services into the "Field Equipment Snapshot" tab:
-   - Live KPIs (Assets Needing Service, Open Critical/High Requests, Total Sites).
-   - Filterable Equipment Assets cards/list with linked Site Location and open Service Requests count.
-   - A compact "+ Log Shift Service Request" modal creating a real row in <YOUR_PREFIX>_servicerequest.
-5. Verify `ms.config.json` (confirm `shared_commondataserviceforapps` and zero missing `allowedActions` on any shared connection), run `npm run build` (0 errors), restart `ms app dev`, and print my Local App Player URL.
+Inside `workspaces/technician-shift-workbench`, run `ms connector list --json` and `ms connector list-actions --connector <id> --json` for `shared_commondataserviceforapps`, `shared_office365users`, `shared_office365`, and `shared_teams`. Flag items where `behavior !== "Allow"` (v1.1.0 reports `"Block"`) and show a short Allowed vs. Blocked summary table including stripped actions like `HttpRequest`.
 ```
 
-### Prompt 2 *(Optional)* — Add Outlook Handoff Email & Teams Shift Alert
+### Prompt 2 — Wire Office 365 profile and avatar
 
-Layer on one-click M365 escalation actions right inside **Technician Shift Workbench** using `/add-office365` and `/add-teams`.
+Connects `shared_office365users` and replaces the placeholder header badge with your real Entra profile and CSP-safe photo.
 
 ```text
-Inside workspaces/technician-shift-workbench, add M365 shift notifications (keeping all existing Dataverse, Office 365 Users, and Shift Checklist features intact):
+Inside `workspaces/technician-shift-workbench`, bind Office 365 Users (`ms app add data-source --connector shared_office365users --as action --use-sso --non-interactive`). Display my real display name, job title, department, manager, and a CSP-safe base64 `data:` avatar (`UserPhotoMetadata` + `UserPhoto_V2`) in the Workbench header.
+```
 
-1. Bind Outlook (`ms app add data-source --connector shared_office365 --as action --use-sso --non-interactive`) and add a "Handoff Email" button + modal calling `Office365OutlookService.SendEmailV2` (defaulting `To:` to my signed-in email and pre-filling a concise shift + open handoff summary).
-2. Bind Teams (`ms app add data-source --connector shared_teams --as action --use-sso --non-interactive`) and add a "Teams Alert" button + modal that dynamically discovers Teams (`GetAllTeams`) and channels (`GetChannelsForGroup`) and posts via `PostMessageToConversation('User', 'Channel', { recipient: { groupId, channelId }, messageBody })`.
-3. Verify `ms.config.json` (zero missing `allowedActions` on shared connections), run `npm run build` (0 errors), restart `ms app dev`, and print my Local App Player URL.
+### Prompt 3 — Bind cross-environment Dataverse tables
+
+Generates typed clients for your three `<YOUR_SOLUTION_NAME>` tables in `<YOUR_ENV_ALIAS>` without creating duplicate tables.
+
+```text
+Resolve `<YOUR_ENV_ALIAS>`'s Dataverse `EnvironmentId` GUID (via `power-platform-router` if installed, or active CLI/MCP). Inside `workspaces/technician-shift-workbench`, bind these three existing `<YOUR_SOLUTION_NAME>` tables via `shared_commondataserviceforapps` (never create tables; never use legacy `shared_commondataservice`), running one command per table with `--as table --use-sso --dataverse-environment-id <guid> --table <logical> --non-interactive`:
+- `<YOUR_PREFIX>_equipmentasset`
+- `<YOUR_PREFIX>_servicerequest`
+- `<YOUR_PREFIX>_sitelocation`
+```
+
+### Prompt 4 — Wire the live snapshot UI and verify locally
+
+Connects the generated Dataverse services into "Field Equipment Snapshot", checks `ms.config.json`, and reloads local dev.
+
+```text
+Inside `workspaces/technician-shift-workbench`, wire the generated default-export Dataverse services and Choice label maps (unwrapping both `data.value` and bare arrays) into "Field Equipment Snapshot": live KPIs (Assets Needing Service, Open Critical/High Requests, Total Sites), filterable asset list with site and open request count, and a "+ Log Shift Service Request" modal creating a real `<YOUR_PREFIX>_servicerequest` row. Verify `ms.config.json` (zero missing `allowedActions`), run `npm run build`, restart `ms app dev`, and print my Local App Player URL.
+```
+
+### Prompt 5 *(Optional)* — Add Outlook email and Teams alert
+
+Layers one-click shift escalation modals on top of the working Dataverse app.
+
+```text
+Inside `workspaces/technician-shift-workbench`, keep all existing features intact and add two escalation modals:
+1. Bind Outlook (`shared_office365`, `--as action --use-sso --non-interactive`) with a "Handoff Email" modal calling `Office365OutlookService.SendEmailV2` (default `To:` to my signed-in email with a shift summary).
+2. Bind Teams (`shared_teams`, `--as action --use-sso --non-interactive`) with a "Teams Alert" modal discovering Teams (`GetAllTeams`) and channels (`GetChannelsForGroup`) and posting via `PostMessageToConversation`.
+Verify `ms.config.json`, run `npm run build`, restart `ms app dev`, and print my Local App Player URL.
 ```
 
 ## What to Expect & Approvals

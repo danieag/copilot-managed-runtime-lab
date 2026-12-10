@@ -43,19 +43,41 @@ that the plugin appears under **Customize → Installed**. Do not use `npx ms`.
 
 ## Copy Prompt
 
-> **How to run:** Read the **[CMR Knowledge & Architecture Guide](KNOWLEDGE.md)** first if you haven't yet, then copy the prompt below into your AI agent (`Run Lab 3.1` also works as a shortcut).
+> **How to run:** Read the **[CMR Knowledge & Architecture Guide](KNOWLEDGE.md)** first if you haven't yet, then send Prompts 1–4 one at a time to your AI agent.
+
+### Prompt 1 — Verify toolchain and tenant sign-in
+
+Checks Node, Git, global `ms` CLI, active Entra tenant, and preview feature flags before creating anything.
 
 ```text
-Use the copilot-managed-runtime /create-app skill (global `ms` CLI >= 1.1.0 — do NOT substitute Power Apps Code Apps / `pa`) to scaffold a new Microsoft Managed App named "Technician Shift Workbench" inside workspaces/technician-shift-workbench:
+Run a quick CMR preflight in this workspace: `node --version` (>= 24.11.0), `git --version` (>= 2.27.0), `ms --version` (>= 1.1.0, never `npx ms`), `ms auth status`, and `ms feature list`. Confirm my Entra account matches <YOUR_ENV_ALIAS>'s tenant (use `ms auth switch` if needed) and show `fabric` and `state` feature status.
+```
 
-1. Run one quick preflight (`node --version`, `git --version`, `ms --version`, `ms auth status`, `ms feature list`). Confirm my active Entra account matches <YOUR_ENV_ALIAS>'s tenant (use `ms auth switch --account <email>` if needed) and show `fabric` / `state` feature status.
-2. Let `ms app create` use my default Personal Developer Environment (omit `--environment-id`, unless I explicitly supply a shared Managed Environment GUID when approving the plan) so we prove cross-environment Dataverse connectivity in Lab 3.2.
-3. Keep the initial Lab 3.1 UI clean, responsive, and intentionally lean (dark/light theme toggle, no bloated mock tables):
-   - Header bar with Shift Status pill (Day / Swing / Night), theme toggle, and a placeholder operator badge (wired to Office 365 Users in Lab 3.2).
-   - "Shift Checklist" tab with interactive morning safety & equipment inspection toggles and priority handoff notes saved in `localStorage` (optional Fabric BaaS / App State persistence in Lab 3.6).
-   - "Field Equipment Snapshot" tab as a clean placeholder card ready for live <YOUR_SOLUTION_NAME> Dataverse tables in Lab 3.2 (do not build throwaway mock equipment tables).
-4. Set `copilotManagedRuntime({ devMode: 'direct' })` in `vite.config.ts` so connector-only local dev bypasses the `localGateway` preview-database bootstrap (Lab 3.6 re-enables `localGateway` if you add Fabric/App State).
-5. Present one consolidated plan for my approval before running `ms app create`. After scaffolding, report `appId`, `environmentId`, and `repoType: "native"` from `ms.config.json`, verify `npm run build`, and start `ms app dev` (/dev) — giving me the clickable Local App Player URL (do NOT deploy to cloud yet).
+### Prompt 2 — Plan and scaffold the CMR app
+
+Uses `/create-app` to register "Technician Shift Workbench" in your Personal Developer Environment after your approval.
+
+```text
+Use the `copilot-managed-runtime` `/create-app` skill (global `ms` CLI — do NOT substitute Power Apps Code Apps / `pa`) to plan and scaffold "Technician Shift Workbench" in `workspaces/technician-shift-workbench`. Omit `--environment-id` so it uses my Personal Developer Environment. Wait for my approval before running `ms app create`, then report `appId`, `environmentId`, and `repoType` from `ms.config.json`.
+```
+
+### Prompt 3 — Build the lean workbench UI
+
+Shapes a focused starter UI ready for live Dataverse and M365 connectors in Lab 3.2.
+
+```text
+Inside `workspaces/technician-shift-workbench`, keep the Lab 3.1 UI lean and responsive (light/dark toggle, no throwaway mock equipment tables):
+- Header with Shift Status pill (Day / Swing / Night), theme toggle, and placeholder operator badge.
+- "Shift Checklist" tab with safety/equipment inspection toggles and handoff notes saved in `localStorage`.
+- "Field Equipment Snapshot" tab as a clean placeholder card ready for <YOUR_SOLUTION_NAME> tables in Lab 3.2.
+```
+
+### Prompt 4 — Configure direct dev mode and start local player
+
+Switches Vite to `direct` dev mode for connector-only apps, verifies the build, and launches the Local App Player.
+
+```text
+In `workspaces/technician-shift-workbench/vite.config.ts`, set `copilotManagedRuntime({ devMode: 'direct' })` so connector-only dev bypasses the local preview-database bootstrap. Run `npm run build` (0 errors), start `ms app dev` (`/dev`), and return my clickable Local App Player URL. Do not deploy to cloud yet.
 ```
 
 ## What to Expect & Approvals

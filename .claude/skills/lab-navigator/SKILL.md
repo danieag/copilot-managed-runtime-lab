@@ -190,10 +190,10 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
    - `<YOUR_ENV_ALIAS>` -> `envAlias`
    - `<YOUR_SOLUTION_NAME>` -> `solutionName`
    - `<YOUR_PREFIX>` -> `publisherPrefix`
-   - In **Lab 1.3**, start with Prompt 1, then use **one** follow-up in
-     Copilot Studio → Apps. Default to **2A (fictional in-app data)** unless
-     the learner chooses **2B (existing Dataverse)** or **2C (SharePoint)**.
-     Only 2B needs Dataverse settings or optional Lab 0.1. Do not infer a
+   - In **Lab 1.3**, run Prompts 1 and 2 first, then use **one** Prompt 3 path in
+     Copilot Studio → Apps. Default to **3A (fictional in-app data)** unless
+     the learner chooses **3B (existing Dataverse)** or **3C (SharePoint)**.
+     Only 3B needs Dataverse settings or optional Lab 0.1. Do not infer a
      live connection choice from saved settings. Verify only the chosen path.
 5. Execute the chapter through the **installed official product skill(s)**
    listed in the chapter.
