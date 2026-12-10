@@ -107,6 +107,56 @@
     "05-findings-and-field-notes": "Field Notes & Best Practices",
   };
 
+  const CHAPTER_NAV_TITLES = {
+    "0.1":  "Dataverse starter pack",
+    "1.1":  "Copilot Cowork",
+    "1.2":  "Copilot Code (Frontier)",
+    "1.3":  "Copilot Studio Apps",
+    "1.4":  "CMR Portal & handoff",
+    "2.1":  "Tenant & workspace setup",
+    "2.2":  "Build, connect & preview",
+    "2.3":  "Publish, share & revoke",
+    "3.1":  "Auth & local scaffold",
+    "3.2":  "Dataverse & M365 data",
+    "3.3":  "Git preview & rollback",
+    "3.4":  "Sharing & cloning apps",
+    "3.5":  "Onboard app & cleanup",
+    "3.6":  "Fabric BaaS & App State",
+    "3.7":  "Work IQ, MCS & Power BI",
+    "3.8":  "GitHub & CI/CD Actions",
+    "3.9":  "msagent CLI (Preview)",
+    "3.10": "Maker-to-Pro-Dev handoff",
+    "3.11": "App telemetry & CSP",
+    "3.12": "Shared proxy & samples",
+    "4.1":  "Day-0 roles & routing",
+    "4.2":  "5 creation surfaces",
+    "4.3":  "ACP, DLP, CSP & sharing",
+    "4.4":  "Licensing & Credits",
+    "4.5":  "All apps & quarantine",
+    "4.6":  "Monitor, alerts & Purview",
+    "5.1":  "Studio, CLI & Code sync",
+    "5.2":  "Environments, Git & ALM",
+    "5.3":  "Connectors & issues",
+    "5.4":  "Admin 90-day playbook",
+    "5.5":  "Data residency & EUDB",
+    "5.6":  "Lovable enterprise guide",
+    "5.7":  "Offboarding & OTLP",
+  };
+
+  function isOptionalChapter(ch) {
+    return /^Optional\b/i.test(stripMarkdown(ch.title || "")) || /optional/i.test(String(ch.track || ""));
+  }
+
+  function cleanChapterHeading(title) {
+    return stripMarkdown(title || "")
+      .replace(/^Optional\s*(?:\([^)]*\))?\s*:\s*/i, "")
+      .trim();
+  }
+
+  function getNavChapterTitle(ch) {
+    return CHAPTER_NAV_TITLES[ch.id] || cleanChapterHeading(ch.title);
+  }
+
   const CHAPTER_SUMMARIES = {
     "0.1": "Add four linked Contoso Dataverse tables and 30 sample rows to a non-Production environment via browser upload, Cowork, or CLI.",
     "1.1": "Create a Daily Field Standup app from plain chat using Copilot Cowork's App skill, refine it in quick turns, then publish and share.",
@@ -1111,11 +1161,30 @@
         itemsWrap.appendChild(metaRow);
       }
 
+      let insertedOptionalHeading = false;
+      let insertedGuideHeading = false;
+
       matching.forEach((ch) => {
+        const isOpt = !sec.slug.startsWith("00-") && isOptionalChapter(ch);
+        if (!q && isOpt && !insertedOptionalHeading) {
+          insertedOptionalHeading = true;
+          const sub = document.createElement("div");
+          sub.className = "nav-sublabel";
+          sub.textContent = sec.slug.startsWith("03-") ? "Optional deep dives" : "Optional";
+          itemsWrap.appendChild(sub);
+        }
+        if (!q && ch.isGuide && !insertedGuideHeading) {
+          insertedGuideHeading = true;
+          const sub = document.createElement("div");
+          sub.className = "nav-sublabel";
+          sub.textContent = "Concept guides";
+          itemsWrap.appendChild(sub);
+        }
+
         const isDone = state.completed.includes(ch.id);
         const isActive = ch.id === state.activeId;
         const row = document.createElement("div");
-        row.className = `nav-row${isActive ? " active" : ""}${isDone ? " done" : ""}`;
+        row.className = `nav-row${isActive ? " active" : ""}${isDone ? " done" : ""}${isOpt ? " optional" : ""}`;
 
         const chk = document.createElement("button");
         chk.type = "button";
@@ -1142,8 +1211,9 @@
         const link = document.createElement("button");
         link.type = "button";
         link.className = "nav-link";
+        link.title = stripMarkdown(ch.title);
         if (isActive) link.setAttribute("aria-current", "page");
-        link.innerHTML = `<span class="nav-id">${escapeHtml(ch.id)}</span><span class="nav-label">${escapeHtml(stripMarkdown(ch.title))}</span>`;
+        link.innerHTML = `<span class="nav-id">${escapeHtml(ch.id)}</span><span class="nav-label">${escapeHtml(getNavChapterTitle(ch))}</span>`;
         link.addEventListener("click", () => navigateTo(ch.id));
 
         row.appendChild(chk);
@@ -1508,7 +1578,13 @@
     const chaptersHtml = chapters
       .map((ch) => {
         const isDone = state.completed.includes(ch.id);
+        const isOpt = !sec.slug.startsWith("00-") && isOptionalChapter(ch);
         const sfKeys = CHAPTER_SURFACES[ch.id] || [];
+        const kindPill = ch.isGuide
+          ? '<span class="ch-kind-pill">Guide</span>'
+          : isOpt
+            ? '<span class="ch-kind-pill">Optional</span>'
+            : "";
         return `
           <div class="track-ch-row${isDone ? " done" : ""}">
             <button class="nav-check chapter-check" type="button" data-check-id="${escapeHtml(ch.id)}" role="checkbox" aria-checked="${isDone}" aria-label="Mark ${ch.isGuide ? "Guide" : "Lab"} ${escapeHtml(ch.id)} as ${isDone ? "incomplete" : "complete"}">${isDone ? CHECK_SVG : ""}</button>
@@ -1516,7 +1592,8 @@
               <span class="track-ch-main">
                 <span class="track-ch-heading">
                   <span class="track-ch-id">${escapeHtml(ch.id)}</span>
-                  <span class="track-ch-title">${escapeHtml(stripMarkdown(ch.title))}</span>
+                  <span class="track-ch-title">${escapeHtml(cleanChapterHeading(ch.title))}</span>
+                  ${kindPill}
                 </span>
                 <span class="track-ch-summary">${escapeHtml(getSimpleSummary(ch))}</span>
                 ${sfKeys.length ? `<span class="track-ch-surfaces">${sfKeys.map((k) => renderSurfaceButton(k, { compact: true })).join("")}</span>` : ""}
