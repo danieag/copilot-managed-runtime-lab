@@ -13,7 +13,7 @@ or both** of CMR's native persistence capabilities:
 
 ## How It Works (Step-by-Step & Skills Breakdown)
 
-1. **Fabric BaaS (`copilot-managed-runtime` `/add-backend`):** Verifies CLI/SDK `>=1.0.0`, checks `ms feature status --name fabric --json`, runs `ms app add backend --provider fabric --json` (which validates your environment's **Allow Backend as a Service (Fabric) for Copilot Managed Runtime** admin rule live!), installs Rayfin `^2.0.0` dependencies, models a `ShiftHandoffLog` entity under `rayfin/data/`, initializes through `@microsoft/cmr-apps/rayfin` (`initializeRayfin()`), and waits for `rayfin/rayfin.yml` before running `ms app dev`.
+1. **Fabric BaaS (`copilot-managed-runtime` `/add-backend`):** Verifies CLI `>=1.1.0` & SDK `>=1.0.0`, checks `ms feature status --name fabric --json`, runs `ms app add backend --provider fabric --json` (which validates your environment's **Allow Backend as a Service (Fabric) for Copilot Managed Runtime** admin rule live!), installs Rayfin `^2.0.0` dependencies, models a `ShiftHandoffLog` entity under `rayfin/data/`, initializes through `@microsoft/cmr-apps/rayfin` (`initializeRayfin()`), and waits for `rayfin/rayfin.yml` before running `ms app dev`.
 2. **Built-in App State (`copilot-managed-runtime` `/state`):** Runs the mandatory signed-in feature gate (`ms feature status --name state --json`), defines a typed `ShiftCheckItem` collection via `ms project state` CLI commands (never hand-editing schema JSON), generates the typed client (`ms project state generate-code`), enables `copilotManagedRuntime({ devMode: 'localGateway' })`, and verifies persistence across browser reloads.
 
 ## Visual Preview
@@ -32,7 +32,7 @@ Scaffold a Rayfin 2.x Fabric database backend directly inside **Technician Shift
 Inside workspaces/technician-shift-workbench, use the copilot-managed-runtime `/add-backend` skill to add an Ignite Preview Fabric Backend-as-a-Service database:
 
 1. Check prerequisites and feature gate first:
-   - Confirm `@microsoft/cmr-cli` >= 1.0.0, `@microsoft/cmr-apps` >= 1.0.0, and `ms.config.json` has `"repoType": "native"` (note: external GitHub repos currently block sharing with Fabric BaaS per GitHub Issue #45!).
+   - Confirm `@microsoft/cmr-cli` >= 1.1.0, `@microsoft/cmr-apps` >= 1.0.0, and `ms.config.json` has `"repoType": "native"` (note: external GitHub repos currently block sharing with Fabric BaaS per GitHub Issue #45!).
    - Run `ms feature status --name fabric --json` and `ms app add backend --help` to confirm the `fabric` provider is available.
 2. Ask my confirmation, then run `ms app add backend --provider fabric --json`.
    - If the environment admin rule "Allow Backend as a Service (Fabric) for Copilot Managed Runtime" is Off (exitCode: 4), STOP cleanly, report the exact message, and show me where an admin enables it in Microsoft 365 Admin Center (`Apps > Settings > Environment groups > <group> > Allow Backend as a Service (Fabric)` — plus the Power BI Pro / PPU / Fabric Free + Copilot Credits prerequisite).

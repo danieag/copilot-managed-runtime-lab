@@ -47,14 +47,12 @@ Lovable app on Copilot Managed Runtime:
 
 ## Copy Prompt
 
-> **How to run:** After publishing your app in Lovable, paste this prompt into GitHub Copilot / Claude Code to verify your published app via CLI (if installed) and generate a clean, team-ready **Lovable-on-CMR Governance & Revocation Runbook** (100% read-only — makes zero destructive changes!).
+> **Optional AI / CLI helper:** Complete the Publish, Share, and MAC inspection steps above in your browser. If you have global `ms` CLI installed, paste this optional read-only prompt to verify your published Lovable app appears in your tenant app catalog.
 
 ```text
-Run a READ-ONLY post-publish verification and governance review for my Lovable app published to Microsoft Copilot Managed Runtime (do NOT delete or revoke anything!):
-
-1. If global `ms` CLI is installed and signed in (`ms auth status`), run `ms app list --json` and check whether my newly published Lovable app ("Contoso Equipment Request Tracker") appears in my tenant app list along with its App ID, Environment ID, and play URL — and explain why `ms app clone` does NOT apply to externally built (`repoType: "none"`) Lovable apps.
-2. Summarize the 3 separate sharing boundaries I need to communicate to makers and workspace admins: (a) Lovable workspace connection sharing ("Who can use it"), (b) CMR app sharing at managedapps.cloud.microsoft, and (c) underlying Microsoft connector data permissions & runtime licensing (Power Apps Premium vs. CMR Copilot Credits spending policy).
-3. Produce a concise 6-step IT Revocation & Audit Checklist referencing the exact Entra enterprise app (`Lovable managed apps`, client ID `2679639a-43b1-48b5-add7-85cedd49f1fc`), MAC `Apps > All apps` Block/Delete controls, PPAC External Artifacts toggle, and Purview Audit (`CopilotManagedRuntime`, Record Type `519` — `UploadedCopilotManagedRuntimeAppBuild` & `DeployedCopilotManagedRuntimeApp`).
+Run a read-only CLI check for my published Lovable app (do not delete or revoke anything):
+1. Run `ms auth status` and `ms app list --json` to locate "Contoso Equipment Request Tracker" and print its App ID, Environment ID, `repoType`, and play URL.
+2. Confirm why `ms app clone` does not apply to externally built (`repoType: "none"`) Lovable apps and how source edits continue in Lovable while runtime lifecycle stays in MAC `Apps > All apps`.
 ```
 
 ## What to Expect & Approvals

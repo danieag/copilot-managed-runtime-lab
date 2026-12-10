@@ -8,17 +8,17 @@
 Exercise the rest of the **`copilot-managed-runtime`** connector & AI skill
 catalog inside **Technician Shift Workbench** — wiring **Work IQ Copilot
 Search**, calling a **Copilot Studio agent**, discovering real-world **Power BI
-ACP differences** across environments, auditing **Shared Connections
-(`allowedActions`) & CSP**, or adding **SharePoint / Excel / OneDrive / Azure
-DevOps**!
+ACP differences** across environments, or adding **SharePoint / Excel / OneDrive
+/ Azure DevOps**! *(For dedicated CSP debugging and Shared Connections
+`allowedActions` proxy labs, see **[Lab 3.11](11-optional-telemetry-app-insights-and-csp.md)**
+and **[Lab 3.12](12-optional-shared-connections-proxy-and-samples.md)**.)*
 
 ## How It Works (Step-by-Step & Skills Breakdown)
 
 1. **Work IQ Copilot Search (`/add-workiq`):** Wires `shared_a365copilotchatmcp` with the plugin's production `McpSession` wrapper for stateful JSON-RPC M365 search (emails, Teams, SharePoint manuals).
 2. **Copilot Studio Agent Invocation (`/add-mcscopilot`):** Connects `microsoftcopilotstudio` (`ExecuteCopilotAsyncV2`) so the Workbench can query any published **standard-harness** Copilot Studio agent directly — and outlines the 3 supported integration patterns for **modern / GitHub Copilot harness** agents.
 3. **Power BI ACP Live Governance Lab (`/list-connectors`):** Compares `ms connector list-actions --connector shared_powerbi` between your Personal Developer Environment (Default Environment Group ACP) and a shared environment (`<YOUR_ENV_ALIAS>`) to see firsthand how ACP blocks DAX queries (`ExecuteDatasetQuery`) in default groups while allowing Scorecards/Goals/Refresh/Export!
-4. **Shared Connections (`allowedActions`) & CSP Audit (`/add-data-source`):** Inspects how CMR's connection proxy enforces least-privilege `allowedActions` on `sharedConnectionId` references and verifies default 15-directive CSP (`connect-src 'self'`, `frame-ancestors`).
-5. **Additional M365 & DevOps Connectors (`/add-sharepoint`, `/add-excel`, `/add-onedrive`, `/add-azuredevops`):** Demonstrates adding any extra tabular or action connector via the canonical `/add-data-source` flow.
+4. **Additional M365 & DevOps Connectors (`/add-sharepoint`, `/add-excel`, `/add-onedrive`, `/add-azuredevops`):** Demonstrates adding any extra tabular or action connector via the canonical `/add-data-source` flow.
 
 ## Copy Prompt
 
@@ -62,20 +62,9 @@ Inside workspaces/technician-shift-workbench, run a 100% READ-ONLY connector act
 4. Ask me if I want to wire `/add-data-source` (`shared_powerbi`) to display a Power BI dataset refresh / scorecard panel (optional).
 ```
 
-### Option 4 — Shared Connections (`allowedActions`) & Content Security Policy (CSP) Audit
+### Option 4 — Add Any Extra Enterprise Connector (`/add-sharepoint`, `/add-excel`, `/add-onedrive`, or `/add-azuredevops`)
 
-Learn how CMR protects shared service credentials and browser network calls at runtime.
-
-```text
-Inside workspaces/technician-shift-workbench, perform a read-only security & governance review of my CMR app:
-
-1. Inspect `ms.config.json` using the `/deploy` shared-connection policy check script to verify whether any `connectionReferences` use `sharedConnectionId`, and explain with a concrete JSON snippet how `allowedActions` (table `["get"]` vs. exact case-sensitive Action IDs from `ms connector list-actions`) restricts what the platform connection proxy permits.
-2. Audit `src/` for any raw external `fetch()`, external script/font CDNs, or `<iframe>` embeds that would violate CMR's default 15-directive Content Security Policy (`connect-src 'self'`, `script-src 'self'`, `frame-ancestors 'self' https://*.powerapps.com`), and show the exact steps to diagnose a CSP error in Browser DevTools (`F12 > Console`) and request a narrow origin exception (e.g., for Application Insights telemetry via `setConfig({ logger: { logMetric } })` or SharePoint iframe embedding).
-```
-
-### Option 5 — Add Any Extra Enterprise Connector (`/add-sharepoint`, `/add-excel`, `/add-onedrive`, or `/add-azuredevops`)
-
-Test any additional M365 or DevOps connector skill your organization uses!
+Test any additional M365 or DevOps connector skill your organization uses! *(Looking for CSP debugging or Shared Connections `allowedActions` proxy? Those have dedicated labs in **[Lab 3.11](11-optional-telemetry-app-insights-and-csp.md)** and **[Lab 3.12](12-optional-shared-connections-proxy-and-samples.md)**.)*
 
 ```text
 Inside workspaces/technician-shift-workbench, ask me which ONE additional enterprise connector I want to test right now:
@@ -95,7 +84,7 @@ Wire my chosen connector using its dedicated `copilot-managed-runtime` skill, ad
 ## Verify It Worked
 
 - [ ] Every optional module you chose compiled cleanly with `npm run build` (0 TypeScript errors) and preserved all Lab 3.1–3.4 features.
-- [ ] Previewing in `ms app dev` showed live data/responses (or clean read-only ACP/CSP inspection results for Options 3 & 4).
+- [ ] Previewing in `ms app dev` showed live data/responses (or clean read-only Power BI ACP results for Option 3).
 
 ## Troubleshooting
 

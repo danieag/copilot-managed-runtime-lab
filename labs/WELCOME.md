@@ -9,7 +9,7 @@ official Microsoft Learn and Lovable documentation.
 
 1. **Pick your persona track:** Filter the sidebar by **Maker** (Cowork · Code · Copilot Studio), **Lovable** (Partner Builder), **Developer** (`ms` CLI & SDK), **Admin** (MAC · PPAC · Entra · Purview), or **Findings** (Verified Field Notes & Best-Practice Guides) — every section is modular and self-contained!
 2. **Scan the 3-minute Knowledge Guide first:** Each of the 5 core sections (Sections 1–5) opens with a plain-English **Knowledge & Architecture Guide** covering licensing, data boundaries, and platform rules.
-3. **Optional Dataverse Data Pack (Lab 0.1):** You can finish the Maker Track with fictional in-app data and skip Lab 0.1. If you want to connect Dataverse in Labs 1.3, 2.2, or 3.2 and need starter tables, open **[Lab 0.1](00-optional-dataverse-setup/01-optional-dataverse-solution-and-sample-data.md)** for setup options. Set your **Environment Alias**, **Solution Name**, and **Prefix** in the top bar to fill the Dataverse prompts.
+3. **Optional Dataverse Data Pack (Lab 0.1):** You can finish the Maker Track with fictional in-app data and skip Lab 0.1. If you want to connect Dataverse in Labs 1.3, 2.2, or 3.2 and need starter tables, open **[Lab 0.1](00-optional-dataverse-setup/01-optional-dataverse-solution-and-sample-data.md)** for setup options. Open **Settings** (top right) to set your **Environment Alias**, **Solution Name**, and **Publisher Prefix** once.
 4. **Paste, review & approve:** Browser labs give ready-to-paste prompts for Cowork, Copilot Code, Copilot Studio, and Lovable; CLI & Admin labs stay local/read-only first and require explicit confirmation before deploying, sharing, or mutating tenant settings.
 
 ## What You'll Build (Preview)

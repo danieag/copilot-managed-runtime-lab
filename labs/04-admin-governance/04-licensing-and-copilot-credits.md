@@ -46,22 +46,13 @@ unlicensed banner** — without risking runaway spend:
 
 ## Copy Prompt
 
-> **How to run:** Paste this prompt into GitHub Copilot / Claude Code to calculate realistic monthly **Copilot Credits & USD cost estimates** for your organization's CMR rollout and produce a ready-to-apply MAC Spending Policy blueprint (100% read-only!).
+> **Optional AI cost estimator:** Follow the MAC `Copilot > Cost management` steps above to configure spending policies directly. Use this optional prompt if you want an AI assistant to model monthly Copilot Credits and USD estimates for your own user counts (100% read-only).
 
 ```text
-Act as a Microsoft Copilot Managed Runtime FinOps & Licensing Architect and build a customized **Build vs. Run Spending Policy Blueprint** for my organization (100% read-only — make ZERO billing changes):
-
-1. Ask me 4 quick inputs (or use sensible Contoso defaults if I say "use defaults"):
-   - Total employees who may open shared CMR apps (default: 300)
-   - Estimated heavy daily users in operations/field teams (default: 40)
-   - Number of users who already hold Power Apps Premium licenses (default: 25)
-   - Number of active makers using Cowork, Copilot Code, Copilot Studio, and `ms` CLI
-2. Calculate estimated monthly Copilot Credits and approximate USD cost (at US$1 = 100 credits; 0.1 credits/API call) under both an optimistic (1 asset call/launch) and conservative (10 asset calls/launch) model — explicitly showing that Power Apps Premium users consume 0 CMR runtime credits (while flagging that Work IQ MCP calls are billed separately!).
-3. Output the exact MAC **Copilot > Cost management** policy table I should create:
-   - Policy 1: Broad Baseline (`All users`, service = `Copilot Managed Runtime`, 100 credits/user/month)
-   - Policy 2: Operations Cohort (security group, service = `Copilot Managed Runtime`, 1,000 credits/user/month)
-   - Policy 3: Maker Build Policy (security group, services = `Copilot Cowork` + `Copilot Code`, sized separately because building is more credit-intensive than running!)
-   - Plus a short "How to Handle `Request more` Credit Requests" internal IT policy snippet and the exact Entra role needed (`Global Admin` or `Billing Admin`, NOT `Power Platform Admin` alone).
+Estimate monthly Copilot Managed Runtime Copilot Credits and approximate USD cost (US$1 = 100 credits, 0.1 credits/API call; read-only, no billing changes):
+1. Ask me for my counts (or use Contoso defaults: 300 total employees, 40 daily ops users, 25 Power Apps Premium holders, 15 active makers).
+2. Compare optimistic (1 asset call/launch) vs. conservative (10 asset calls/launch) monthly estimates, excluding Power Apps Premium holders from CMR runtime credit burn and flagging Work IQ MCP calls as billed separately.
+3. Recommend monthly per-user credit caps for three MAC policies: Broad Baseline (All users, CMR), Operations Cohort (security group, CMR), and Maker Build Cohort (Cowork + Copilot Code).
 ```
 
 ## What to Expect & Approvals

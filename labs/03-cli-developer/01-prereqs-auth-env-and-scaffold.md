@@ -45,12 +45,12 @@ that the plugin appears under **Customize → Installed**. Do not use `npx ms`.
 
 > **How to run:** Read the **[CMR Knowledge & Architecture Guide](KNOWLEDGE.md)** first if you haven't yet, then send Prompts 1–4 one at a time to your AI agent.
 
-### Prompt 1 — Verify toolchain and tenant sign-in
+### Prompt 1 — Verify toolchain, CLI, plugin, and tenant sign-in
 
-Checks Node, Git, global `ms` CLI, active Entra tenant, and preview feature flags before creating anything.
+First complete the **Local setup** above (Node.js `24.11.0+`, Git `2.27.0+`, `npm install -g @microsoft/cmr-cli`, and the `copilot-managed-runtime` plugin). Then run this prompt to verify versions, install or update `@microsoft/cmr-cli` if missing, and check tenant sign-in.
 
 ```text
-Run a quick CMR preflight in this workspace: `node --version` (>= 24.11.0), `git --version` (>= 2.27.0), `ms --version` (>= 1.1.0, never `npx ms`), `ms auth status`, and `ms feature list`. Confirm my Entra account matches <YOUR_ENV_ALIAS>'s tenant (use `ms auth switch` if needed) and show `fabric` and `state` feature status.
+Run a quick CMR preflight in this workspace: check `node --version` (>= 24.11.0), `git --version` (>= 2.27.0), and `ms --version` (>= 1.1.0, never `npx ms`). If `ms` is missing or below 1.1.0, ask my approval to run `npm install -g @microsoft/cmr-cli@latest`. Then run `ms auth status` (or `ms auth login` if not signed in) and `ms feature list`, confirm my Entra account matches <YOUR_ENV_ALIAS>'s tenant, and show `fabric` and `state` feature status.
 ```
 
 ### Prompt 2 — Plan and scaffold the CMR app

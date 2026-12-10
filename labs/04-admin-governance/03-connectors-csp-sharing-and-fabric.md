@@ -51,21 +51,13 @@ every Copilot Managed Runtime app in your tenant:
 
 ## Copy Prompt
 
-> **How to run:** Paste this prompt into GitHub Copilot / Claude Code to verify your **live effective connector & action policies** via `ms connector` (100% read-only!) and generate a tailored CSP + ACP governance review checklist for your lab environment!
+> **Optional AI / CLI helper:** After reviewing the 5 Environment Group rules in MAC and PPAC above, run this optional read-only `ms connector` probe to verify live effective Allowed vs. Blocked actions in your CMR environment.
 
 ```text
-Run a 100% READ-ONLY live policy verification from the `ms` CLI side to cross-check what my CMR environment's ACP, DLP, CSP, and Fabric policies actually allow today (make ZERO admin changes):
-
-1. Run `ms connector list --json` (and count total Allowed vs. Blocked connectors in my Personal Developer Environment) plus `ms connector list-actions --connector <id> --json` for:
-   - `shared_sharepointonline` (check whether HTTP request actions are Blocked)
-   - `shared_commondataserviceforapps` (check whether unbound/bound actions are Blocked)
-   - `shared_excelonlinebusiness` (check whether Office Scripts "Run script" is Blocked)
-   - `shared_powerbi` (check whether `ExecuteDatasetQuery` DAX actions are Blocked)
-   - `shared_sql` (check whether SQL Server is Blocked by the default 19-connector allowlist)
-2. Compare the live CLI results against the **Default Environment Group baseline** and explain clearly:
-   - Why testing custom connector policies (like allowing SQL Server or Power BI DAX) is safer in a dedicated PPAC Environment Group rather than clicking **Edit this policy** on the Microsoft-managed Default group.
-   - The exact 4-row **Mixed ACP + Classic DLP (`ACP only`)** evaluation table (including the MAC "no connectors allowed" UI nuance when no ACP exists).
-   - How to safely allow an Application Insights endpoint in `connect-src` or a SharePoint site in `frame-ancestors` using **CSP Report-Only** mode first before enforcing.
+Run a read-only `ms connector` policy verification against my CMR Personal Developer Environment (make zero admin changes):
+1. Run `ms connector list --json` and summarize total Allowed vs. Blocked connectors.
+2. Run `ms connector list-actions --connector <id> --json` for `shared_sharepointonline`, `shared_commondataserviceforapps`, `shared_excelonlinebusiness`, `shared_powerbi`, and `shared_sql`, flagging any `behavior !== "Allow"` actions (such as HTTP requests, Excel Run script, Dataverse unbound actions, and Power BI DAX queries).
+3. Summarize the live results in one compact table comparing them against the Default Environment Group 19-connector baseline.
 ```
 
 ## What to Expect & Approvals

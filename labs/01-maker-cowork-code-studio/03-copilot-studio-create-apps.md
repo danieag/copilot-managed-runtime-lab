@@ -67,7 +67,7 @@ Add a detail drawer and form so technicians can create a fictional service reque
 
 ### Prompt 3A — Annotate and stay sample-only *(Default)*
 
-Use this to finish the lab with zero external setup. Skip Steps 3B and 3C.
+Use this to finish the lab with zero external setup. Skip Prompts 3B and 3C.
 
 ```text
 Keep this app sample-only with the bundled fictional tables and no external connections. Refine the annotated area, add a "Critical & Open Only" filter for unresolved Critical requests, keep the "Sample data" badge, and let me test in preview before publishing.

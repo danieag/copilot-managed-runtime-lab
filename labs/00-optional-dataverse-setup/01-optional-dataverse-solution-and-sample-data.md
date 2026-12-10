@@ -42,11 +42,11 @@ Open the starter solution and sample workbook in GitHub, then select **Download 
 1. **Option 1 — Manual Browser Import (`make.powerapps.com`, Zero CLIs & Zero Plugins):**
    - Download `ContosoEquipmentHub_Starter_Unmanaged.zip` above → open [`https://make.powerapps.com`](https://make.powerapps.com/) → select your non-Production Dataverse environment → **Solutions → Import solution** → upload the `.zip` → wait ~30s for the 4 Alternate Keys to become `Active`.
    - Download `ContosoEquipmentHub-SampleData.xlsx` (or the 4 CSVs) → open **Solutions → `ContosoEquipmentHub` → Tables** → import in order **1. Asset Category → 2. Site Location → 3. Equipment Asset → 4. Service Request** (using **Import → Import data from Excel** or **Text/CSV**, mapping lookups to our Alternate Keys: `Category Code`, `Site Code`, `Asset Tag`).
-   - Set the top bar of this portal to Solution = **`ContosoEquipmentHub`** and Prefix = **`dny`**.
+   - Open **Settings** (top right of this portal) and set Solution = **`ContosoEquipmentHub`** and Prefix = **`dny`**.
 2. **Option 2 — Copilot Cowork + Microsoft Dataverse Plugin** *(Preview · Zero Local CLIs or Coding Plugins!)*:
    - **One-time Admin step (MAC):** In [`https://admin.microsoft.com`](https://admin.microsoft.com/) → **Agents → Tools → Plugins → Microsoft Dataverse → Install** (`All users` or `Specific users and groups`). *(Note: You do **not** need to add Cowork as an allowed MCP client in PPAC — Cowork connects through the Power Platform Dataverse connector, which is already allowed!)*
    - **Connect inside Cowork:** In [`https://m365.cloud.microsoft`](https://m365.cloud.microsoft) → **Cowork → Plugins → Microsoft Dataverse → Connect** → paste your Dataverse **Instance url** (`https://<your-org>.crm.dynamics.com`, copied from `make.powerapps.com` → **Settings (gear) → Session details**) → sign in.
-   - **Build tables + seed sample rows via approval cards:** Cowork exposes the exact same `dv-overview`, `dv-metadata`, and `dv-data` skills + Dataverse MCP server right in chat! Paste **Option 2** below into Cowork — review and **Approve** each card to create the tables and sample rows *(remember to set the portal top-bar **Prefix** to whatever publisher prefix Cowork uses on the approval card!)*.
+   - **Build tables + seed sample rows via approval cards:** Cowork exposes the exact same `dv-overview`, `dv-metadata`, and `dv-data` skills + Dataverse MCP server right in chat! Paste **Option 2** below into Cowork — review and **Approve** each card to create the tables and sample rows *(remember to open **Settings** in the top right and set **Publisher prefix** to whatever prefix Cowork uses on the approval card!)*.
 3. **Option 3 — CLI Fast-Track (~90 sec for Developers with `pac` + `az` / `dataverse` CLI):**
    - Paste **Option 3** into GitHub Copilot or Claude Code inside your cloned repo to import `assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip`, wait for all 4 Alternate Keys to reach `Active`, and run `.\scripts\Seed-SampleData.ps1` (which idempotently upserts all 30 rows + 2 `@contoso.example` technician Contacts & N:N links!).
 
@@ -66,7 +66,7 @@ Manual Zero-CLI Dataverse Setup Checklist (make.powerapps.com):
 4. Open the sample workbook and select Download raw file: https://github.com/danieag/copilot-managed-runtime-lab/blob/main/assets/sample-data/ContosoEquipmentHub-SampleData.xlsx
 5. Inside Solutions -> ContosoEquipmentHub -> Tables, import sheets in exact order:
    (1) Asset Category -> (2) Site Location -> (3) Equipment Asset (map lookups to Category Code & Site Code) -> (4) Service Request (map lookups to Asset Tag & Site Code).
-6. Set this portal's top bar to Solution = ContosoEquipmentHub and Prefix = dny, then continue to Lab 1.3, Lab 2.2, or Lab 3.2!
+6. Open Settings (top right of this portal), set Solution = ContosoEquipmentHub and Prefix = dny, then continue to Lab 1.3, Lab 2.2, or Lab 3.2!
 ```
 
 ### Option 2 — Build & Seed via Copilot Cowork + Microsoft Dataverse Plugin *(Preview · Zero Local CLIs!)*
@@ -103,14 +103,14 @@ Target my non-Production Dataverse environment <YOUR_ENV_ALIAS> (block Productio
 
 ## What to Expect & Approvals
 
-- **Option 1 vs. Option 2 prefix note:** Option 1 (`.zip`) and Option 3 (CLI) always use publisher prefix **`dny`** (`dny_equipmentasset`, `dny_servicerequest`, `dny_sitelocation`). Option 2 (Cowork Dataverse Plugin) uses the custom publisher prefix shown in Cowork's approval card — simply type that prefix into the **Prefix** field in this portal's top bar and every prompt across Sections 1–3 updates automatically!
+- **Option 1 vs. Option 2 prefix note:** Option 1 (`.zip`) and Option 3 (CLI) always use publisher prefix **`dny`** (`dny_equipmentasset`, `dny_servicerequest`, `dny_sitelocation`). Option 2 (Cowork Dataverse Plugin) uses the custom publisher prefix shown in Cowork's approval card — open **Settings** (top right) and update **Publisher prefix** so every prompt across Sections 1–3 updates automatically!
 - **Cowork approval cards:** With Option 2, Cowork never mutates Dataverse silently — every table creation, lookup update, and sample-data insert shows an explicit **Approve / Cancel** card and runs strictly under your own Dataverse security role.
 - **Bonus with Option 2:** Right inside the same Cowork task, you can even ask Cowork to *"Build and publish a Copilot Managed Runtime app on top of these new Dataverse tables"* — testing end-to-end Dataverse + CMR creation directly in Cowork!
 
 ## Verify It Worked
 
 - [ ] Your chosen non-Production Dataverse environment contains the 4 `ContosoEquipmentHub` tables (`Asset Category`, `Site Location`, `Equipment Asset`, `Service Request`) populated with sample rows.
-- [ ] You set **Environment Alias**, **Solution Name** (`ContosoEquipmentHub`), and **Prefix** (`dny`, or the prefix Cowork created) in the top bar of this portal.
+- [ ] You set **Environment Alias**, **Solution Name** (`ContosoEquipmentHub`), and **Publisher Prefix** (`dny`, or the prefix Cowork created) in **Settings** (top right of this portal).
 - [ ] You know your Dataverse environment's **Environment ID** GUID (from `make.powerapps.com` → **Settings → Session details** or `pac env who`) for cross-environment binding in Labs 1.3, 2.2, and 3.2.
 
 ## Troubleshooting

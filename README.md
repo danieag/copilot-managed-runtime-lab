@@ -48,9 +48,8 @@ and governance runtime for internal Microsoft 365 apps and agents.
 ### Option A — Interactive Web Portal (Recommended for Browser & Admin Tracks)
 
 Open **[danieag.github.io/copilot-managed-runtime-lab](https://danieag.github.io/copilot-managed-runtime-lab/)**
-*(or open `docs/index.html` locally)*, filter by **All**, **Maker**,
-**Lovable**, **Developer**, **Admin**, or **Findings**, set your optional Dataverse top-bar
-values once, and click **Copy Prompt** on any chapter!
+*(or open `docs/index.html` locally)*, pick any track, open **Settings** (top
+right) to set optional Dataverse values once, and copy prompts one step at a time!
 
 ### Option B — Open the Repo in Your AI Agent (Recommended for CLI & Admin CLI Audits)
 

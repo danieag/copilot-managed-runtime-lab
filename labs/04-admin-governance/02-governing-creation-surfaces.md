@@ -49,21 +49,13 @@ own default state and admin location:
 
 ## Copy Prompt
 
-> **How to run:** Paste this prompt into GitHub Copilot / Claude Code to inspect your current Copilot Studio tenant settings read-only via `pac admin` and generate a complete 5-surface pilot rollout playbook (asking explicit confirmation before ever changing any tenant setting!).
+> **Optional AI / CLI helper:** Cowork, Copilot Code, and PPAC CLI/External Artifacts are inspected directly in MAC and PPAC above. Use this optional prompt in GitHub Copilot / Claude Code to inspect or scope **Copilot Studio app creation** via `pac admin` (asking confirmation before any write).
 
 ```text
-Run a safe, READ-ONLY audit of my 5 Copilot Managed Runtime app-creation surface controls in my non-Production lab tenant (do NOT modify any tenant setting unless I explicitly approve!):
-
-1. Verify `pac auth list` points to my non-Production lab tenant (block Production!). Run `pac admin list-tenant-settings` (or `pac admin update-tenant-settings --help` if read-only listing isn't exposed in this PAC version) and inspect the current values of:
-   - `powerPlatform.powerapps.enableManagedAppsMcsPreview`
-   - `powerPlatform.powerapps.enabledGroupsManagedAppsMcsPreview`
-2. Build a crisp **5-Surface Pilot Rollout Control Table** tailored for an enterprise pilot (e.g., restricting initial creation to a single Pilot Security Group `<PILOT_SG_GUID>`):
-   - **Copilot Cowork:** exact MAC path (`Copilot > Settings > View all > Build apps in Copilot` → Specific users and groups).
-   - **Copilot Code:** review `Copilot > Code > Overview`, and scope the `Copilot Code` spending policy to the pilot group. There is no separate app-creation switch.
-   - **Copilot Studio:** exact ready-to-run `pac admin update-tenant-settings` commands (both disabling globally and scoping to `<PILOT_SG_GUID>`, noting the 15-minute browser tab cache!).
-   - **CMR CLI (`ms`) & External Artifacts:** exact PPAC path (`Copilot > Settings > Copilot Managed Runtime` vs. `Manage > Environment groups > Rules`, noting environment-group rule locking).
-   - **Lovable:** Entra `Lovable managed apps` (`2679639a-43b1-48b5-add7-85cedd49f1fc`) + both PPAC toggles + Lovable workspace admin setting.
-3. Ask me whether I want to keep this read-only OR test scoping `enabledGroupsManagedAppsMcsPreview` to a lab test security group (requiring my explicit confirmation first, with the exact rollback command ready).
+Inspect my Copilot Studio CMR app-creation tenant settings read-only in my non-Production lab tenant (do not change anything unless I explicitly approve):
+1. Verify `pac auth list` points to my non-Production lab tenant (block Production).
+2. Run `pac admin list-tenant-settings` (or `pac admin update-tenant-settings --help`) to inspect `powerPlatform.powerapps.enableManagedAppsMcsPreview` and `powerPlatform.powerapps.enabledGroupsManagedAppsMcsPreview`.
+3. Show the exact `pac admin update-tenant-settings` command to scope Copilot Studio app creation to a pilot Entra Security Group `<PILOT_SG_GUID>` plus the exact rollback command, and ask whether to keep this read-only or run a reversible test.
 ```
 
 ## What to Expect & Approvals

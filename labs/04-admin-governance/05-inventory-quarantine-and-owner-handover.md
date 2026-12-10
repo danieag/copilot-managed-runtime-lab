@@ -48,14 +48,13 @@ one pane of glass — and practice two real-world operational drills safely on a
 
 ## Copy Prompt
 
-> **How to run:** Paste this prompt into GitHub Copilot / Claude Code to inspect `ms admin` CLI flags, look up your test app's App ID, and walk safely through the inventory & owner-handover commands (asking explicit confirmation before any write!).
+> **Optional AI / CLI helper:** Complete the `MAC > Apps > All apps` inspection and reversible Block/Unblock drill in the browser first. Use this optional prompt in GitHub Copilot / Claude Code to inspect your test app IDs and practice `ms admin` owner handover commands safely.
 
 ```text
-Walk me through Copilot Managed Runtime inventory inspection and owner-handover operations for a test app in my non-Production lab tenant (ALWAYS ask explicit confirmation before running any `ms admin add/remove` mutation!):
-
-1. Run `ms auth status`, `ms app list --json`, `ms admin add owner --help`, and `ms admin remove owner --help` to display my test CMR apps (with exact `appId` and `environmentId`) and verify the exact `ms admin` CLI flags in my installed CLI version.
-2. Give me a step-by-step verification checklist for **MAC > Apps > All apps** (checking the 4 detail panel tabs: `Details`, `Usage`, `Monitor`, `Data & tools`, CSV Export, and cross-referencing `PPAC > Manage > Inventory`) plus a safe, reversible **Block → Verify Blocked → Unblock** quarantine drill on ONE non-Production test app I choose.
-3. Show me the exact `ms admin add owner` and `ms admin remove owner` commands for transferring ownership of that test app to a colleague (or service principal Object ID), clearly noting last-owner protection, platform-managed Git scope, and the MAC Owner column caveat — and ask whether I want to keep this read-only or execute an owner-handover test right now!
+Inspect my non-Production CMR apps and prepare safe `ms admin` owner-handover commands (always ask explicit confirmation before running any `ms admin add/remove` write):
+1. Run `ms auth status`, `ms app list --json`, `ms admin add owner --help`, and `ms admin remove owner --help` to list my test apps with exact `appId` and `environmentId`.
+2. Show the exact `ms admin add owner` (first) and `ms admin remove owner` (second) commands for one test app I pick, noting last-owner protection, native-Git-only scope, and the MAC Owner column caveat.
+3. Ask whether to keep this read-only or execute an owner handover on my chosen test app.
 ```
 
 ## What to Expect & Approvals

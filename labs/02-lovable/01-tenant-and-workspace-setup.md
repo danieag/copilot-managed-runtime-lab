@@ -47,15 +47,12 @@ Managed Runtime:
 
 ## Copy Prompt
 
-> **How to run:** Paste this prompt into GitHub Copilot / Claude Code to run a safe, **read-only readiness & preflight audit** for Lovable on CMR (verifying your target environment GUID, tenant ID, consent URL, and connector baseline without modifying any tenant settings until you confirm!).
+> **Optional AI / CLI helper:** Complete the Entra, PPAC, and Lovable portal steps above directly in your browser. If you also have `pac` or `ms` CLI installed, paste this optional prompt to look up your non-Production tenant ID, Environment ID, consent URL, and allowed connectors (read-only).
 
 ```text
-Prepare a tailored, READ-ONLY Lovable + Copilot Managed Runtime Admin Readiness Checklist for my non-Production lab environment <YOUR_ENV_ALIAS> (make ZERO tenant mutations):
-
-1. Resolve my lab tenant ID and target environment ID for <YOUR_ENV_ALIAS> (via `pac env who --json` / `ms auth status` / `power-platform-router` if installed) — never display secrets, and block Production environments.
-2. Generate the exact ready-to-open Microsoft Entra admin consent URL for **Lovable managed apps** (`client_id=2679639a-43b1-48b5-add7-85cedd49f1fc`) using my non-Production tenant ID, and remind me to verify the app display name is "Lovable managed apps" (NOT "Lovable SSO").
-3. Run `ms connector list --only-allowed --json` (if `ms` CLI is available) so I can see which Microsoft connectors (SharePoint, Outlook, Teams, Excel, Dataverse, etc.) are already permitted in my Default Environment Group vs. excluded by default (such as Dynamics 365 Business Central or SQL Server).
-4. Print a concise 5-item verification checklist covering: (a) Entra admin consent, (b) PPAC "Allow app creation with CMR CLI", (c) PPAC "External artifacts in managed apps", (d) the 6 required network domains for embedded preview, and (e) Lovable Workspace Admin connector setting.
+Run a read-only Lovable + CMR preflight for my non-Production environment <YOUR_ENV_ALIAS> (make zero tenant changes and block Production):
+1. Resolve my Tenant ID and target Environment ID via `pac env who --json` or `ms auth status`, and build my direct Entra admin consent URL for Lovable managed apps (`client_id=2679639a-43b1-48b5-add7-85cedd49f1fc`).
+2. Run `ms connector list --only-allowed --json` (if `ms` CLI is installed) and highlight which Microsoft connectors are already allowed in my Default Environment Group vs. blocked by default (such as SQL Server or Business Central).
 ```
 
 ## What to Expect & Approvals

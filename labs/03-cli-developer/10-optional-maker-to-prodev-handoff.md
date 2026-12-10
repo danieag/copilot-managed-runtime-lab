@@ -22,9 +22,9 @@ pro-code Git & CLI**.
 
 ## Copy Prompt
 
-> **How to run:** First spend ~2 minutes creating a simple starter app in **Copilot Studio → Create apps**, **Copilot Cowork**, or **Copilot Code** using **Step 1** below. Once it exists, paste **Step 2** into your AI coding agent (GitHub Copilot Desktop App, VS Code, or CLI)!
+> **How to run:** First spend ~2 minutes creating a simple starter app in **Copilot Studio → Create apps**, **Copilot Cowork**, or **Copilot Code** using **Prompt 1** below. Once it exists, paste **Prompt 2** into your AI coding agent (GitHub Copilot Desktop App, VS Code, or CLI)!
 
-### Step 1 — Create a Quick App in Copilot Studio / Cowork / Code (Paste in Browser)
+### Prompt 1 — Create a Quick App in Copilot Studio / Cowork / Code (Paste in Browser)
 
 Open **Copilot Studio → Apps / Create apps**, **Copilot Cowork**, or **Copilot Code** (signed into the same tenant as `ms auth status`), and paste this short prompt:
 
@@ -32,9 +32,9 @@ Open **Copilot Studio → Apps / Create apps**, **Copilot Cowork**, or **Copilot
 Create a simple, clean 1-screen React web app called "Contoso Quick Shift Checklist" with a short interactive list of 5 sample field-technician shift handoff tasks (title, area, checkbox to mark complete, and a live "X of 5 complete" progress counter). Keep it self-contained with local sample data — no external database or connectors needed.
 ```
 
-*(Working in pairs? Have Maker A create the app and share **Edit** access with Developer B so Developer B takes over in Step 2!)*
+*(Working in pairs? Have Maker A create the app and share **Edit** access with Developer B so Developer B takes over in Prompt 2!)*
 
-### Step 2 — Discover, Clone, Polish & Redeploy via `ms` CLI (Paste in Your AI Coding Agent)
+### Prompt 2 — Discover, Clone, Polish & Redeploy via `ms` CLI (Paste in Your AI Coding Agent)
 
 ```text
 Walk me through the Maker-to-Pro-Dev handoff workflow in Copilot Managed Runtime — taking over the app I just created in Copilot Studio / Cowork / Code (no Dataverse or connectors needed for this exercise!):

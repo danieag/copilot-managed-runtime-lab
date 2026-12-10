@@ -57,21 +57,12 @@ Managed Runtime across your tenant:
 
 ## Copy Prompt
 
-> **How to run:** Paste this prompt into GitHub Copilot / Claude Code to generate ready-to-paste **Microsoft Purview Audit search strings**, a **SIEM / SOC Incident Investigation Playbook**, and a recommended **MAC Monitor Alert Rule Starter Pack** (100% read-only!).
+> **Optional AI / SOC helper:** Follow the MAC Monitor and Purview Audit (`519`) steps above directly in your browser (using the copyable Purview operation filters). Use this optional prompt if you want an AI assistant to draft a tailored SIEM / SOC incident playbook for your team (100% read-only).
 
 ```text
-Prepare a ready-to-use **Copilot Managed Runtime Monitoring, Alerting & Purview Audit Playbook** tailored to my lab tenant (100% read-only — make ZERO cloud changes):
-
-1. Build a **Recommended Starter Alert Pack** for MAC **Apps > Monitor** (staying well within the 50 daily / 10 hourly tenant caps) covering:
-   - Production availability (`App open success rate < 95%`, 1-hour Low-Latency vs. 24-hour standard),
-   - Performance degradation (`Time to interactive > 5s` P75 / `Data request latency`),
-   - Unexpected usage spike (`App session count`),
-   including email allowlisting (`microsoft-noreply@microsoft.com` and `azure-noreply@microsoft.com`) and how MAC Monitor complements developer-side Application Insights (Lab 3.11).
-2. Give me **3 copy-paste Microsoft Purview Audit (`CopilotManagedRuntime`, Record Type `519`) operation filter strings** ready to paste into Purview > Solutions > Audit > Activities - operations names:
-   - **Lifecycle & Deployments:** `CreatedCopilotManagedRuntimeApp,StartedCopilotManagedRuntimeAppBuild,UploadedCopilotManagedRuntimeAppBuild,DeployedCopilotManagedRuntimeApp,DeletedCopilotManagedRuntimeApp`
-   - **Access, Sharing & Quarantine Security Audit:** `EditedCopilotManagedRuntimeAppPermission,CreatedCopilotManagedRuntimeAppShareLink,DeletedCopilotManagedRuntimeAppShareLink,AdminSetQuarantineStateCopilotManagedRuntimeApp`
-   - **Usage Investigation:** `LaunchedCopilotManagedRuntimeApp,DownloadedCopilotManagedRuntimeAppContent`
-3. List the key JSON correlation fields (`resource.app.id`, `resource.environment.id`, `build.id`, `stage.name`, `permission.change_type`, `permission.role`, `share_link.id`, `quarantine.state`, `telemetry_correlation.id`) and remind my SOC team why raw `git push` events aren't in Purview (and when to pair with GHEC audit logs).
+Draft a concise 1-page SOC & Ops incident-response playbook for Microsoft Copilot Managed Runtime in my organization (read-only, zero cloud changes):
+1. Recommend 3 starter MAC `Apps > Monitor` alert rules staying well under the 50 (24h) + 10 (1h Low-Latency) tenant caps, including sender allowlisting (`microsoft-noreply@microsoft.com`, `azure-noreply@microsoft.com`) and Power Automate V2 trigger limits (24h alerts only).
+2. Map a 4-step Purview Audit (`CopilotManagedRuntime`, Record Type `519`) investigation workflow using `resource.app.id`, `enduser.principal_name`, `quarantine.state`, `permission.role`, `build.id`, and `telemetry_correlation.id`, and explain when to pair Purview with GHEC audit logs for raw `git push` tracking.
 ```
 
 ## What to Expect & Approvals

@@ -36,17 +36,12 @@ without changing a single production setting:
 
 ## Copy Prompt
 
-> **How to run:** Paste this prompt into GitHub Copilot / Claude Code to run a 100% **read-only** Day-0 governance & role readiness audit across your lab tenant (zero tenant mutations!).
+> **Optional AI / CLI helper:** This lab is primarily a MAC and PPAC portal walkthrough. If you have `pac` or `ms` CLI installed, use this optional read-only prompt to inventory personal vs. shared environments in your lab tenant.
 
 ```text
-Help me run a 100% READ-ONLY Day-0 Copilot Managed Runtime Governance & Environment Routing Audit for my lab tenant (do NOT modify any tenant settings or environment groups):
-
-1. Check my current signed-in CLI context (`pac auth list` and `ms auth status`, if installed) to confirm I am targeting a non-Production lab tenant.
-2. Run read-only `pac env list` (if available) to identify any personal developer environments vs. shared Managed Environments in my lab tenant, noting which ones contain Dataverse vs. Dataverse-free CMR personal environments.
-3. Produce a clean, printable **Day-0 Admin Audit Worksheet** with exact click-paths and verification checkboxes for me to validate in MAC and PPAC:
-   - **Role separation check:** Manage (`Power Platform Admin` / `Global Admin` / `Dynamics 365 Admin` PPAC-only) vs. Read-Only (`AI Reader` / `Global Reader` / `AI Admin`) vs. Billing (`Billing Admin` for MAC `Copilot > Cost management`) vs. Purview (`Audit Logs` / `View-Only Audit Logs`).
-   - **MAC `Apps > Overview` & `Apps > Settings > Environment groups`:** confirm whether Default Governance is already initialized and review the 5 default rules.
-   - **PPAC `Tenant settings > Environment routing` vs. `Manage > Environment groups`:** verify whether an `Everyone` catch-all rule exists (last in priority) or security-group-only routing applies, and list any non-routed PPAC groups that don't appear in MAC.
+Run a read-only CLI environment check for my non-Production lab tenant (make zero tenant changes):
+1. Check `pac auth list` and `ms auth status` to confirm both point to my non-Production lab tenant.
+2. Run `pac env list` and group environments into: (a) Dataverse-free CMR personal developer environments, (b) personal environments with Dataverse, and (c) shared Managed Environments. Flag any environments likely sitting outside routed Environment Groups.
 ```
 
 ## What to Expect & Approvals

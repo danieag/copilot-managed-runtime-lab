@@ -22,6 +22,563 @@
     '<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="8" x2="20" y2="8"/><polyline points="14 3 20 8 14 13"/></svg>';
   const ARROW_LEFT_SVG =
     '<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="8" x2="4" y2="8"/><polyline points="10 3 4 8 10 13"/></svg>';
+  const IMAGE_SVG =
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><circle cx="5.5" cy="6.2" r="1"/><path d="M14 10.5l-3.2-3.2L4.5 13"/></svg>';
+
+  const PORTAL_GUIDES = {
+    "1.4": {
+      mode: "before-prompts",
+      title: "First: Verify in the CMR Portal",
+      subtitle: "Browser check before optional CLI steps",
+      steps: [
+        {
+          title: "Confirm all maker apps appear in one portal",
+          surface: "portal",
+          path: "managedapps.cloud.microsoft",
+          bullets: [
+            "Open **managedapps.cloud.microsoft** signed into your lab tenant.",
+            "Confirm your published apps from **Cowork (1.1)**, **Copilot Code (1.2)**, and **Copilot Studio (1.3)** appear side by side.",
+            "Open an app's **Share** menu to see Play vs. Edit access (granting **Edit** lets a developer run `ms app clone` below).",
+          ],
+          media: [
+            {
+              label: "Show screenshot: Unified CMR Portal (managedapps.cloud.microsoft)",
+              images: [{ src: "images/sec01-managedapps-portal.png", alt: "Unified CMR Portal showing published apps across creation surfaces" }],
+            },
+          ],
+        },
+      ],
+    },
+    "3.1": {
+      mode: "before-prompts",
+      title: "Before Prompt 1: Local developer setup",
+      subtitle: "Required once on your machine",
+      steps: [
+        {
+          title: "Install Node.js 24.11.0+, Git 2.27.0+ (GCM), and global ms CLI",
+          surface: "cli",
+          path: "Terminal (one-time)",
+          bullets: [
+            "**Guided Windows setup:** Run [Power Platform CMR Setup](https://github.com/danieag/power-platform-cmr-setup) and pick **Copilot Managed Runtime (Managed Apps)** to check and install everything with your approval.",
+            "**Manual setup:** Install **Node.js 24.11.0+** (with npm) and **Git 2.27.0+** (with Git Credential Manager), then install `@microsoft/cmr-cli` globally (never use `npx ms`).",
+          ],
+          links: [
+            { label: "Open Power Platform CMR Setup", url: "https://github.com/danieag/power-platform-cmr-setup" },
+          ],
+          snippets: [
+            { label: "Install CMR CLI globally", text: "npm install -g @microsoft/cmr-cli" },
+          ],
+        },
+        {
+          title: "Install the Managed Apps plugin (copilot-managed-runtime)",
+          surface: "cli",
+          path: "GitHub Copilot App / VS Code",
+          bullets: [
+            "Click **Add CMR marketplace** below and confirm **Add**, then click **Install plugin** and confirm **Install**.",
+            "If the deep links don't open the desktop app, go to **Customize > Browse**, add `microsoft/Copilot-Managed-Runtime`, and install `copilot-managed-runtime`.",
+            "Verify `ms --version` is **1.1.0+** and the plugin appears under **Customize > Installed** before running Prompt 1.",
+          ],
+          links: [
+            {
+              label: "1. Add CMR marketplace",
+              url: "https://github.com/copilot/app/launch?open=ghapp%3A%2F%2Fplugins%2Fmarketplace%2Fadd%3Fsource%3Dmicrosoft%252FCopilot-Managed-Runtime",
+            },
+            {
+              label: "2. Install copilot-managed-runtime plugin",
+              url: "https://github.com/copilot/app/launch?open=ghapp%3A%2F%2Fplugins%2Finstall%3Fsource%3Dcopilot-managed-runtime%2540Copilot-Managed-Runtime",
+            },
+          ],
+        },
+      ],
+    },
+    "2.1": {
+      mode: "portal-only",
+      title: "Step-by-step admin setup guide",
+      subtitle: "Entra, PPAC, network, and Lovable workspace",
+      promptLabel: "Optional AI / CLI readiness check prompt",
+      steps: [
+        {
+          title: "Grant tenant-wide admin consent for Lovable managed apps",
+          surface: "entra",
+          path: "Entra > Enterprise applications > New application",
+          bullets: [
+            "Search for **Lovable managed apps** (do **not** pick `Lovable SSO`), or open the direct admin consent URL below after replacing `{tenant-id}`.",
+            "Tick **Consent on behalf of your organization** and select **Accept**, then verify under **Enterprise apps > Lovable managed apps > Permissions**.",
+          ],
+          snippets: [
+            {
+              label: "Direct Entra admin consent URL (replace {tenant-id})",
+              text: "https://login.microsoftonline.com/{tenant-id}/adminconsent?client_id=2679639a-43b1-48b5-add7-85cedd49f1fc",
+            },
+          ],
+        },
+        {
+          title: "Enable both required PPAC toggles on your target environment or group",
+          surface: "ppac",
+          path: "PPAC > Copilot > Settings > Managed apps",
+          bullets: [
+            "Turn on **Allow app creation with the CMR CLI** for your Default Environment Group or designated team environment.",
+            "Turn on **External artifacts in managed apps** on the **same** environment or group (publishing at group level locks all member environments).",
+          ],
+          media: [
+            {
+              label: "Show screenshot: PPAC External artifacts & CLI app creation",
+              images: [{ src: "images/sec04-ppac-managed-apps.png", alt: "PPAC Copilot Managed Runtime settings: External artifacts and CLI app creation" }],
+            },
+          ],
+        },
+        {
+          title: "Validate corporate firewall / proxy allowlists for embedded preview",
+          surface: "lovable",
+          path: "Network / Proxy",
+          bullets: [
+            "Allow `lovable.dev`, `login.microsoftonline.com`, `*.powerapps.com`, `*.managedapps.cloud.microsoft`, `*.lovable.app`, and `*.lovableproject.com`.",
+            "Ensure TLS inspection or browser policies do not block Lovable's embedded CMR preview iframe.",
+          ],
+        },
+        {
+          title: "Enable the CMR connector inside your Lovable Business/Enterprise workspace",
+          surface: "lovable",
+          path: "Lovable > Connectors > Admin settings",
+          bullets: [
+            "Open **App + chat connectors**, locate **Microsoft Copilot Managed Runtime**, and set **Who can create connections and clients** to **Admins** or **Editors & admins**.",
+          ],
+        },
+      ],
+    },
+    "2.3": {
+      mode: "portal-only",
+      title: "Step-by-step publish, govern & revoke guide",
+      subtitle: "Lovable, CMR Portal, MAC, and Entra",
+      promptLabel: "Optional CLI verification prompt",
+      steps: [
+        {
+          title: "Publish from Lovable into Copilot Managed Runtime",
+          surface: "lovable",
+          path: "Lovable > Publish > Microsoft CMR",
+          bullets: [
+            "Open Lovable's **Publish** dialog, select **Microsoft Copilot Managed Runtime**, confirm your Microsoft account and target Environment ID, and click **Publish**.",
+            "Click **View app** once finished to verify Entra sign-in and live Microsoft data.",
+          ],
+        },
+        {
+          title: "Share from the CMR Portal (3 separate boundaries)",
+          surface: "portal",
+          path: "managedapps.cloud.microsoft",
+          bullets: [
+            "Open **managedapps.cloud.microsoft**, find your newly published app, and share it with colleagues or a security group.",
+            "Keep three boundaries distinct: **Lovable connection sharing** (who can edit/publish), **CMR app sharing** (who can open), and **Microsoft data permissions** (SharePoint/Dataverse per user).",
+          ],
+        },
+        {
+          title: "Verify unified oversight in M365 Admin Center",
+          surface: "mac",
+          path: "MAC > Apps > All apps",
+          bullets: [
+            "Within ~15 minutes, locate your Lovable app in **MAC > Apps > All apps** alongside Cowork, Code, Studio, and CLI apps.",
+            "Open its 4-tab detail panel (**Details**, **Usage**, **Monitor**, **Data & tools**) to confirm identical governance, Block, and Delete controls.",
+          ],
+          media: [
+            {
+              label: "Show screenshot: MAC Apps > All apps detail panel",
+              images: [{ src: "images/sec04-mac-app-detail-panel.png", alt: "MAC Apps > All apps centralized inventory and detail panel" }],
+            },
+          ],
+        },
+        {
+          title: "Review the 6-step Revoke Lovable Access runbook (read-only)",
+          surface: "entra",
+          path: "Entra + MAC + PPAC + Purview",
+          bullets: [
+            "Remember: deleting a Lovable project or revoking Entra consent stops **future** publishing only — it does **not** delete already-deployed CMR apps.",
+            "Full revocation order: (1) Revoke `Lovable managed apps` in **Entra**, (2) remove connections in **Lovable**, (3) **Block/Delete** live apps in **MAC All apps**, (4) clean up environments/connections in **PPAC**, (5) turn off **External artifacts** if unused, (6) audit Record Type **519** in **Purview**.",
+          ],
+        },
+      ],
+    },
+    "4.1": {
+      mode: "portal-only",
+      title: "Step-by-step Day-0 governance audit",
+      subtitle: "Read-only walkthrough in Entra, MAC, and PPAC",
+      promptLabel: "Optional CLI environment check prompt",
+      steps: [
+        {
+          title: "Verify admin role separation (Manage vs. Read-Only vs. Billing vs. Purview)",
+          surface: "entra",
+          path: "Entra > Roles & administrators",
+          bullets: [
+            "**Manage CMR:** Power Platform Admin, Global Admin, or Dynamics 365 Admin *(PPAC-only)*.",
+            "**Read-Only:** AI Reader, Global Reader, or AI Administrator *(can also edit existing spending policies)*.",
+            "**Cost management & Purview:** Confirm who holds **Billing Administrator** (needed for MAC `Copilot > Cost management`) and Purview **Audit Logs** (separate from Power Platform Admin!).",
+          ],
+        },
+        {
+          title: "Inspect Day-0 Default Governance in M365 Admin Center",
+          surface: "mac",
+          path: "MAC > Apps > Overview & Environment groups",
+          bullets: [
+            "Open **Apps > Overview** (if governance isn't initialized yet, click **Set up governance** to provision the Default Environment Group before the first app).",
+            "Open **Apps > Settings > Environment groups > Default environment group** and inspect all 5 rule categories: Routing, Connectors & MCPs, Sharing, CSP, and Fabric BaaS.",
+          ],
+          media: [
+            {
+              label: "Show screenshots: MAC Apps Overview & Default Environment Group (2)",
+              images: [
+                { src: "images/sec04-mac-apps-overview.png", alt: "MAC Apps Overview showing governance status and KPIs" },
+                { src: "images/sec04-mac-env-groups.png", alt: "MAC Default Environment Group showing all 5 Day-0 CMR governance rules" },
+              ],
+            },
+          ],
+        },
+        {
+          title: "Cross-check Environment Routing and non-routed groups in PPAC",
+          surface: "ppac",
+          path: "PPAC > Tenant settings > Environment routing",
+          bullets: [
+            "Confirm **Copilot Managed Runtime** routing is active and check whether an **Everyone** catch-all rule exists at the lowest priority (security-group-only routing blocks unlisted makers!).",
+            "Compare **PPAC > Manage > Environment groups** against MAC to spot non-routed team groups (MAC only displays routed groups).",
+          ],
+          media: [
+            {
+              label: "Show screenshot: PPAC Environment Groups & Routing",
+              images: [{ src: "images/sec04-ppac-env-groups.png", alt: "PPAC Environment Groups showing default routed vs. non-routed team groups" }],
+            },
+          ],
+        },
+      ],
+    },
+    "4.2": {
+      mode: "portal-only",
+      title: "Step-by-step audit of all 5 creation controls",
+      subtitle: "Each creation surface has its own switch and admin location",
+      promptLabel: "Optional pac admin CLI prompt (Copilot Studio)",
+      steps: [
+        {
+          title: "1. Copilot Cowork (On by default — MAC toggle)",
+          surface: "mac",
+          path: "MAC > Copilot > Settings > View all > Build apps in Copilot",
+          bullets: [
+            "Inspect **All users**, **No users**, or **Specific users and groups** — this switch controls **Cowork only**.",
+            "Optional Dataverse plugin for Cowork (Lab 0.1): **MAC > Agents > Tools > Plugins > Microsoft Dataverse > Install**.",
+          ],
+          media: [
+            {
+              label: "Show screenshot: MAC Build apps in Copilot (Cowork)",
+              images: [{ src: "images/sec04-mac-cowork-build-apps.png", alt: "MAC Build apps in Copilot setting for Cowork" }],
+            },
+          ],
+        },
+        {
+          title: "2. Copilot Code (Access + Spending Policy — no separate app toggle)",
+          surface: "mac",
+          path: "MAC > Copilot > Code > Overview",
+          bullets: [
+            "Inspect **Access** and **Manage spending policies** — if users have Copilot Code access and a **Copilot Code** spending policy, they can build apps there.",
+            "**Code readiness** switches (such as local sessions) govern Code features, not app creation.",
+          ],
+          media: [
+            {
+              label: "Show screenshot: MAC Copilot Code Overview & Readiness",
+              images: [{ src: "images/sec04-mac-copilot-code-readiness.png", alt: "MAC Copilot Code Overview showing spending policies and readiness settings" }],
+            },
+          ],
+        },
+        {
+          title: "3. Microsoft Copilot Studio (On by default — pac admin CLI)",
+          surface: "cli",
+          path: "pac admin tenant settings",
+          bullets: [
+            "Controlled via Power Platform tenant settings (not the PPAC CLI toggle). Open Copilot Studio browser tabs cache changes for up to **15 minutes**.",
+          ],
+          snippets: [
+            { label: "Inspect tenant settings (read-only)", text: "pac admin list-tenant-settings" },
+            { label: "Scope Studio Apps to one Entra Security Group", text: "pac admin update-tenant-settings --name powerPlatform.powerapps.enabledGroupsManagedAppsMcsPreview --value \"<PILOT_SG_GUID>\"" },
+          ],
+        },
+        {
+          title: "4. CMR CLI (ms) & External Artifacts (PPAC per env or group)",
+          surface: "ppac",
+          path: "PPAC > Copilot > Settings > Copilot Managed Runtime",
+          bullets: [
+            "Check **Allow app creation with the CMR CLI** (**Microsoft default** lets env admins create apps; **On for everyone** allows non-admin makers; **Off** blocks everyone).",
+            "Check **External artifacts in Copilot Managed Runtime** separately (Off by default; required for Lovable and `--repo none` CI/CD). Group-level rules lock member environments.",
+          ],
+          media: [
+            {
+              label: "Show screenshots: PPAC CMR settings & CLI creation panel (2)",
+              images: [
+                { src: "images/sec04-ppac-managed-apps.png", alt: "PPAC Copilot Managed Runtime settings: External artifacts and CLI app creation" },
+                { src: "images/sec04-ppac-cli-app-creation.png", alt: "PPAC CLI app-creation options: Microsoft default, On for everyone, and Off" },
+              ],
+            },
+          ],
+        },
+        {
+          title: "5. Lovable (Opt-in — Entra + both PPAC toggles)",
+          surface: "entra",
+          path: "Entra > Lovable managed apps + PPAC",
+          bullets: [
+            "Requires tenant consent for `Lovable managed apps` (`2679639a-43b1-48b5-add7-85cedd49f1fc`) plus **both** PPAC toggles above (full walkthrough in [Lab 2.1](?lab=2.1)).",
+          ],
+        },
+      ],
+    },
+    "4.3": {
+      mode: "portal-only",
+      title: "Step-by-step runtime security & policy walkthrough",
+      subtitle: "Inspect the 5 Environment Group guardrails in MAC and PPAC",
+      promptLabel: "Optional live ms connector CLI verification prompt",
+      steps: [
+        {
+          title: "Inspect Connectors, Action-Level Controls & MCP Servers (ACP vs. DLP)",
+          surface: "mac",
+          path: "MAC > Apps > Settings > Environment groups > Default",
+          bullets: [
+            "Review the **19 Microsoft-curated Entra connectors**, **12 first-party MCP servers**, and blocked escape-hatch actions (HTTP request, Excel Run script, Dataverse unbound actions, Power BI DAX).",
+            "**Caution:** Avoid clicking **Edit this policy** on the Default group unless needed — it permanently stops Microsoft's automatic curated updates. Test custom allowlists in a dedicated PPAC Environment Group instead.",
+            "In **PPAC > Manage > Environment groups**, check whether `Advanced connector policies only` is on — if a group has no ACP, classic DLP governs it even if MAC displays 'no connectors allowed'.",
+          ],
+          media: [
+            {
+              label: "Show screenshots: Environment Group, Allowed Connectors, Catalog & Dataverse Actions (4)",
+              images: [
+                { src: "images/sec04-mac-env-groups.png", alt: "MAC Default Environment Group showing all 5 governance rules" },
+                { src: "images/sec04-mac-acp-connectors.png", alt: "MAC Control Data Sources showing Allowed vs. Blocked connectors" },
+                { src: "images/sec04-mac-connector-catalog.png", alt: "MAC Connector Catalog browsing 1,500+ tenant connectors" },
+                { src: "images/sec04-mac-acp-dataverse-actions.png", alt: "MAC Action-level Dataverse connector controls (Delete a Row toggled off)" },
+              ],
+            },
+          ],
+        },
+        {
+          title: "Review Content Security Policy (15 default directives & Report-Only rollout)",
+          surface: "mac",
+          path: "MAC > Environment group > Content security policy",
+          bullets: [
+            "Custom origins **merge with** defaults (e.g., `connect-src` for Application Insights, `frame-ancestors` for SharePoint), except directives defaulting to `'none'` (like `worker-src`), where custom values replace `'none'`.",
+            "Always roll out in 3 stages: **Enforce in Dev/Test -> Report-Only + violation reporting in Prod -> Enforce in Prod**.",
+          ],
+          media: [
+            {
+              label: "Show screenshots: Microsoft-managed CSP banner & all 15 directives (2)",
+              images: [
+                { src: "images/sec04-mac-csp-managed-banner.png", alt: "MAC Content Security Policy Microsoft-managed banner and Edit trade-off warning" },
+                { src: "images/sec04-mac-csp-15-directives.png", alt: "MAC Content Security Policy all 15 directives expanded and blocked-content report toggle" },
+              ],
+            },
+          ],
+        },
+        {
+          title: "Review App Sharing rules & Environment Entra Security Groups",
+          surface: "mac",
+          path: "MAC > Manage app sharing + PPAC > Environments",
+          bullets: [
+            "Inspect **Allow organization-wide sharing** (On by default) and **Allow sharing with guest users** (Off by default; B2B guest launch fix ETA December 2026).",
+            "In **PPAC > Manage > Environments > Edit > Security group**, remember environment security groups are a hard boundary independent from app sharing.",
+          ],
+          media: [
+            {
+              label: "Show screenshot: MAC Manage app sharing toggles",
+              images: [{ src: "images/sec04-mac-sharing-rule.png", alt: "MAC Manage App Sharing toggles for organization-wide and guest sharing" }],
+            },
+          ],
+        },
+        {
+          title: "Inspect Backend as a Service (Fabric) rule",
+          surface: "mac",
+          path: "MAC > Environment group > Backend as a Service (Fabric)",
+          bullets: [
+            "Off by default. Enabling lets apps add Rayfin Fabric DBs (Lab 3.6) where sharing the app automatically shares database access (requires Power BI Pro / PPU / Fabric Free + Copilot Credits).",
+          ],
+          media: [
+            {
+              label: "Show screenshot: MAC Allow Backend as a Service (Fabric) rule",
+              images: [{ src: "images/sec04-mac-fabric-baas-rule.png", alt: "MAC Allow Backend as a Service (Fabric) for Copilot Managed Runtime rule" }],
+            },
+          ],
+        },
+      ],
+    },
+    "4.4": {
+      mode: "portal-only",
+      title: "Step-by-step MAC Cost Management guide",
+      subtitle: "Configure Build vs. Run Copilot Credits policies in MAC",
+      promptLabel: "Optional AI monthly cost-estimator prompt",
+      steps: [
+        {
+          title: "Separate Build billing from Run billing (Power Apps Premium runs first)",
+          surface: "mac",
+          path: "Licensing mental model",
+          bullets: [
+            "**Building:** Cowork & Copilot Code use M365 Copilot + MAC spending policies; Copilot Studio uses environment capacity (PPAC or MAC); **`ms` CLI is free** to build and deploy.",
+            "**Running ANY CMR app (including `ms app dev`):** **Power Apps Premium** is consumed first (0 CMR credits); otherwise a MAC **Copilot Managed Runtime** spending policy bills `0.1` credits per API call (`100 credits = ~US$1`). M365/D365 seeded rights and M365 Copilot alone do **not** cover CMR runtime.",
+          ],
+        },
+        {
+          title: "Open MAC Cost Management and check billing draw-down order",
+          surface: "mac",
+          path: "MAC > Copilot > Cost management",
+          bullets: [
+            "Requires **Global Admin** or **Billing Admin** (Power Platform Admin alone cannot open Cost management; AI Reader/Global Reader can view reports).",
+            "Verify draw-down order: **Prepaid Capacity Packs -> Pre-Purchase Plan (P3) -> Azure Pay-As-You-Go** fallback so users aren't abruptly blocked when prepaid credits deplete.",
+            "Also check **PPAC > Manage capacity** to see whether Copilot Studio environments are billed in PPAC or migrated to MAC.",
+          ],
+          media: [
+            {
+              label: "Show screenshot: MAC Copilot > Cost management overview",
+              images: [{ src: "images/sec04-mac-cost-management.png", alt: "MAC Copilot Cost Management overview showing credits, spending policies, and credit requests" }],
+            },
+          ],
+        },
+        {
+          title: "Create Broad Baseline (100 credits) + Cohort (1,000 credits) spending policies",
+          surface: "mac",
+          path: "MAC > Cost management > + Add spending policy",
+          bullets: [
+            "**Policy 1 (Broad Baseline):** Scope **All users** *(do NOT exclude Power Apps Premium users — their license is used first automatically)*, service **`Copilot Managed Runtime`**, limit **`100` credits/user/month** (~US$1 / ~1,000 API calls), plus budget alerts. Spending policies are ceilings ($0 reserved upfront).",
+            "**Policy 2 (Operations Cohort):** Scope a security group of heavy daily users, service **`Copilot Managed Runtime`**, limit **`1,000` credits/user/month** (~US$10).",
+            "**Policy 3 (Maker Build Cohort):** Create a separate security-group policy selecting **`Copilot Cowork`** and **`Copilot Code`** so building doesn't exhaust runtime caps.",
+          ],
+          media: [
+            {
+              label: "Show screenshot: Selecting Copilot Managed Runtime in a MAC Spending Policy",
+              images: [{ src: "images/sec04-mac-spending-policy-cmr.png", alt: "MAC Spending Policy selecting Copilot Managed Runtime alongside Work IQ API and Copilot Cowork" }],
+            },
+          ],
+        },
+        {
+          title: "Review overlapping policy tie-breakers & Request more approvals",
+          surface: "mac",
+          path: "MAC > Cost management > Credit requests",
+          bullets: [
+            "Only **one** policy applies per user per service: **highest monthly user limit wins** -> highest policy total -> most recently created.",
+            "Reaching a cap does not fall back to another policy — users click **Request more** in-app and admins approve in MAC Cost management (caps reset on the 1st of each month).",
+          ],
+        },
+      ],
+    },
+    "4.5": {
+      mode: "portal-only",
+      title: "Step-by-step MAC All Apps, Quarantine & Handover guide",
+      subtitle: "Operate your app estate in MAC, PPAC, and ms admin CLI",
+      promptLabel: "Optional CLI app lookup & ms admin prompt",
+      steps: [
+        {
+          title: "Inspect your app inventory and 4-tab App Detail Panel in MAC",
+          surface: "mac",
+          path: "MAC > Apps > All apps > Copilot Managed Runtime",
+          bullets: [
+            "Review **Total apps** and **Blocked apps**, stack filters (**Owner**, **Status**, **Location**, **Environment group**), open **Choose columns** (add **App ID** & **Owner ID**), and test **Export** to CSV. *(Syncs within ~15 minutes.)*",
+            "Click a non-Production test app to inspect all 4 tabs: **Details**, **Usage**, **Monitor**, and **Data & tools** (connectors & dependencies).",
+            "Cross-check **PPAC > Manage > Inventory** (Item type = `Copilot Managed Runtime`) when mapping an App ID to its exact Power Platform Environment.",
+          ],
+          media: [
+            {
+              label: "Show screenshots: App Detail Panel (Details IDs & Connectors tabs) (2)",
+              images: [
+                { src: "images/sec04-mac-app-detail-ids.png", alt: "MAC App Detail Panel Details tab with Owner ID, App ID, Location, and Block/Delete controls" },
+                { src: "images/sec04-mac-app-detail-connectors.png", alt: "MAC App Detail Panel Connectors tab inspecting all 4 connectors used by Technician Shift Workbench" },
+              ],
+            },
+          ],
+        },
+        {
+          title: "Practice a safe reversible Quarantine drill (Block -> Verify -> Unblock)",
+          surface: "mac",
+          path: "MAC > Apps > All apps > ... > Block / Unblock",
+          bullets: [
+            "On a **non-Production test app**, open the `...` menu and click **Block** (never click Delete during an investigation — Block preserves the app and data).",
+            "Open the test app's live URL in another tab to confirm end-user launch is stopped immediately.",
+            "Return to **All apps** and click **Unblock** to restore normal access *(this logs an `AdminSetQuarantineStateCopilotManagedRuntimeApp` event in Purview Audit for Lab 4.6)*.",
+          ],
+          media: [
+            {
+              label: "Show screenshot: MAC Apps > All apps Block & Delete menu",
+              images: [{ src: "images/sec04-mac-all-apps-block-menu.png", alt: "MAC Apps All Apps instant reversible Block and Delete context menu" }],
+            },
+          ],
+        },
+        {
+          title: "Transfer native-Git repository ownership for departing makers",
+          surface: "cli",
+          path: "ms admin CLI (Add new owner FIRST)",
+          bullets: [
+            "Always **add** the new owner before removing the departing owner (last-owner protection blocks removing the final owner). For Service Principals, pass **Object ID**, not Client ID.",
+            "*Known UI nuance:* MAC's **Owner** column may still show the original creator even after operational and Git ownership transfers.",
+          ],
+          snippets: [
+            { label: "1. Add new owner", text: "ms admin add owner --app <appId> <new-owner-email-or-object-id>" },
+            { label: "2. Remove departing owner", text: "ms admin remove owner --app <appId> <departing-owner-email-or-object-id>" },
+          ],
+        },
+      ],
+    },
+    "4.6": {
+      mode: "portal-only",
+      title: "Step-by-step MAC Monitor & Purview Audit (519) guide",
+      subtitle: "Live health alerts in MAC and forensic audit search in Purview",
+      promptLabel: "Optional AI SOC / SIEM playbook prompt",
+      steps: [
+        {
+          title: "Explore the 5 operational health metrics in MAC Monitor",
+          surface: "mac",
+          path: "MAC > Apps > Monitor",
+          bullets: [
+            "Inspect **App open success rate** (%), **Time to interactive / TTI** (P75 s), **App session count**, **Data request success rate** (%), and **Data request latency** (P75 s).",
+            "Metrics require real runtime activity and keep 28-day retention for 24-hour aggregates.",
+          ],
+          media: [
+            {
+              label: "Show screenshots: MAC Monitor, Usage & Per-App P75 Metrics (3)",
+              images: [
+                { src: "images/sec04-mac-monitor.png", alt: "MAC Apps Monitor showing Triggered Alerts, Alert Rules, and + New Alert" },
+                { src: "images/sec04-mac-app-detail-usage.png", alt: "MAC App Detail Panel Usage tab showing Daily Active Users and Sessions" },
+                { src: "images/sec04-mac-app-detail-monitor.png", alt: "MAC App Detail Panel Monitor tab showing all 5 live P75 operational metrics" },
+              ],
+            },
+          ],
+        },
+        {
+          title: "Create a 24-hour vs. 1-hour Low-Latency Alert Rule",
+          surface: "mac",
+          path: "MAC > Apps > Monitor > + New alert",
+          bullets: [
+            "Select your test app, pick **App open success rate** -> **Is Under** `90`, choose **24 hours** (cap: 50 enabled rules; supports Power Automate V2 trigger; sender `microsoft-noreply@microsoft.com`) or **1 hour Low-Latency** (cap: 10 rules including disabled ones; sender `azure-noreply@microsoft.com`).",
+            "Delete temporary lab alert rules afterward (especially 1-hour rules).",
+          ],
+          media: [
+            {
+              label: "Show screenshot: MAC Monitor + New alert rule panel",
+              images: [{ src: "images/sec04-mac-new-alert-rule.png", alt: "MAC Monitor New Alert Rule panel selecting preview metrics and email recipients" }],
+            },
+          ],
+        },
+        {
+          title: "Run a forensic search in Microsoft Purview Audit (Record Type 519)",
+          surface: "purview",
+          path: "Purview > Solutions > Audit > Search",
+          bullets: [
+            "Requires Purview **Audit Logs** or **View-Only Audit Logs** role. Set **Record types** = **`CopilotManagedRuntime`** (Record Type `519`, Workload `Copilot`).",
+            "Paste any of the 3 operation filter strings below into **Activities - operations names**, run **Search**, inspect `resource.app.id` / `quarantine.state` / `telemetry_correlation.id`, and click **Export**.",
+          ],
+          snippets: [
+            {
+              label: "Filter 1: Lifecycle & Deployments",
+              text: "CreatedCopilotManagedRuntimeApp,StartedCopilotManagedRuntimeAppBuild,UploadedCopilotManagedRuntimeAppBuild,DeployedCopilotManagedRuntimeApp,DeletedCopilotManagedRuntimeApp",
+            },
+            {
+              label: "Filter 2: Access, Sharing & Quarantine (Lab 4.5 Block/Unblock)",
+              text: "EditedCopilotManagedRuntimeAppPermission,CreatedCopilotManagedRuntimeAppShareLink,DeletedCopilotManagedRuntimeAppShareLink,AdminSetQuarantineStateCopilotManagedRuntimeApp",
+            },
+            {
+              label: "Filter 3: Usage Investigation",
+              text: "LaunchedCopilotManagedRuntimeApp,DownloadedCopilotManagedRuntimeAppContent",
+            },
+          ],
+        },
+      ],
+    },
+  };
 
   const SURFACES = {
     cowork:  { label: "Cowork",         cls: "sf-cowork",  url: "https://m365.cloud.microsoft/",                hint: "Open Microsoft 365 Copilot Cowork" },
@@ -481,7 +1038,10 @@
   }
 
   function resolveRelativeLabTarget(href) {
-    const clean = String(href || "").split("#")[0].replace(/^\.\//, "");
+    const raw = String(href || "").trim();
+    const labQ = /^\?lab=([^&#]+)/i.exec(raw);
+    if (labQ) return decodeURIComponent(labQ[1]);
+    const clean = raw.split("#")[0].replace(/^\.\//, "");
     if (!clean || /^https?:\/\//i.test(clean) || /^mailto:/i.test(clean)) return null;
     if (/WELCOME\.md$/i.test(clean)) return "welcome";
     const norm = clean.replace(/^(\.\.\/)+/, "");
@@ -1890,6 +2450,14 @@
         });
       } else {
         const num = groups.length + 1;
+        const tabLabel =
+          ch.id === "0.1"
+            ? num === 1
+              ? "Option 1: Browser"
+              : num === 2
+                ? "Option 2: Cowork"
+                : "Option 3: CLI"
+            : `Prompt ${num}`;
         const rawAction = m
           ? m[3].replace(/\s*\(Paste in[^)]*\)\s*/gi, "").trim()
           : cleanTitle
@@ -1899,7 +2467,7 @@
         groups.push({
           key: `g-${groups.length}`,
           stepNum: String(num),
-          tabLabel: `Prompt ${num}`,
+          tabLabel,
           tooltip: rawAction,
           optional: isOptional,
           isChoice: false,
@@ -1920,6 +2488,128 @@
     return groups;
   }
 
+  function renderWalkthroughCard(guide) {
+    if (!guide || !Array.isArray(guide.steps) || !guide.steps.length) return "";
+    const hasMedia = guide.steps.some((s) => Array.isArray(s.media) && s.media.length);
+
+    const stepsHtml = guide.steps
+      .map((step, idx) => {
+        const surfaceBadge = step.surface ? renderSurfaceButton(step.surface, { compact: true }) : "";
+        const pathPill = step.path ? `<span class="wk-step-path">${escapeHtml(step.path)}</span>` : "";
+        const bulletsHtml =
+          Array.isArray(step.bullets) && step.bullets.length
+            ? `<ul class="wk-bullets">${step.bullets.map((b) => `<li>${formatInline(b)}</li>`).join("")}</ul>`
+            : "";
+        const linksHtml =
+          Array.isArray(step.links) && step.links.length
+            ? `<div class="wk-links">${step.links
+                .map(
+                  (lk) =>
+                    `<a class="wk-link-btn" href="${escapeHtml(lk.url)}" target="_blank" rel="noopener"><span>${escapeHtml(lk.label)}</span>${EXT_SVG}</a>`
+                )
+                .join("")}</div>`
+            : "";
+        const snippetsHtml =
+          Array.isArray(step.snippets) && step.snippets.length
+            ? `<div class="wk-snippets">${step.snippets
+                .map(
+                  (sn) => `
+                  <div class="wk-snippet">
+                    <div class="wk-snippet-main">
+                      ${sn.label ? `<span class="wk-snippet-label">${escapeHtml(sn.label)}</span>` : ""}
+                      <code class="wk-snippet-code">${escapeHtml(sn.text)}</code>
+                    </div>
+                    <button type="button" class="wk-copy-mini" data-copy-snippet="${escapeHtml(sn.text)}" data-copy-label="${escapeHtml(sn.label || "Snippet")}">${COPY_SVG}<span>Copy</span></button>
+                  </div>`
+                )
+                .join("")}</div>`
+            : "";
+        const mediaHtml =
+          Array.isArray(step.media) && step.media.length
+            ? step.media
+                .map((m) => {
+                  const singleCls = m.images.length === 1 ? " single" : "";
+                  return `
+                    <details class="step-media">
+                      <summary>
+                        <span class="step-media-label">${IMAGE_SVG}<span>${escapeHtml(m.label)}</span></span>
+                        ${CHEVRON_SVG}
+                      </summary>
+                      <div class="step-media-body">
+                        <div class="gallery-grid${singleCls}">
+                          ${m.images
+                            .map(
+                              (img, i) => `
+                            <figure class="gallery-card" data-gallery-src="${escapeHtml(img.src)}" data-gallery-alt="${escapeHtml(img.alt)}" tabindex="0" role="button" aria-label="Zoom screenshot ${i + 1}: ${escapeHtml(img.alt)}">
+                              <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy" />
+                              ${img.alt ? `<figcaption>${escapeHtml(img.alt)}</figcaption>` : ""}
+                            </figure>`
+                            )
+                            .join("")}
+                        </div>
+                      </div>
+                    </details>`;
+                })
+                .join("")
+            : "";
+
+        return `
+          <li class="wk-step">
+            <div class="wk-step-head">
+              <div class="wk-step-left">
+                <span class="wk-step-num">${idx + 1}</span>
+                <h2 class="wk-step-title">${escapeHtml(step.title)}</h2>
+              </div>
+              <div class="meta-right">
+                ${surfaceBadge}
+                ${pathPill}
+              </div>
+            </div>
+            <div class="wk-step-body">
+              ${bulletsHtml}
+              ${linksHtml}
+              ${snippetsHtml}
+              ${mediaHtml}
+            </div>
+          </li>`;
+      })
+      .join("");
+
+    return `
+      <section class="walkthrough-card" aria-label="${escapeHtml(guide.title || "Step-by-step guide")}">
+        <div class="wk-header">
+          <div class="wk-header-left">
+            <span class="wk-title">${escapeHtml(guide.title || "Step-by-step guide")}</span>
+            ${guide.subtitle ? `<span class="wk-subtitle">${escapeHtml(guide.subtitle)}</span>` : ""}
+          </div>
+          ${hasMedia ? `<button id="wkToggleMediaBtn" class="wb-view-toggle" type="button">Expand screenshots</button>` : ""}
+        </div>
+        <ol class="wk-list">${stepsHtml}</ol>
+      </section>`;
+  }
+
+  function bindWalkthroughEvents() {
+    chapterView.querySelectorAll("[data-copy-snippet]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const text = btn.getAttribute("data-copy-snippet") || "";
+        const lbl = btn.getAttribute("data-copy-label") || "Snippet";
+        copyText(text, `Copied ${lbl}`, btn);
+      });
+    });
+
+    const mediaToggle = document.getElementById("wkToggleMediaBtn");
+    if (mediaToggle) {
+      let openAll = false;
+      mediaToggle.addEventListener("click", () => {
+        openAll = !openAll;
+        chapterView.querySelectorAll(".walkthrough-card .step-media").forEach((d) => {
+          d.open = openAll;
+        });
+        mediaToggle.textContent = openAll ? "Collapse screenshots" : "Expand screenshots";
+      });
+    }
+  }
+
   function renderWorkbenchGroupBody(ch, groups, ui, g, gIdx, isAllMode, animate) {
     const vIdx = ui.variantByGroup[g.key] || 0;
     const v = g.variants[vIdx] || g.variants[0];
@@ -1930,8 +2620,43 @@
     const counterLabel = g.optional
       ? "Optional"
       : multiGroup
-        ? `Prompt ${gIdx + 1} of ${groups.length}`
+        ? `${ch.id === "0.1" ? "Option" : "Prompt"} ${gIdx + 1} of ${groups.length}`
         : "Prompt";
+
+    // Lab 0.1 Option 1 is a browser upload checklist, not an AI prompt
+    if (ch.id === "0.1" && gIdx === 0) {
+      const headingPrefix = isAllMode ? "Option 1: " : "";
+      return `
+        <div class="${isAllMode ? "wb-step-item" : `wb-body${animate ? " wb-panel-animate" : ""}`}">
+          <div class="wb-step-head">
+            <h2 class="wb-step-title">${escapeHtml(headingPrefix)}Manual browser upload in Maker Portal (no CLI or AI needed)</h2>
+            <div class="meta-right">
+              ${renderSurfaceButton("maker", { compact: true })}
+              <span class="wb-step-counter">${escapeHtml(counterLabel)}</span>
+            </div>
+          </div>
+          <div class="wk-step-body" style="padding-left:0; margin-top:12px;">
+            <div class="wk-links">
+              <a class="wk-link-btn" href="https://github.com/danieag/copilot-managed-runtime-lab/blob/main/assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip" target="_blank" rel="noopener"><span>1. ContosoEquipmentHub_Starter_Unmanaged.zip</span>${EXT_SVG}</a>
+              <a class="wk-link-btn" href="https://github.com/danieag/copilot-managed-runtime-lab/blob/main/assets/sample-data/ContosoEquipmentHub-SampleData.xlsx" target="_blank" rel="noopener"><span>2. ContosoEquipmentHub-SampleData.xlsx</span>${EXT_SVG}</a>
+            </div>
+            <ul class="wk-bullets">
+              <li>Open each GitHub file above and click <strong>Download raw file</strong>.</li>
+              <li>Open <a href="https://make.powerapps.com/" target="_blank" rel="noopener">make.powerapps.com</a>, select your non-Production Dataverse environment, go to <strong>Solutions &gt; Import solution</strong>, upload the <code>.zip</code>, and wait ~30s for the 4 Alternate Keys to reach <strong>Active</strong>.</li>
+              <li>Open <strong>Solutions &gt; ContosoEquipmentHub &gt; Tables</strong> and import the Excel sheets in strict order: <strong>1. Asset Category &gt; 2. Site Location &gt; 3. Equipment Asset</strong> (map lookups to Category Code &amp; Site Code) <strong>&gt; 4. Service Request</strong> (map lookups to Asset Tag &amp; Site Code).</li>
+              <li>Open <strong>Settings</strong> (top right of this portal) and confirm Solution = <code>ContosoEquipmentHub</code> and Prefix = <code>dny</code>.</li>
+            </ul>
+          </div>
+          <div class="wb-actions" style="margin-top:14px;">
+            <div class="wb-actions-left">
+              <a class="btn-primary" href="https://make.powerapps.com/" target="_blank" rel="noopener" style="text-decoration:none;">Open Maker Portal</a>
+            </div>
+            <div class="wb-actions-right">
+              ${hasNext ? `<button class="btn-text wb-next-step" type="button" data-wb-goto="${gIdx + 1}">Option 2: Cowork</button>` : ""}
+            </div>
+          </div>
+        </div>`;
+    }
 
     const promptSf = PROMPT_SURFACES[ch.id] && PROMPT_SURFACES[ch.id][gIdx];
     const stepSurfaceHtml =
@@ -2159,7 +2884,9 @@
       return;
     }
 
-    // Hands-On Lab Chapter: Simple explanation -> Prompt Box -> All collapsed sections (Screenshots last)
+    // Hands-On Lab Chapter: Simple explanation -> Portal Guide and/or Prompt Box -> Collapsed details (Screenshots last)
+    const portalGuide = PORTAL_GUIDES[ch.id] || null;
+    const isPortalPrimary = Boolean(portalGuide && portalGuide.mode === "portal-only");
     const checkedSet = new Set(
       Array.isArray(state.checkedVerify[ch.id]) ? state.checkedVerify[ch.id] : []
     );
@@ -2167,6 +2894,15 @@
     const allScreenshots = dedupeImages(ch.previewImages, ch.studioPrepImages);
 
     const refSections = [];
+    if (isPortalPrimary && buildPromptGroups(ch).length) {
+      refSections.push({
+        id: "optional-prompt",
+        title: (portalGuide && portalGuide.promptLabel) || "Optional AI / CLI prompt",
+        meta: "Optional",
+        body: renderWorkbench(ch),
+        isRaw: true,
+      });
+    }
     if (ch.goal) {
       refSections.push({
         id: "goal",
@@ -2188,7 +2924,7 @@
         body: prereqParts.join(""),
       });
     }
-    if (ch.howItWorks || ch.lifecycle) {
+    if (!isPortalPrimary && (ch.howItWorks || ch.lifecycle)) {
       const parts = [];
       if (ch.skills) {
         parts.push(`<p class="skills-caption"><strong>Skills and tools:</strong> ${formatInline(ch.skills)}</p>`);
@@ -2249,6 +2985,10 @@
       });
     }
 
+    const primaryWorkspaceHtml = isPortalPrimary
+      ? renderWalkthroughCard(portalGuide)
+      : `${portalGuide ? renderWalkthroughCard(portalGuide) : ""}${renderWorkbench(ch)}`;
+
     chapterView.innerHTML = `
       <div class="page-meta-row">
         <div class="breadcrumb">
@@ -2272,9 +3012,9 @@
         </div>
       </div>
 
-      ${renderSurfaceBar(CHAPTER_SURFACES[ch.id], "Run in:")}
+      ${renderSurfaceBar(CHAPTER_SURFACES[ch.id], isPortalPrimary ? "Open in:" : "Run in:")}
 
-      ${renderWorkbench(ch)}
+      ${primaryWorkspaceHtml}
 
       ${
         refSections.length
@@ -2308,6 +3048,7 @@
       </footer>
     `;
 
+    bindWalkthroughEvents();
     bindWorkbenchEvents(ch);
     bindVerifyEvents(ch, verifyItems.length);
     bindFooterAndBreadcrumb(ch, prev, next);
