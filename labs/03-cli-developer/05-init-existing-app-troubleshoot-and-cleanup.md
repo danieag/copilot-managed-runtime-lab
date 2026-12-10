@@ -20,18 +20,38 @@ essential real-world skills:
 
 ## Copy Prompt
 
-> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (`Run Lab 3.5` also works as a shortcut).
+> **How to run:** Run Steps 1–4 one at a time. **Technician Shift Workbench** stays completely untouched while you onboard, diagnose, and clean up a separate test widget.
+
+### Step 1 — Create a standalone React + Vite widget
+
+Creates a tiny plain web app with no `ms.config.json` or CMR packages yet, simulating an existing internal app.
 
 ```text
-Walk me through onboarding an existing web app onto Copilot Managed Runtime, practicing evidence-first troubleshooting, and cleanly deleting the test app (keep "Technician Shift Workbench" completely untouched!):
+Create a minimal standalone React + Vite app in `workspaces/existing-status-widget` showing a single-screen "Contoso Shift Status Widget" (shift countdown and safety reminders) with NO `ms.config.json` and NO CMR packages yet. Confirm `npm run build` succeeds. Keep "Technician Shift Workbench" untouched.
+```
 
-1. First create a tiny standalone React + Vite web app in `workspaces/existing-status-widget` (just a clean 1-screen "Contoso Shift Status Widget" showing shift countdown & safety reminders — NO `ms.config.json` and NO CMR packages yet) and confirm `npm run build` works.
-2. Now invoke the `copilot-managed-runtime` `/init-app` skill inside `workspaces/existing-status-widget` to register this existing app onto CMR via `ms app init` WITHOUT scaffolding over its existing code:
-   - Present the onboarding plan for my approval (confirming native Git setup, adding `@microsoft/cmr-apps-vite-plugin` with `copilotManagedRuntime()`, and keeping all existing UI intact).
-   - Explain briefly how running `ms app init --environment-id <target-env-guid>` on a clean copy of an app's source (without `ms.config.json` / `.git`) is also Pattern 1 for promoting a CMR app from a Personal Developer Environment into a shared Team/Test Managed Environment.
-   - Verify `ms.config.json`, run `npm run build`, start `ms app dev`, and give me the Local App Player URL (do NOT deploy this test widget to cloud).
-3. Run a quick read-only `/troubleshoot` walkthrough explaining what evidence to capture for (a) a browser CSP `connect-src 'self'` block, (b) a 403 ACP connector block, and (c) a first-run Git Credential Manager error — and summarize `/report-issue`'s privacy review rules (do NOT submit any GitHub issue!).
-4. Finally, use `/delete-app` (requiring my explicit confirmation) to soft-delete ONLY the temporary "Contoso Shift Status Widget" app (`ms app delete`) and remove `workspaces/existing-status-widget`, then confirm via `ms app list` that "Technician Shift Workbench" is still alive and healthy.
+### Step 2 — Onboard the existing app with `/init-app`
+
+Registers the existing project onto CMR via `ms app init` without overwriting its code, then previews it locally.
+
+```text
+Inside `workspaces/existing-status-widget`, use `/init-app` to register this existing app onto CMR via `ms app init` without overwriting its UI. Show the onboarding plan for my approval first (native Git, `@microsoft/cmr-apps-vite-plugin` with `copilotManagedRuntime()`, and a quick note on promoting apps with `--environment-id`). Verify `ms.config.json`, run `npm run build`, start `ms app dev`, and return the Local App Player URL (do not deploy).
+```
+
+### Step 3 — Run a read-only diagnostics walkthrough
+
+Uses `/troubleshoot` and `/report-issue` to build a quick reference checklist without filing any GitHub issue.
+
+```text
+Run a read-only `/troubleshoot` walkthrough summarizing what evidence to capture for: (a) a browser CSP `connect-src 'self'` block, (b) a 403 ACP connector block, and (c) a first-run Git Credential Manager error. Also list `/report-issue`'s privacy scrubbing rules without submitting any issue.
+```
+
+### Step 4 — Soft-delete only the temporary widget
+
+Practices `/delete-app`'s explicit confirmation flow and verifies your main workbench app is unaffected.
+
+```text
+Use `/delete-app` (requiring my explicit confirmation) to soft-delete ONLY "Contoso Shift Status Widget" (`ms app delete`) and remove `workspaces/existing-status-widget`. Then run `ms app list` to confirm "Technician Shift Workbench" is still alive and healthy.
 ```
 
 ## What to Expect & Approvals

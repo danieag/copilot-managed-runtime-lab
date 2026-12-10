@@ -20,41 +20,53 @@ Master **every collaboration and sharing model** in Copilot Managed Runtime:
 
 ## Copy Prompt
 
-> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (`Run Lab 3.4` also works as a shortcut).
+> **How to run:** Run Steps 1–5 one at a time — every permission or link change pauses for your explicit approval before executing.
 
-### Prompt 1 — Inspect Inventory, Named Sharing (`play` vs. `edit`) & Revocable Share Links
+### Step 1 — Inspect app access and sharing models
+
+Read-only inspection of your App ID, current `play`/`edit` access lists, and how CMR's sharing tiers differ.
 
 ```text
-Inside workspaces/technician-shift-workbench, walk me through Copilot Managed Runtime's sharing and access controls step by step (ALWAYS ask explicit confirmation before modifying any shares or creating/revoking links):
-
-1. Use `/list-apps` (`ms app list --permission edit --json` and `ms app info --json`) to show my App ID (`appId`), environment, play URL, and current sharing state (`ms app share list --access play` and `ms app share list --access edit`).
-2. Explain the difference between:
-   - Named Play access (`ms app share <email>` — run only; app sharing ≠ data sharing!)
-   - Named Edit access (`ms app share <email> --access edit` — grants contribute + platform-managed Git access, independent from `play`; for GitHub-backed apps, GitHub repo permissions are granted separately)
-   - Tenant-wide JIT Share Links (`/share-link`)
-   - Admin ownership transfer (`ms admin add owner` / `ms admin remove owner --app <appId>` for offboarding)
-3. Ask me if I have a test colleague email (or security group) in my lab tenant to practice named `/share` (`--access play` and/or `--access edit`, followed by `ms app share list` and optional `unshare`). If I don't have a second account handy, skip named sharing cleanly and show the exact commands.
-4. Use `/share-link`: ask my approval to run `ms app share link create`, list active links with `ms app share link list`, and then ask my approval to revoke that test link via `ms app share link revoke --link-id <id> --force` so tenant-wide sharing stays tidy.
+Inside `workspaces/technician-shift-workbench`, run `/list-apps` (`ms app list --permission edit --json`), `ms app info --json`, and `ms app share list` for both `--access play` and `--access edit`. Summarize how named `play` access, named `edit` access (platform Git), JIT share links, and `ms admin` ownership transfer differ. Keep this read-only.
 ```
 
-### Prompt 2 — Connect to an Existing CMR App & Edit It (`ms app clone` Collaboration Drill)
+### Step 2 *(Optional)* — Practice named sharing
+
+Grants and inspects `play` or `edit` access for a test colleague or security group, then optionally removes it.
 
 ```text
-Let's practice the exact workflow a developer uses to connect to an existing CMR app (whether shared by a teammate with `--access edit`, or created in Copilot Cowork / Copilot Studio!) and iterate on it safely:
+Inside `workspaces/technician-shift-workbench`, ask if I have a test colleague email or security group in my lab tenant. If yes, walk me through `/share` (`--access play` and/or `--access edit`), verify with `ms app share list`, and offer `unshare` — always asking explicit confirmation first. If not, show the exact commands and skip cleanly.
+```
 
-1. From the repo root, run `ms app list --permission edit` to locate the App ID (`<appId>`) of "Technician Shift Workbench" (or ask me if I want to clone a different existing CMR app I built in Cowork / Copilot Studio instead!).
-2. Clone the existing platform-managed Git app into a brand-new folder `workspaces/shift-workbench-collab` using:
-   `ms app clone --app <appId> workspaces/shift-workbench-collab`
-   (Note: `ms app clone` configures Git Credential Manager automatically; on macOS if libcurl rejects TLS 1.3, retry with `GIT_SSL_VERSION=`).
-3. Inside `workspaces/shift-workbench-collab`, run `npm install` and start `ms app dev` (/dev) to verify the cloned app runs locally in the App Player with all connectors intact.
-4. Make one small, safe visual addition (for example, a "Last synced from clone" footer stamp) on a new branch `feat/collab-test`, commit & push, open its cloud Preview URL (`ms app play --mode preview --branch feat/collab-test --no-browser`), and ask whether I want to merge & `/deploy` it live or discard the test branch and remove the temporary `workspaces/shift-workbench-collab` folder.
+### Step 3 — Create and revoke a test share link
+
+Tests an org-wide JIT redemption link end to end and cleans it up so tenant sharing stays tidy.
+
+```text
+Inside `workspaces/technician-shift-workbench`, use `/share-link`: ask my approval to run `ms app share link create`, inspect active links with `ms app share link list`, and then ask my approval to revoke the test link via `ms app share link revoke --link-id <id> --force`.
+```
+
+### Step 4 — Clone the app as a collaborator
+
+Simulates a teammate (or developer taking over a Cowork/Studio app) cloning an existing CMR app into a fresh folder.
+
+```text
+From the repo root, find the `<appId>` of "Technician Shift Workbench" via `ms app list --permission edit` (or ask if I want to clone a Cowork/Studio app instead). Clone it into `workspaces/shift-workbench-collab` with `ms app clone --app <appId> workspaces/shift-workbench-collab`, run `npm install`, and start `ms app dev` (`/dev`).
+```
+
+### Step 5 — Push and preview a collaborator edit
+
+Verifies a safe branch preview from the cloned workspace and lets you choose whether to deploy or clean up.
+
+```text
+Inside `workspaces/shift-workbench-collab`, create branch `feat/collab-test`, add a small "Last synced from clone" footer stamp, commit, push, and open its cloud Preview URL (`ms app play --mode preview --branch feat/collab-test --no-browser`). Then ask whether to merge and `/deploy` live or discard the branch and remove `workspaces/shift-workbench-collab`.
 ```
 
 ## What to Expect & Approvals
 
 - **Every ACL change asks approval first:** `/share` and `/share-link` always display the exact principals or link IDs and wait for your explicit confirmation before mutating permissions.
 - **Remember the golden rule — App sharing ≠ data sharing:** Sharing **Technician Shift Workbench** lets colleagues open the app UI, while Dataverse (`<YOUR_ENV_ALIAS>`), Outlook, Teams, and Office 365 Users still enforce each user's own Entra ID permissions (unless you use a Shared Connection or **Fabric BaaS** from Lab 3.6!).
-- **Collaborating on Cowork / Copilot Studio apps:** Apps created in Copilot Cowork or Copilot Studio are native Git-backed CMR apps too — once the maker grants you `--access edit`, the exact `ms app list --permission edit` → `ms app clone --app <guid>` workflow in Prompt 2 lets you pull them straight into VS Code or GitHub Copilot!
+- **Collaborating on Cowork / Copilot Studio apps:** Apps created in Copilot Cowork or Copilot Studio are native Git-backed CMR apps too — once the maker grants you `--access edit`, the exact `ms app list --permission edit` → `ms app clone --app <guid>` workflow in Step 4 lets you pull them straight into VS Code or GitHub Copilot!
 - **GitHub-backed apps difference:** If an app uses `--repo <github-url>`, `ms app clone` does not apply — collaborators get repo access in GitHub and use standard `git clone <url>`.
 
 ## Verify It Worked

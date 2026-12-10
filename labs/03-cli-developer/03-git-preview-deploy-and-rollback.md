@@ -46,29 +46,46 @@ flowchart LR
 
 ## Copy Prompt
 
-> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (`Run Lab 3.3` also works as a shortcut).
+> **How to run:** Walk through CMR's release lifecycle one action at a time — configure branding, preview a branch in the cloud, deploy V1 and V2, then practice an instant short-SHA rollback.
 
-### Prompt 1 — App Branding, Feature Branch & Cloud Preview (Before Deploying Live!)
+### Step 1 — Configure app settings, icon, and V1 baseline
+
+Inspects app settings, wires a custom portal icon, pushes `main`, and records your `V1_SHA` baseline (no cloud deploy yet).
 
 ```text
-Inside workspaces/technician-shift-workbench, walk me through CMR's Git-native branching, branding, and cloud Preview workflow (do NOT deploy to live yet!):
-
-1. Run `ms app get-settings --json` to show my current app settings (e.g., `show-header`). Ask if I want to keep `show-header: true` or toggle it with `ms app set-setting --show-header false`, and add a clean Contoso Equipment icon file under `public/contoso-workbench-icon.png` wired via `"iconPath": "public/contoso-workbench-icon.png"` in `ms.config.json`.
-2. Ensure `main` has a clean baseline commit of our Lab 3.2 app and push `main` to `origin` (`git push -u origin main`), recording the baseline 7-character commit SHA (`V1_SHA`).
-3. Create and switch to a feature branch `feat/shift-banner-v2`, add a subtle visible "Release v2 · Preview Verified" badge in the Workbench header, verify `npm run build` succeeds (0 errors), commit, and push the branch (`git push -u origin feat/shift-banner-v2`).
-4. Use `/play` (`ms app play --mode preview --branch feat/shift-banner-v2 --no-browser`) and check `ms app build-status` to give me the cloud-hosted branch Preview URL (`.../branch/feat%2Fshift-banner-v2`) so I can verify the cloud build before anything goes live!
-5. Briefly explain how CMR's native Git pre-push Secret Scanning works (and when `.grs/secrets-allowlist.json` is used for false positives vs. rotating/rewriting history for real secrets).
+Inside `workspaces/technician-shift-workbench`, run `ms app get-settings --json` and ask if I want to keep or toggle `show-header`. Add a clean icon at `public/contoso-workbench-icon.png` wired to `"iconPath"` in `ms.config.json`, commit and push `main` (`git push -u origin main`), and report the 7-character `V1_SHA`. Do not deploy yet.
 ```
 
-### Prompt 2 — Merge, Production Deploy (`/deploy`) & Instant Short-SHA Rollback Drill
+### Step 2 — Push a feature branch and open cloud preview
+
+Tests a UI change on a real cloud Preview URL while leaving production untouched, and reviews pre-push Secret Scanning.
 
 ```text
-Now that I verified the cloud branch Preview of workspaces/technician-shift-workbench, let's practice CMR's production release and instant rollback workflow:
+Inside `workspaces/technician-shift-workbench`, create branch `feat/shift-banner-v2`, add a subtle "Release v2 · Preview Verified" header badge, confirm `npm run build` passes, commit, and push the branch. Run `/play` (`ms app play --mode preview --branch feat/shift-banner-v2 --no-browser`), check `ms app build-status`, return the cloud Preview URL, and briefly note how pre-push Secret Scanning and `.grs/secrets-allowlist.json` work.
+```
 
-1. First deploy our baseline `main` commit (`V1_SHA`) using the `/deploy` skill (running the `allowedActions` preflight, `npm run build`, Git status check, and asking my explicit approval before `ms app deploy --commit <V1_SHA>`). Surface the stable live URL (`https://play.managedapps.cloud.microsoft/apps/<appId>`).
-2. Next, merge `feat/shift-banner-v2` into `main`, push `main`, record the new 7-character commit SHA (`V2_SHA`), ask my approval, and deploy `V2_SHA` live via `/deploy`.
-3. Now demonstrate a real production rollback: ask my explicit approval to revert the live app back to `V1_SHA` using its 7-character short SHA (`ms app deploy --commit <V1_SHA>` — notice how nothing is lost in Git history!), verify the rollback succeeded, and ask whether I want to roll forward back to `V2_SHA` so the latest version stays live.
-4. Update `memory-bank.md` with the stable live URL, `V1_SHA`, and `V2_SHA`.
+### Step 3 — Deploy V1 live
+
+Promotes your baseline `main` commit (`V1_SHA`) to the stable live URL after explicit approval.
+
+```text
+Inside `workspaces/technician-shift-workbench`, deploy our baseline `main` commit (`V1_SHA`) using `/deploy`. Run the `allowedActions` preflight, verify `npm run build` and Git status, wait for my explicit approval before `ms app deploy --commit <V1_SHA>`, and return the stable live URL.
+```
+
+### Step 4 — Merge and deploy V2 live
+
+Merges your previewed feature branch into `main` and deploys `V2_SHA` live after approval.
+
+```text
+Inside `workspaces/technician-shift-workbench`, merge `feat/shift-banner-v2` into `main`, push `main`, record the new 7-character `V2_SHA`, ask my explicit approval, and deploy `V2_SHA` live with `/deploy`.
+```
+
+### Step 5 — Practice instant short-SHA rollback
+
+Reverts production directly to `V1_SHA` without losing Git history, then lets you roll forward again.
+
+```text
+Inside `workspaces/technician-shift-workbench`, ask my explicit approval to roll live back to `V1_SHA` (`ms app deploy --commit <V1_SHA>`). Verify the rollback succeeded with `V2_SHA` intact in Git history, ask whether to roll forward back to `V2_SHA`, and record the live URL, `V1_SHA`, and `V2_SHA` in `memory-bank.md`.
 ```
 
 ## What to Expect & Approvals

@@ -22,14 +22,13 @@ Managed Runtime**!
 
 ## How It Works (Step-by-Step & Skills Breakdown)
 
-1. **Choose Cloud vs. Local session:** Open the **Code** tab in Microsoft Copilot. Start a **Cloud** session for a managed, cross-device maker workflow (also accessible from the Copilot mobile app), or a **Local** project if you want to point Copilot Code at a local folder and edit raw files directly in **Code view**.
-2. **Generate the demo (Prompt 1):** Start with the prompt alone, or drag and drop `equipment-assets.csv` for context. Copilot Code creates an in-app demo table either way. Answer any clarifying questions before it generates the live preview.
-3. **Explore the interactive canvas (Prompt 2):**
-   - Switch between **Preview** (live rendered app) and **Code view** (inspect generated files; editable in local projects).
-   - Use **Select on canvas** to click a specific card, KPI, or chart directly in the preview and ask for a surgical change!
-   - Practice **Iterate & revert** — ask for an experimental tweak, then ask Copilot Code to revert if you prefer the prior layout.
-   - Review every **consent prompt** carefully (network calls, extensions/MCP, shell commands, or outside-folder access) — avoid clicking **Always allow** casually because it applies to both existing and future sessions until turned off!
-4. **Explicit Publish & Share to Copilot Managed Runtime (Prompt 3):** Remember that building and auto-saving in Copilot Code does **not** publish the app. Explicitly tell Copilot Code to publish to CMR (`"Publish it"`), then ask it to share with specific colleagues or groups and verify the live app inside [`https://managedapps.cloud.microsoft`](https://managedapps.cloud.microsoft/).
+1. **Choose Cloud vs. Local session:** Open the **Code** tab in Microsoft Copilot. Start a **Cloud** session for a managed, cross-device maker workflow, or a **Local** project if you want to edit raw files directly in **Code view**.
+2. **Build the readiness board (Steps 1 & 2):** Send Step 1 alone (or drag and drop `equipment-assets.csv` as column context), then layer on the interactive SLA & Cost Calculator in Step 2.
+3. **Explore the interactive canvas (Step 3):**
+   - Switch between **Preview** and **Code view** to inspect generated files.
+   - Use **Select on canvas** to click a card or KPI directly in preview and apply a surgical change.
+   - Review every **consent prompt** carefully (network calls, extensions/MCP, shell commands) — avoid clicking **Always allow** casually.
+4. **Explicit Publish & Share to Copilot Managed Runtime (Step 4):** Building and auto-saving in Copilot Code does **not** publish the app. Explicitly tell Copilot Code to publish to CMR, then verify the live app inside [`https://managedapps.cloud.microsoft`](https://managedapps.cloud.microsoft/).
 
 ## Visual Preview
 
@@ -37,33 +36,42 @@ Managed Runtime**!
 
 ## Copy Prompt
 
-> **How to run:** Open the **Code** tab in Microsoft Copilot, optionally attach [`assets/sample-data/equipment-assets.csv`](../../assets/sample-data/equipment-assets.csv), and paste **Prompt 1** → **Prompt 2** → **Prompt 3** one turn at a time!
+> **How to run:** Open the **Code** tab in Microsoft Copilot, optionally attach [`assets/sample-data/equipment-assets.csv`](../../assets/sample-data/equipment-assets.csv), and run Steps 1–4 one turn at a time.
 
-### Prompt 1 — Build an Interactive Shift SLA & Equipment Readiness Board (Paste in Copilot Code)
+### Step 1 — Build the readiness Kanban board
+
+Creates the core Kanban app with 10 fictional Contoso assets in session memory and site/search filters.
 
 ```text
-Build a lightweight, interactive web app for Copilot Managed Runtime called "Contoso Shift SLA & Readiness Board" that helps regional supervisors review fleet readiness and calculate repair SLA urgency.
+Build a web app for Copilot Managed Runtime called "Contoso Shift SLA & Readiness Board".
 
-Create an in-app Equipment Assets demo table with 10 fictional Contoso assets across Oslo, Stockholm, Amsterdam, Munich, and Seattle. Include an asset tag, name, site, status, condition score, and supervisor notes. If I attached equipment-assets.csv, use it only as a reference for columns and sample values. Keep changes in app memory for this session only; reset to the original sample rows on reload. Do not create or connect Dataverse tables, SharePoint lists, or any other external data source. Show a "Sample data" badge.
+Create 10 fictional Contoso assets across Oslo, Stockholm, Amsterdam, Munich, and Seattle with asset tag, name, site, status, condition score, and supervisor notes (if equipment-assets.csv is attached, use it as schema context only). Keep edits in session memory, connect no external data sources, and show a "Sample data" badge.
 
-Include:
-1. A Kanban board grouped by status (Operational, Needs Inspection, Under Maintenance, Critical Escalation) where users can update status and add quick supervisor notes.
-2. An interactive SLA & Cost Calculator card where entering Condition Score (0–100), Estimated Repair Cost, and Downtime Hours calculates the recommended SLA tier (P1 Immediate / P2 24h / P3 Planned).
-3. Clean filter controls by Site Location and Search, with light/dark theme styling.
+Include a status Kanban board (Operational, Needs Inspection, Under Maintenance, Critical Escalation) with inline status updates, notes, site filter, search, and light/dark styling.
 ```
 
-### Prompt 2 — Use "Select on Canvas" & Focused Refinement (Paste in Copilot Code)
+### Step 2 — Add the SLA and cost calculator
 
-*(Tip: Before sending this prompt, click **Select on canvas** and click the KPI header or Kanban card you want Copilot Code to modify!)*
+Adds a focused calculator card to estimate SLA priority from condition score, repair cost, and downtime.
 
 ```text
-Refine the selected area so each equipment card shows a color-coded condition score badge (green >= 75, amber 50–74, red < 50) and add a "Ready for Shift Handoff" filter button that highlights only Critical and Needs Inspection items. Keep all other sections unchanged.
+Add an interactive "SLA & Cost Calculator" card alongside the board. Let supervisors enter Condition Score (0–100), Estimated Repair Cost, and Downtime Hours to compute the recommended SLA tier (P1 Immediate, P2 24h, or P3 Planned). Keep all existing board functionality unchanged.
 ```
 
-### Prompt 3 — Publish to Copilot Managed Runtime & Share (Paste in Copilot Code)
+### Step 3 — Refine with "Select on canvas"
+
+Click **Select on canvas**, select the KPI header or a Kanban card, then send this targeted edit.
 
 ```text
-Publish this app to Copilot Managed Runtime so it is live at a hosted URL. After publishing succeeds, show me how to share it with a colleague in my organization and remind me whether sharing the app shares any underlying data sources.
+Refine the selected area so each equipment card shows a color-coded condition score badge (green >= 75, amber 50–74, red < 50), and add a "Ready for Shift Handoff" filter button highlighting only Critical Escalation and Needs Inspection items. Leave all other sections unchanged.
+```
+
+### Step 4 — Publish to Copilot Managed Runtime
+
+Explicitly publishes your preview draft to a hosted CMR URL and reviews sharing rules.
+
+```text
+Publish this app to Copilot Managed Runtime at a hosted URL. After publishing succeeds, show me how to share it with a colleague and confirm whether sharing the app grants access to any underlying data sources.
 ```
 
 ## What to Expect & Approvals
