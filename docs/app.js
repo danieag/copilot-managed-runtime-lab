@@ -14,6 +14,74 @@
     '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg>';
   const HOME_SVG =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>';
+  const EXT_SVG =
+    '<svg class="surface-ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h6v6"/><path d="M12.5 3.5L6 10"/><path d="M10.5 9.5v2.5a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1H6"/></svg>';
+  const COPY_SVG =
+    '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>';
+  const ARROW_SVG =
+    '<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="8" x2="20" y2="8"/><polyline points="14 3 20 8 14 13"/></svg>';
+  const ARROW_LEFT_SVG =
+    '<svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="8" x2="4" y2="8"/><polyline points="10 3 4 8 10 13"/></svg>';
+
+  const SURFACES = {
+    cowork:  { label: "Cowork",         cls: "sf-cowork",  url: "https://m365.cloud.microsoft/",                hint: "Open Microsoft 365 Copilot Cowork" },
+    code:    { label: "Code",           cls: "sf-code",    url: "https://m365.cloud.microsoft/",                hint: "Open Microsoft 365 Copilot Code (Frontier)" },
+    studio:  { label: "Copilot Studio", cls: "sf-studio",  url: "https://copilotstudio.microsoft.com/",         hint: "Open Microsoft Copilot Studio" },
+    cli:     { label: "CLI",            cls: "sf-cli",     url: "",                                             hint: "Run in GitHub Copilot or Claude Code with global ms CLI" },
+    ppac:    { label: "PPAC",           cls: "sf-ppac",    url: "https://admin.powerplatform.microsoft.com/",   hint: "Open Power Platform Admin Center" },
+    mac:     { label: "MAC",            cls: "sf-mac",     url: "https://admin.microsoft.com/",                 hint: "Open Microsoft 365 Admin Center" },
+    lovable: { label: "Lovable",        cls: "sf-lovable", url: "https://lovable.dev/",                         hint: "Open Lovable workspace" },
+    portal:  { label: "CMR Portal",     cls: "sf-portal",  url: "https://managedapps.cloud.microsoft/",         hint: "Open unified CMR portal (managedapps.cloud.microsoft)" },
+    entra:   { label: "Entra",          cls: "sf-entra",   url: "https://entra.microsoft.com/",                 hint: "Open Microsoft Entra Admin Center" },
+    purview: { label: "Purview",        cls: "sf-purview", url: "https://purview.microsoft.com/",               hint: "Open Microsoft Purview Audit" },
+    maker:   { label: "Maker Portal",   cls: "sf-maker",   url: "https://make.powerapps.com/",                  hint: "Open Power Apps Maker Portal" },
+  };
+
+  const CHAPTER_SURFACES = {
+    "0.1":  ["maker", "cowork", "cli"],
+    "1.1":  ["cowork", "portal"],
+    "1.2":  ["code", "portal"],
+    "1.3":  ["studio", "portal"],
+    "1.4":  ["portal", "cli"],
+    "2.1":  ["entra", "ppac", "lovable"],
+    "2.2":  ["lovable"],
+    "2.3":  ["lovable", "portal", "mac", "entra"],
+    "3.1":  ["cli"],
+    "3.2":  ["cli"],
+    "3.3":  ["cli", "portal"],
+    "3.4":  ["cli", "portal"],
+    "3.5":  ["cli"],
+    "3.6":  ["cli"],
+    "3.7":  ["cli"],
+    "3.8":  ["cli"],
+    "3.9":  ["cli"],
+    "3.10": ["studio", "cowork", "code", "cli"],
+    "3.11": ["cli", "mac"],
+    "3.12": ["cli"],
+    "4.1":  ["mac", "ppac", "entra"],
+    "4.2":  ["mac", "ppac", "cli", "entra"],
+    "4.3":  ["mac", "ppac"],
+    "4.4":  ["mac", "ppac"],
+    "4.5":  ["mac", "ppac", "cli"],
+    "4.6":  ["mac", "purview"],
+    "5.1":  ["studio", "cli", "code"],
+    "5.2":  ["cli", "ppac"],
+    "5.3":  ["cli", "mac", "ppac"],
+    "5.4":  ["mac", "ppac", "entra"],
+    "5.5":  ["studio", "entra"],
+    "5.6":  ["lovable", "entra", "ppac", "mac"],
+    "5.7":  ["mac", "ppac", "cli"],
+  };
+
+  const PROMPT_SURFACES = {
+    "0.1":  { 0: ["maker"], 1: ["cowork"], 2: ["cli"] },
+    "1.1":  { 0: ["cowork"], 1: ["cowork"], 2: ["cowork"], 3: ["cowork"] },
+    "1.2":  { 0: ["code"], 1: ["code"], 2: ["code"], 3: ["code", "portal"] },
+    "1.3":  { 0: ["studio"], 1: ["studio"], 2: ["studio"] },
+    "1.4":  { 0: ["cli"], 1: ["cli"] },
+    "3.10": { 0: ["studio", "cowork", "code"], 1: ["cli"] },
+    "5.1":  { 0: ["cli"], 1: ["studio"] },
+  };
 
   const SECTION_SUMMARIES = {
     "00-optional-dataverse-setup":
@@ -618,12 +686,46 @@
     }
     showToast(label || "Copied to clipboard");
     if (btn) {
-      const prev = btn.textContent;
-      btn.textContent = "Copied";
+      const prevHtml = btn.innerHTML;
+      btn.innerHTML = `${CHECK_SVG}<span>Copied</span>`;
       setTimeout(() => {
-        btn.textContent = prev;
+        btn.innerHTML = prevHtml;
       }, 1500);
     }
+  }
+
+  function renderSurfaceButton(key, opts) {
+    const sf = SURFACES[key];
+    if (!sf) return "";
+    const compact = Boolean(opts && opts.compact);
+    const jumpLab = opts && opts.jumpLab;
+    if (jumpLab) {
+      return `<button type="button" class="surface-btn ${sf.cls}" data-jump-lab="${escapeHtml(jumpLab)}" title="${escapeHtml(opts.title || sf.hint)}"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(sf.label)}</span></button>`;
+    }
+    if (compact) {
+      return `<span class="surface-btn compact ${sf.cls}" title="${escapeHtml(sf.hint)}"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(sf.label)}</span></span>`;
+    }
+    if (sf.url) {
+      return `<a class="surface-btn ${sf.cls}" href="${escapeHtml(sf.url)}" target="_blank" rel="noopener" title="${escapeHtml(sf.hint)}" aria-label="${escapeHtml(sf.hint)} (opens in new tab)"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(sf.label)}</span>${EXT_SVG}</a>`;
+    }
+    return `<button type="button" class="surface-btn ${sf.cls}" data-cli-hint="1" title="${escapeHtml(sf.hint)}"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(sf.label)}</span></button>`;
+  }
+
+  function renderSurfaceBar(keys, labelText) {
+    if (!Array.isArray(keys) || !keys.length) return "";
+    return `
+      <div class="surface-bar" aria-label="Tools and surfaces used">
+        <span class="surface-bar-label">${escapeHtml(labelText || "Used here:")}</span>
+        ${keys.map((k) => renderSurfaceButton(k)).join("")}
+      </div>`;
+  }
+
+  function bindSurfaceButtons() {
+    chapterView.querySelectorAll("[data-cli-hint]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        copyText("ms auth status", 'Copied "ms auth status" (run in your AI agent or terminal)');
+      });
+    });
   }
 
   // Theme & Settings Popover & Modals
@@ -767,7 +869,7 @@
       setDrawerOpen(false);
     }
     if (
-      e.key === "/" &&
+      (e.key === "/" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) &&
       document.activeElement &&
       !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)
     ) {
@@ -1305,18 +1407,38 @@
         </div>
       </div>
 
-      <section class="step-strip" aria-label="How this lab works">
-        <div class="step-cell">
-          <div class="step-cell-title">Pick any track</div>
-          <p class="step-cell-desc">Every section works standalone. Start with Maker, Lovable, CLI Developer, Admin, or Field Notes.</p>
+      <section class="arch-panel" aria-label="How Copilot Managed Runtime works">
+        <div class="arch-panel-head">
+          <h2 class="arch-panel-title">How the lab fits together</h2>
+          <span class="arch-panel-hint">Click any surface to jump straight to its lab</span>
         </div>
-        <div class="step-cell">
-          <div class="step-cell-title">Copy one prompt at a time</div>
-          <p class="step-cell-desc">Each lab opens with a brief explanation and ready-to-paste prompts you can switch between.</p>
-        </div>
-        <div class="step-cell">
-          <div class="step-cell-title">Expand details when needed</div>
-          <p class="step-cell-desc">Goal, prerequisites, verification, troubleshooting, and screenshots stay collapsed until you open them.</p>
+        <div class="arch-flow">
+          <div class="arch-stage">
+            <div class="arch-stage-label">1. Build anywhere</div>
+            <div class="arch-nodes">
+              ${renderSurfaceButton("cowork", { jumpLab: "1.1", title: "Jump to Lab 1.1: Copilot Cowork" })}
+              ${renderSurfaceButton("code", { jumpLab: "1.2", title: "Jump to Lab 1.2: Copilot Code" })}
+              ${renderSurfaceButton("studio", { jumpLab: "1.3", title: "Jump to Lab 1.3: Copilot Studio Apps" })}
+              ${renderSurfaceButton("lovable", { jumpLab: "2.1", title: "Jump to Lab 2.1: Lovable on CMR" })}
+              ${renderSurfaceButton("cli", { jumpLab: "3.1", title: "Jump to Lab 3.1: ms CLI Developer" })}
+            </div>
+          </div>
+          <div class="arch-connector" aria-hidden="true">${ARROW_SVG}</div>
+          <button type="button" class="arch-stage arch-stage-core" data-jump-lab="1.4" title="Jump to Lab 1.4: Unified CMR Portal">
+            <div class="arch-stage-label">2. One runtime</div>
+            <div class="arch-core-name">managedapps.cloud.microsoft</div>
+            <div class="arch-core-meta">Entra SSO, 15-directive CSP, connector ACP/DLP, and Purview audit</div>
+          </button>
+          <div class="arch-connector" aria-hidden="true">${ARROW_LEFT_SVG}</div>
+          <div class="arch-stage">
+            <div class="arch-stage-label">3. Govern centrally</div>
+            <div class="arch-nodes">
+              ${renderSurfaceButton("mac", { jumpLab: "4.1", title: "Jump to Lab 4.1: M365 Admin Center" })}
+              ${renderSurfaceButton("ppac", { jumpLab: "4.2", title: "Jump to Lab 4.2: Power Platform Admin Center" })}
+              ${renderSurfaceButton("entra", { jumpLab: "4.1", title: "Jump to Lab 4.1: Microsoft Entra roles" })}
+              ${renderSurfaceButton("purview", { jumpLab: "4.6", title: "Jump to Lab 4.6: Purview Audit (519)" })}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1386,6 +1508,7 @@
     const chaptersHtml = chapters
       .map((ch) => {
         const isDone = state.completed.includes(ch.id);
+        const sfKeys = CHAPTER_SURFACES[ch.id] || [];
         return `
           <div class="track-ch-row${isDone ? " done" : ""}">
             <button class="nav-check chapter-check" type="button" data-check-id="${escapeHtml(ch.id)}" role="checkbox" aria-checked="${isDone}" aria-label="Mark ${ch.isGuide ? "Guide" : "Lab"} ${escapeHtml(ch.id)} as ${isDone ? "incomplete" : "complete"}">${isDone ? CHECK_SVG : ""}</button>
@@ -1396,6 +1519,7 @@
                   <span class="track-ch-title">${escapeHtml(stripMarkdown(ch.title))}</span>
                 </span>
                 <span class="track-ch-summary">${escapeHtml(getSimpleSummary(ch))}</span>
+                ${sfKeys.length ? `<span class="track-ch-surfaces">${sfKeys.map((k) => renderSurfaceButton(k, { compact: true })).join("")}</span>` : ""}
               </span>
               <span class="track-ch-time">${escapeHtml(ch.time || "")}</span>
             </button>
@@ -1719,6 +1843,76 @@
     return groups;
   }
 
+  function renderWorkbenchGroupBody(ch, groups, ui, g, gIdx, isAllMode, animate) {
+    const vIdx = ui.variantByGroup[g.key] || 0;
+    const v = g.variants[vIdx] || g.variants[0];
+    const livePrompt = interpolate(v.rawText);
+    const multiGroup = groups.length > 1;
+    const hasNext = !isAllMode && gIdx < groups.length - 1;
+    const hasPrev = !isAllMode && gIdx > 0;
+    const counterLabel = g.optional
+      ? "Optional"
+      : multiGroup
+        ? `Prompt ${gIdx + 1} of ${groups.length}`
+        : "Prompt";
+
+    const promptSf = PROMPT_SURFACES[ch.id] && PROMPT_SURFACES[ch.id][gIdx];
+    const stepSurfaceHtml =
+      Array.isArray(promptSf) && promptSf.length
+        ? `<span class="wb-step-surfaces">${promptSf.map((k) => renderSurfaceButton(k, { compact: true })).join("")}</span>`
+        : "";
+
+    const choicesHtml =
+      g.variants.length > 1
+        ? `
+      <div class="wb-choices" role="radiogroup" aria-label="Choose one option for ${escapeHtml(g.tabLabel)}">
+        ${g.variants
+          .map(
+            (opt, oIdx) => `
+          <button
+            class="wb-choice-btn${oIdx === vIdx ? " active" : ""}"
+            type="button"
+            role="radio"
+            aria-checked="${oIdx === vIdx}"
+            data-wb-choice-group="${escapeHtml(g.key)}"
+            data-wb-choice-idx="${oIdx}"
+          >${escapeHtml(interpolate(opt.choiceLabel))}</button>`
+          )
+          .join("")}
+      </div>`
+        : "";
+
+    const headingPrefix = isAllMode ? `${g.tabLabel}: ` : "";
+
+    return `
+      <div class="${isAllMode ? "wb-step-item" : `wb-body${animate ? " wb-panel-animate" : ""}`}">
+        <div class="wb-step-head">
+          <h2 class="wb-step-title">${escapeHtml(headingPrefix + interpolate(v.title))}</h2>
+          <div class="meta-right">
+            ${stepSurfaceHtml}
+            <span class="wb-step-counter">${escapeHtml(counterLabel)}</span>
+          </div>
+        </div>
+        ${choicesHtml}
+        ${v.note ? `<div class="wb-step-note">${renderMarkdownBlock(interpolate(v.note))}</div>` : ""}
+        <pre class="prompt-pre">${escapeHtml(livePrompt)}</pre>
+        <div class="wb-actions">
+          <div class="wb-actions-left">
+            <button
+              class="btn-primary wb-copy-btn"
+              type="button"
+              data-copy-group="${gIdx}"
+              data-copy-variant="${vIdx}"
+            >${COPY_SVG}<span>Copy prompt</span></button>
+          </div>
+          <div class="wb-actions-right">
+            ${hasPrev ? `<button class="btn-text-muted wb-prev-step" type="button" data-wb-goto="${gIdx - 1}">Previous prompt</button>` : ""}
+            ${hasNext ? `<button class="btn-text wb-next-step" type="button" data-wb-goto="${gIdx + 1}">Next prompt</button>` : ""}
+          </div>
+        </div>
+      </div>`;
+  }
+
   function renderWorkbench(ch) {
     const groups = buildPromptGroups(ch);
     if (!groups.length) return "";
@@ -1756,6 +1950,7 @@
                 </button>`;
             })
             .join("")}
+          <span class="wb-tab-indicator" aria-hidden="true"></span>
         </div>
         <button id="wbViewToggle" class="wb-view-toggle" type="button">
           ${viewAll ? "Tabbed view" : "Show all"}
@@ -1763,69 +1958,9 @@
       </div>`
       : "";
 
-    function renderGroupContent(g, gIdx, isAllMode) {
-      const vIdx = ui.variantByGroup[g.key] || 0;
-      const v = g.variants[vIdx] || g.variants[0];
-      const livePrompt = interpolate(v.rawText);
-      const hasNext = !isAllMode && gIdx < groups.length - 1;
-      const hasPrev = !isAllMode && gIdx > 0;
-      const counterLabel = g.optional
-        ? "Optional"
-        : multiGroup
-          ? `Prompt ${gIdx + 1} of ${groups.length}`
-          : "Prompt";
-
-      const choicesHtml =
-        g.variants.length > 1
-          ? `
-        <div class="wb-choices" role="radiogroup" aria-label="Choose one option for ${escapeHtml(g.tabLabel)}">
-          ${g.variants
-            .map(
-              (opt, oIdx) => `
-            <button
-              class="wb-choice-btn${oIdx === vIdx ? " active" : ""}"
-              type="button"
-              role="radio"
-              aria-checked="${oIdx === vIdx}"
-              data-wb-choice-group="${escapeHtml(g.key)}"
-              data-wb-choice-idx="${oIdx}"
-            >${escapeHtml(interpolate(opt.choiceLabel))}</button>`
-            )
-            .join("")}
-        </div>`
-          : "";
-
-      const headingPrefix = isAllMode ? `${g.tabLabel}: ` : "";
-
-      return `
-        <div class="${isAllMode ? "wb-step-item" : "wb-body"}">
-          <div class="wb-step-head">
-            <h2 class="wb-step-title">${escapeHtml(headingPrefix + interpolate(v.title))}</h2>
-            <span class="wb-step-counter">${escapeHtml(counterLabel)}</span>
-          </div>
-          ${choicesHtml}
-          ${v.note ? `<div class="wb-step-note">${renderMarkdownBlock(interpolate(v.note))}</div>` : ""}
-          <pre class="prompt-pre">${escapeHtml(livePrompt)}</pre>
-          <div class="wb-actions">
-            <div class="wb-actions-left">
-              <button
-                class="btn-primary wb-copy-btn"
-                type="button"
-                data-copy-group="${gIdx}"
-                data-copy-variant="${vIdx}"
-              >Copy prompt</button>
-            </div>
-            <div class="wb-actions-right">
-              ${hasPrev ? `<button class="btn-text-muted wb-prev-step" type="button" data-wb-goto="${gIdx - 1}">Previous prompt</button>` : ""}
-              ${hasNext ? `<button class="btn-text wb-next-step" type="button" data-wb-goto="${gIdx + 1}">Next prompt</button>` : ""}
-            </div>
-          </div>
-        </div>`;
-    }
-
     const bodyHtml = viewAll
-      ? `<div class="wb-step-list">${groups.map((g, i) => renderGroupContent(g, i, true)).join("")}</div>`
-      : renderGroupContent(groups[ui.groupIdx], ui.groupIdx, false);
+      ? `<div class="wb-step-list">${groups.map((g, i) => renderWorkbenchGroupBody(ch, groups, ui, g, i, true, false)).join("")}</div>`
+      : `<div id="wbPanelSlot">${renderWorkbenchGroupBody(ch, groups, ui, groups[ui.groupIdx], ui.groupIdx, false, false)}</div>`;
 
     const footerHtml = `
       <div class="wb-footer">
@@ -1920,6 +2055,8 @@
           </div>
         </div>
 
+        ${renderSurfaceBar(CHAPTER_SURFACES[ch.id], "Covers:")}
+
         <div class="ref-list" aria-label="Guide topics">
           ${topicsHtml}
           ${screenshotsHtml}
@@ -1939,6 +2076,7 @@
 
       bindFooterAndBreadcrumb(ch, prev, next);
       bindExpandAllTopics();
+      bindSurfaceButtons();
       bindGalleryEvents();
       bindJumpLinks();
       return;
@@ -2057,6 +2195,8 @@
         </div>
       </div>
 
+      ${renderSurfaceBar(CHAPTER_SURFACES[ch.id], "Run in:")}
+
       ${renderWorkbench(ch)}
 
       ${
@@ -2069,7 +2209,7 @@
             <details class="ref-item" data-ref-id="${escapeHtml(rs.id)}">
               <summary class="ref-summary">
                 <span class="ref-summary-left"><span>${escapeHtml(rs.title)}</span></span>
-                <span class="ref-summary-right">${rs.meta ? `<span${rs.metaId ? ` id="${rs.metaId}"` : ""} class="ref-meta">${escapeHtml(rs.meta)}</span>` : ""}${CHEVRON_SVG}</span>
+                <span class="ref-summary-right">${rs.meta ? `<span${rs.metaId ? ` id="${rs.metaId}" role="status" aria-live="polite" aria-atomic="true"` : ""} class="ref-meta">${escapeHtml(rs.meta)}</span>` : ""}${CHEVRON_SVG}</span>
               </summary>
               <div class="ref-body${rs.isRaw ? "" : " prose"}">${rs.body}</div>
             </details>`
@@ -2094,68 +2234,65 @@
     bindWorkbenchEvents(ch);
     bindVerifyEvents(ch, verifyItems.length);
     bindFooterAndBreadcrumb(ch, prev, next);
+    bindSurfaceButtons();
     bindGalleryEvents();
     bindJumpLinks();
   }
 
-  function bindWorkbenchEvents(ch) {
-    const groups = buildPromptGroups(ch);
-    const ui = workbenchState.get(ch.id) || { groupIdx: 0, variantByGroup: {} };
-
-    const tabs = Array.from(chapterView.querySelectorAll("[data-wb-group]"));
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const idx = Number(tab.getAttribute("data-wb-group") || "0");
-        state.viewAllSteps = false;
-        ui.groupIdx = idx;
-        workbenchState.set(ch.id, ui);
-        saveState();
-        renderChapter();
-      });
-      tab.addEventListener("keydown", (e) => {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        e.preventDefault();
-        const dir = e.key === "ArrowRight" ? 1 : -1;
-        const nextIdx = (ui.groupIdx + dir + groups.length) % groups.length;
-        state.viewAllSteps = false;
-        ui.groupIdx = nextIdx;
-        workbenchState.set(ch.id, ui);
-        saveState();
-        renderChapter();
-        const focused = chapterView.querySelector(`[data-wb-group="${nextIdx}"]`);
-        if (focused) focused.focus();
-      });
-    });
-
-    const viewToggle = document.getElementById("wbViewToggle");
-    if (viewToggle) {
-      viewToggle.addEventListener("click", () => {
-        state.viewAllSteps = !state.viewAllSteps;
-        saveState();
-        renderChapter();
-      });
+  function syncTabIndicator(instant) {
+    const tabsWrap = chapterView.querySelector(".wb-tabs");
+    const indicator = tabsWrap && tabsWrap.querySelector(".wb-tab-indicator");
+    const activeTab = tabsWrap && tabsWrap.querySelector(".wb-tab.active");
+    if (!tabsWrap || !indicator) return;
+    if (!activeTab) {
+      indicator.style.opacity = "0";
+      return;
     }
+    const left = activeTab.offsetLeft + 6;
+    const width = Math.max(0, activeTab.offsetWidth - 12);
+    if (instant) {
+      const prevTrans = indicator.style.transition;
+      indicator.style.transition = "none";
+      indicator.style.opacity = "1";
+      indicator.style.transform = `translateX(${left}px) scaleX(${width})`;
+      void indicator.offsetWidth;
+      indicator.style.transition = prevTrans;
+    } else {
+      indicator.style.opacity = "1";
+      indicator.style.transform = `translateX(${left}px) scaleX(${width})`;
+    }
+  }
 
-    chapterView.querySelectorAll("[data-wb-choice-group]").forEach((btn) => {
+  function bindWorkbenchPanelActions(ch, groups, ui) {
+    const slot = document.getElementById("wbPanelSlot") || chapterView;
+    slot.querySelectorAll("[data-wb-choice-group]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const gKey = btn.getAttribute("data-wb-choice-group");
         const oIdx = Number(btn.getAttribute("data-wb-choice-idx") || "0");
         ui.variantByGroup[gKey] = oIdx;
         workbenchState.set(ch.id, ui);
-        renderChapter();
+        if (document.getElementById("wbPanelSlot") && !state.viewAllSteps) {
+          updateActivePromptPanel(ch, groups, ui, true);
+        } else {
+          renderChapter();
+        }
       });
     });
 
-    chapterView.querySelectorAll("[data-wb-goto]").forEach((btn) => {
+    slot.querySelectorAll("[data-wb-goto]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const targetIdx = Number(btn.getAttribute("data-wb-goto") || "0");
         ui.groupIdx = Math.max(0, Math.min(groups.length - 1, targetIdx));
         workbenchState.set(ch.id, ui);
-        renderChapter();
+        if (document.getElementById("wbPanelSlot") && !state.viewAllSteps) {
+          updateActivePromptPanel(ch, groups, ui, true);
+        } else {
+          renderChapter();
+        }
       });
     });
 
-    chapterView.querySelectorAll(".wb-copy-btn").forEach((btn) => {
+    slot.querySelectorAll(".wb-copy-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const gIdx = Number(btn.getAttribute("data-copy-group") || "0");
         const vIdx = Number(btn.getAttribute("data-copy-variant") || "0");
@@ -2170,6 +2307,85 @@
         copyText(text, label, btn);
       });
     });
+
+    bindJumpLinks();
+  }
+
+  function updateActivePromptPanel(ch, groups, ui, animate) {
+    const tabs = Array.from(chapterView.querySelectorAll("[data-wb-group]"));
+    tabs.forEach((t, i) => {
+      const isActive = i === ui.groupIdx;
+      t.classList.toggle("active", isActive);
+      t.setAttribute("aria-selected", String(isActive));
+    });
+    syncTabIndicator(false);
+    const slot = document.getElementById("wbPanelSlot");
+    if (slot) {
+      slot.innerHTML = renderWorkbenchGroupBody(
+        ch,
+        groups,
+        ui,
+        groups[ui.groupIdx],
+        ui.groupIdx,
+        false,
+        animate
+      );
+      bindWorkbenchPanelActions(ch, groups, ui);
+    }
+  }
+
+  function bindWorkbenchEvents(ch) {
+    const groups = buildPromptGroups(ch);
+    const ui = workbenchState.get(ch.id) || { groupIdx: 0, variantByGroup: {} };
+
+    syncTabIndicator(true);
+
+    const tabs = Array.from(chapterView.querySelectorAll("[data-wb-group]"));
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = Number(tab.getAttribute("data-wb-group") || "0");
+        if (state.viewAllSteps) {
+          state.viewAllSteps = false;
+          ui.groupIdx = idx;
+          workbenchState.set(ch.id, ui);
+          saveState();
+          renderChapter();
+          return;
+        }
+        if (idx === ui.groupIdx) return;
+        ui.groupIdx = idx;
+        workbenchState.set(ch.id, ui);
+        updateActivePromptPanel(ch, groups, ui, true);
+      });
+      tab.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const dir = e.key === "ArrowRight" ? 1 : -1;
+        const nextIdx = (ui.groupIdx + dir + groups.length) % groups.length;
+        ui.groupIdx = nextIdx;
+        workbenchState.set(ch.id, ui);
+        if (state.viewAllSteps) {
+          state.viewAllSteps = false;
+          saveState();
+          renderChapter();
+        } else {
+          updateActivePromptPanel(ch, groups, ui, true);
+        }
+        const focused = chapterView.querySelector(`[data-wb-group="${nextIdx}"]`);
+        if (focused) focused.focus();
+      });
+    });
+
+    const viewToggle = document.getElementById("wbViewToggle");
+    if (viewToggle) {
+      viewToggle.addEventListener("click", () => {
+        state.viewAllSteps = !state.viewAllSteps;
+        saveState();
+        renderChapter();
+      });
+    }
+
+    bindWorkbenchPanelActions(ch, groups, ui);
 
     const shortcutBtn = document.getElementById("wbShortcutBtn");
     if (shortcutBtn) {
@@ -2222,6 +2438,8 @@
     const nextBtn = document.getElementById("nextBtn");
     if (nextBtn && next) nextBtn.addEventListener("click", () => navigateTo(next.id));
   }
+
+  window.addEventListener("resize", () => syncTabIndicator(true));
 
   // Initial render
   updateProgress();
