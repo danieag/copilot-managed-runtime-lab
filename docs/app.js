@@ -1369,7 +1369,7 @@
       return `<span class="surface-btn compact ${sf.cls}" title="${escapeHtml(sf.hint)}"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(shortLabel)}</span></span>`;
     }
     if (sf.copyUrl) {
-      return `<button type="button" class="surface-btn ${sf.cls}" data-copy-url="${escapeHtml(sf.copyUrl)}" title="${escapeHtml(sf.hint)}" aria-label="Copy ${escapeHtml(sf.copyUrl)}"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(sf.copyUrl)}</span>${COPY_SVG.replace("<svg ", '<svg class="surface-copy" ')}</button>`;
+      return `<button type="button" class="surface-btn ${sf.cls}" data-copy-url="${escapeHtml(sf.copyUrl)}" title="${escapeHtml(sf.hint)}" aria-label="Copy ${escapeHtml(sf.copyUrl)}"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(shortLabel)}</span>${COPY_SVG.replace("<svg ", '<svg class="surface-copy" ')}</button>`;
     }
     if (sf.url) {
       return `<a class="surface-btn ${sf.cls}" href="${escapeHtml(sf.url)}" target="_blank" rel="noopener" title="${escapeHtml(sf.hint)}" aria-label="${escapeHtml(sf.hint)} (opens in new tab)"><span class="surface-dot" aria-hidden="true"></span><span>${escapeHtml(sf.label)}</span>${EXT_SVG}</a>`;
