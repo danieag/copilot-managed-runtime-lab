@@ -2313,6 +2313,10 @@
       ${
         refBlocks.length
           ? `
+        <div class="ref-toolbar">
+          <span class="ref-toolbar-label">Track details</span>
+          <button id="toggleLabDetailsBtn" class="ref-expand-btn" type="button">Expand all</button>
+        </div>
         <div class="ref-list" aria-label="Track details">
           ${refBlocks
             .map(
@@ -2371,6 +2375,7 @@
       });
     });
 
+    bindExpandAllDetails();
     bindGalleryEvents();
     bindJumpLinks();
   }
@@ -2467,6 +2472,34 @@
     bindExpandAllTopics();
     bindGalleryEvents();
     bindJumpLinks();
+  }
+
+  function bindExpandAllDetails() {
+    const btn = document.getElementById("toggleLabDetailsBtn");
+    if (!btn) return;
+    const getAll = () =>
+      Array.from(chapterView.querySelectorAll("details.ref-item, details.step-media, details.md-details"));
+    const syncLabel = () => {
+      const items = getAll();
+      const allOpen = items.length > 0 && items.every((d) => d.open);
+      btn.textContent = allOpen ? "Collapse all" : "Expand all";
+      const wkBtn = document.getElementById("wkToggleMediaBtn");
+      if (wkBtn) {
+        const mediaItems = Array.from(chapterView.querySelectorAll(".walkthrough-card .step-media"));
+        const allMediaOpen = mediaItems.length > 0 && mediaItems.every((d) => d.open);
+        wkBtn.textContent = allMediaOpen ? "Collapse screenshots" : "Expand screenshots";
+      }
+    };
+    btn.addEventListener("click", () => {
+      const items = getAll();
+      const shouldOpen = !items.every((d) => d.open);
+      items.forEach((d) => {
+        d.open = shouldOpen;
+      });
+      syncLabel();
+    });
+    getAll().forEach((d) => d.addEventListener("toggle", syncLabel));
+    syncLabel();
   }
 
   function bindExpandAllTopics() {
@@ -3142,6 +3175,10 @@
       ${
         refSections.length
           ? `
+        <div class="ref-toolbar">
+          <span class="ref-toolbar-label">Lab details</span>
+          <button id="toggleLabDetailsBtn" class="ref-expand-btn" type="button">Expand all</button>
+        </div>
         <div class="ref-list" aria-label="Lab details">
           ${refSections
             .map(
@@ -3175,6 +3212,7 @@
     bindWorkbenchEvents(ch);
     bindVerifyEvents(ch, verifyItems.length);
     bindFooterAndBreadcrumb(ch, prev, next);
+    bindExpandAllDetails();
     bindSurfaceButtons();
     bindGalleryEvents();
     bindJumpLinks();

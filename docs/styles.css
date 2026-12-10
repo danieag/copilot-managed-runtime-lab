@@ -2099,6 +2099,45 @@ table,
 
 /* Collapsible reference accordion (all collapsed by default) */
 
+.ref-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.ref-toolbar-label {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.ref-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out);
+}
+
+.ref-expand-btn:hover {
+  background: var(--raised);
+}
+
+.ref-expand-btn:active {
+  transform: scale(0.98);
+}
+
 .ref-list {
   margin-bottom: 24px;
   border: 1px solid var(--border);
